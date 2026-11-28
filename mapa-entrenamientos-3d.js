@@ -129,18 +129,40 @@ function positionAt(series,time) {
  return {position,direction};
 }
 
+function paintTag(canvas,label,lapped) {
+ canvas.width=Math.max(128,label.length*25+14);
+ canvas.height=56;
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#0d1726"; ctx.fillRect(0,0,canvas.width,56);
+ ctx.fillStyle=lapped?"#ffd275":"#ffffff";
+ ctx.font="bold 36px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+ ctx.fillText(label,canvas.width/2,29,canvas.width-8);
+}
+
 function textSprite(label) {
  const canvas=document.createElement("canvas");
- canvas.width=128; canvas.height=56;
- const ctx=canvas.getContext("2d");
- ctx.fillStyle="#0d1726"; ctx.fillRect(0,0,128,56);
- ctx.fillStyle="#ffffff"; ctx.font="bold 36px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
- ctx.fillText(label,64,29,120);
+ paintTag(canvas,label,false);
  const texture=new THREE.CanvasTexture(canvas);
  texture.colorSpace=THREE.SRGBColorSpace;
  const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false}));
- tag.scale.set(26,11,1);
+ tag.scale.set(26*canvas.width/128,11,1);
+ tag.userData.label=label;
  return tag;
+}
+
+function updateCarTag(car,label,lapped) {
+ const tag=car.children.at(-1);
+ if (tag.userData.label===label) return;
+ const texture=tag.material.map;
+ // Three.js requiere una textura nueva cuando cambia el tamaño del lienzo.
+ const canvas=document.createElement("canvas");
+ paintTag(canvas,label,lapped);
+ const next=new THREE.CanvasTexture(canvas);
+ next.colorSpace=THREE.SRGBColorSpace;
+ tag.material.map=next;
+ texture.dispose();
+ tag.scale.x=26*canvas.width/128;
+ tag.userData.label=label;
 }
 
 function carModel(color,label) {
@@ -305,7 +327,8 @@ function canvasRenderer(track,fleet,environment) {
     if (face.shade) {ctx.fillStyle="rgba(0,0,0,"+face.shade+")";ctx.fill();}
    }
    for (const [point,label] of labels) {
-    if (Math.abs(point.z)<=1) ctx.drawImage(label,point.x-21,point.y-16,42,18);
+    const labelWidth=42*label.width/128;
+    if (Math.abs(point.z)<=1) ctx.drawImage(label,point.x-labelWidth/2,point.y-16,labelWidth,18);
    }
   }
  };
@@ -339,7 +362,7 @@ export function createMap3D(el,historical) {
  const cars=new Map();
  let circuit, archived, previousContext, staticKey, mode="", curve, samples, duration=0, time=0, demoSense=1;
  let comparisonLaps=new Map(), comparisonStart=0;
- let liveEstimate, estimateRoster="";
+ let liveEstimate, availableEstimate, estimateRoster="";
  let frame=0, lastFrame=0, visible=false, playing=false, job=0, previousFocus;
  let fallback, vegasData;
  const chaseButton=el("map3DChase"), centerButton=el("map3DCenter");
@@ -508,6 +531,7 @@ export function createMap3D(el,historical) {
   try {
    const course=await getCircuit();
    if (request!==job) return;
+   if (estimate && estimate!==availableEstimate) estimate=undefined;
    const radians=course.points[0][1]*Math.PI/180;
    const geographic=(x,y,meters=0)=>new THREE.Vector3(x*Math.cos(radians)*10000,meters*.08983,-y*10000);
    const points=course.points.map(([x,y])=>geographic(x,y));
@@ -663,7 +687,7 @@ export function createMap3D(el,historical) {
    syncTime();
   }
   lastFrame=now;
-  let tracked=0;
+  let tracked=0, lapped=false;
   let nowMs;
   if (mode==="live-estimate") {
    nowMs=Date.now();
@@ -678,6 +702,10 @@ export function createMap3D(el,historical) {
      setChase(chase);
     }
     estimateRoster=key;
+   }
+   for (const {id,label,lapsBehind} of roster) {
+    updateCarTag(cars.get(id),label,Boolean(lapsBehind));
+    if (lapsBehind) lapped=true;
    }
   }
   let index=0;
@@ -718,7 +746,8 @@ export function createMap3D(el,historical) {
   if (mode==="live-estimate") {
    const status=circuit.name+" · Posiciones estimadas por tiempos de sector. "+
     (!liveEstimate.active()?"Esperando una sesión en directo.":
-     tracked?tracked+" de "+cars.size+" pilotos con posición reciente.":"Esperando nuevos pasos por sector.");
+     tracked?tracked+" de "+cars.size+" pilotos con posición reciente.":"Esperando nuevos pasos por sector.")+
+    (lapped?" +1V indica una vuelta perdida.":"");
    if (info.textContent!==status) info.textContent=status;
   }
   const focus=cars.get(drivers.value);
@@ -752,7 +781,8 @@ export function createMap3D(el,historical) {
   }
  };
  drivers.onchange=()=>{if(!drivers.value)center();};
- el("map3DDemo").onclick=()=>void staticTrack(true);
+ const demoButton=el("map3DDemo");
+ if (demoButton) demoButton.onclick=()=>void staticTrack(true);
  el("map3DReplay").onclick=realReplay;
  playButton.onclick=()=>{
   if (!duration) return;
@@ -763,8 +793,15 @@ export function createMap3D(el,historical) {
 
  return {
   playComparison,
-  playLiveEstimate(estimate) {
-   void staticTrack(false,undefined,estimate);
+  playLiveEstimate() {
+   if (availableEstimate) void staticTrack(false,undefined,availableEstimate);
+  },
+  setLiveEstimate(estimate) {
+   if (estimate===availableEstimate) return;
+   availableEstimate=estimate;
+   if (!visible) return;
+   if (estimate && (!mode || mode==="static")) void staticTrack(false,undefined,estimate);
+   if (!estimate && mode==="live-estimate") void staticTrack();
   },
   setRaceFlags(flags) {
    raceFlags=flags;
@@ -779,12 +816,14 @@ export function createMap3D(el,historical) {
    circuit=nextCircuit;
    if (changed || circuitChanged) {++job; mode=""; staticKey=null;}
    if (!archived?.laps?.length||changed) el("map3DReplay").disabled=!archived?.laps?.length;
-   if (visible && (changed || circuitChanged)) void staticTrack();
+   if (visible && (changed || circuitChanged)) void staticTrack(false,undefined,availableEstimate);
   },
   show() {
    visible=true; resize();
    if (!frame) {lastFrame=0; frame=requestAnimationFrame(draw);}
-   if (!mode || (mode==="static" && circuit && staticKey?.name!==circuit.name)) void staticTrack();
+   if (availableEstimate) {
+    if (mode!=="live-estimate") void staticTrack(false,undefined,availableEstimate);
+   } else if (!mode || (mode==="static" && circuit && staticKey?.name!==circuit.name)) void staticTrack();
   },
   hide() {
    visible=false;

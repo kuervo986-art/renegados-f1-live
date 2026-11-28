@@ -24,6 +24,9 @@ h1{font-size:21px;margin:0;letter-spacing:.07em}h1 b{color:#f14b63}a{color:#ffc0
 #map3DTime{flex:1;min-width:120px}#map3DClock{min-width:108px;font-variant-numeric:tabular-nums;font-size:12px}
 #map3DEnvironment{margin:0;padding:4px 12px}#map3DStatus{margin:0;padding:8px 12px;color:#b8c9e1;font-size:13px}
 
+#mapCompare .map-compare{padding:0 12px 10px}
+#mapCompare .pilot-dot{display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.4em}
+#mapCompare>summary{width:fit-content;margin:0 12px 8px;padding:6px 10px;border:1px solid var(--line,#435773);border-radius:6px;cursor:pointer;font-size:13px;font-weight:700}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
@@ -45,9 +48,8 @@ h1{font-size:21px;margin:0;letter-spacing:.07em}h1 b{color:#f14b63}a{color:#ffc0
 <section id="map3DPanel" class="panel" aria-labelledby="map3DTitle" hidden>
 <h2 id="map3DTitle">Circuito en 3D</h2>
 <div class="map3d-toolbar">
-<button id="map3DLive" type="button" disabled>Posiciones estimadas en directo</button>
+<button id="map3DLive" type="button" disabled>Volver a posiciones en directo</button>
 <button id="map3DReplay" type="button" hidden disabled>Repetir con datos reales</button>
-<button id="map3DDemo" type="button">Probar demostración</button>
 <button id="map3DCenter" type="button" aria-pressed="true">Cámara general</button>
 <button id="map3DChase" type="button" aria-pressed="false" disabled>Seguir coche</button>
 <label>Piloto <select id="map3DDriver"><option value="">Vista general</option></select></label>
@@ -55,6 +57,18 @@ h1{font-size:21px;margin:0;letter-spacing:.07em}h1 b{color:#f14b63}a{color:#ffc0
 </div>
 <p id="map3DStatus" role="status">Preparando el circuito…</p>
 <p id="map3DFlags" class="note" aria-live="polite" hidden></p>
+<details id="mapCompare">
+<summary>Comparar pilotos</summary>
+<div class="map3d-toolbar">
+<label>Piloto A <select id="mapCompareA"></select></label>
+<label>Piloto B <select id="mapCompareB"></select></label>
+<button id="mapCompareDemo" type="button" disabled>Animar demostración</button>
+</div>
+<div class="map-compare scroll">
+<table aria-label="Comparación de tiempos entre pilotos"><thead><tr><th>Tiempo</th><th id="mapCompareHeadA">Piloto A</th><th id="mapCompareHeadB">Piloto B</th><th>B − A</th></tr></thead><tbody id="mapCompareTimes"></tbody></table>
+<p id="mapCompareNote" class="note"></p>
+</div>
+</details>
 <div id="map3DViewport" aria-label="Vista tridimensional del circuito"></div>
 <p id="map3DEnvironment" class="note" hidden>Carril de boxes en azul · Edificios con alturas aproximadas · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a> · <a href="./las-vegas-entorno.osm.json">Datos del entorno (ODbL)</a></p>
 <div class="map3d-toolbar">
@@ -70,7 +84,8 @@ h1{font-size:21px;margin:0;letter-spacing:.07em}h1 b{color:#f14b63}a{color:#ffc0
 </main><footer>RENEGADOS RACING LIVE · Monitor de clasificación experimental · Datos de fuente comunitaria · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
 <script src="./marcas-circuitos.js?v=1"></script>
-<script src="./posiciones-estimadas.js?v=1"></script>
+<script src="./posiciones-estimadas.js?v=2"></script>
+<script src="./comparar-pilotos.js?v=1"></script>
 <script src="./reloj-clasificacion.js?v=1"></script>
 <script src="./panel-fia.js?v=1"></script>
-<script src="./clasificacion.js?v=9"></script></body></html>
+<script src="./clasificacion.js?v=10"></script></body></html>

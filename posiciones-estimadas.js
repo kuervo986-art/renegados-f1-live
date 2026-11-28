@@ -22,25 +22,27 @@ function createLivePositionEstimate(button) {
   return value != null && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null;
  }
 
- function resetEstimates() {
+ function clearEstimates() {
   estimateSession = null;
   estimateReceivedAt = 0;
   estimatedDrivers.clear();
-  updateEstimateButton();
  }
 
  function updateEstimates(data,session,receivedAt) {
   const id = String(session.Key??session.Path??[session.Meeting?.Key,session.StartDate,session.Name].join("|"));
   if (!/^(started|active)$/i.test(session.SessionStatus??"")) {
-   resetEstimates();
+   clearEstimates();
+   updateEstimateButton();
    return;
   }
-  if (estimateSession!==id || receivedAt-estimateReceivedAt>20000) resetEstimates();
+  if (estimateSession!==id || receivedAt-estimateReceivedAt>20000) clearEstimates();
   // El cruce llega entre dos consultas. Compensamos hasta media consulta de retraso.
   const crossedAt = receivedAt-Math.min(4000,(receivedAt-estimateReceivedAt)/2);
   estimateSession = id;
   estimateReceivedAt = receivedAt;
 
+  const race = /^(?:race|sprint(?: race)?)$/i.test(session.Type ?? "") ||
+   /^(?:race|sprint(?: race)?|carrera(?: al sprint)?)$/i.test(session.Name ?? "");
   const currentIds = new Set();
   for (const row of Object.values(data.Lines ?? {})) {
    const driver = String(row?.RacingNumber??"");
@@ -63,8 +65,14 @@ function createLivePositionEstimate(button) {
     if (changed.length===1) anchor={sector:changed[0],at:crossedAt};
     if (!changed.length && !previous.blocked) anchor=previous.anchor;
    }
+   const position = number(row.Position);
+   const gap = row.GapToLeader?.Value ?? row.GapToLeader ?? row.TimeDiffToFastest?.Value ?? row.TimeDiffToFastest;
+   const lapsBehind = race ? Number(String(gap ?? "").trim().match(/^\+?([1-9]\d*)\s*(?:L(?:APS?)?|V(?:UELTAS?)?)\.?$/i)?.[1] ?? 0) : 0;
+   const name = row.Tla??driver;
+   const label = (Number.isInteger(position) && position>0 ? "P"+position+" " : "")+name+
+    (lapsBehind ? " +"+lapsBehind+"V" : "");
    estimatedDrivers.set(driver,{
-    id:driver,name:row.Tla??driver,color:row.TeamColour,blocked,anchor,times,lastTimes,laps,
+    id:driver,name,label,lapsBehind,color:row.TeamColour,blocked,anchor,times,lastTimes,laps,
     previousValues:[0,1,2].map(i=>seconds(row.Sectors?.[i]?.PreviousValue))
    });
   }
@@ -85,25 +93,30 @@ function createLivePositionEstimate(button) {
   return start+Math.min(.98,Math.max(0,age/expected))*length;
  }
 
+ const estimate = {
+  drivers:()=>estimatedDrivers.values(),
+  progress:(id,now)=>lengths ? estimateProgress(estimatedDrivers.get(id),lengths,now) : null,
+  active:()=>Boolean(lengths && estimateSession) && Date.now()-estimateReceivedAt<=20000
+ };
+
  function updateEstimateButton() {
-  button.disabled = !map || !lengths || !estimateSession;
+  const available = Boolean(lengths && estimateSession);
+  button.disabled = !map || !available;
   button.title = lengths ? "Disponible durante una sesión en directo" : "Prueba disponible en Lusail";
+  map?.setLiveEstimate(available ? estimate : null);
  }
 
- button.onclick = () => {
-  if (button.disabled) return;
-  map.playLiveEstimate({
-   drivers:()=>estimatedDrivers.values(),
-   progress:(id,now)=>lengths ? estimateProgress(estimatedDrivers.get(id),lengths,now) : null,
-   active:()=>Boolean(lengths && estimateSession) && Date.now()-estimateReceivedAt<=20000
-  });
- };
+ button.onclick = () => map?.playLiveEstimate();
  updateEstimateButton();
 
  return {
   update:updateEstimates,
-  reset:resetEstimates,
+  reset() {
+   clearEstimates();
+   updateEstimateButton();
+  },
   setMap(nextMap,circuitId) {
+   if (map && map!==nextMap) map.setLiveEstimate(null);
    map = nextMap;
    lengths = liveEstimateTracks[circuitId];
    updateEstimateButton();

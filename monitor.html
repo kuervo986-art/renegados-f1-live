@@ -141,6 +141,9 @@ tbody tr:hover{background:#30445b70}
 #map3DEnvironment{margin:0;padding:4px 12px}#map3DStatus{margin:0;padding:8px 12px;color:#b8c9e1;font-size:13px}
 
 .tyre-state{margin-left:5px;color:#d1dced;background:#27374e;border-radius:4px;padding:1px 4px;font-size:10px}.best-sector{background:#512e73;color:#f1d4ff;font-weight:700}
+#mapCompare .map-compare{padding:0 12px 10px}
+#mapCompare .pilot-dot{display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.4em}
+#mapCompare>summary{width:fit-content;margin:0 12px 8px;padding:6px 10px;border:1px solid var(--line,#435773);border-radius:6px;cursor:pointer;font-size:13px;font-weight:700}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
@@ -149,9 +152,8 @@ tbody tr:hover{background:#30445b70}
 <div id="liveSummary" class="panel" hidden style="padding:9px 13px;margin-bottom:10px"><strong class="live-title">🏎️ DATOS DE CARRERA EN DIRECTO</strong><p id="liveMeta" class="info" role="status">Esperando conexión con el proveedor.</p><label>Mapa de circuito <select id="liveCircuit"><option value="">Cargando circuitos…</option></select></label> <button id="liveMap" type="button">Cargar trazado</button> <button id="liveRefresh" type="button">Actualizar ahora</button> <small>Comprobación automática cada 5 segundos. El proveedor puede no ofrecer una carrera en directo.</small></div><section id="map3DPanel" class="panel" aria-labelledby="map3DTitle" hidden>
 <h2 id="map3DTitle">Circuito en 3D</h2>
 <div class="map3d-toolbar">
-<button id="map3DLive" type="button" disabled>Posiciones estimadas en directo</button>
+<button id="map3DLive" type="button" disabled>Volver a posiciones en directo</button>
 <button id="map3DReplay" type="button" hidden disabled>Repetir con datos reales</button>
-<button id="map3DDemo" type="button">Probar demostración</button>
 <button id="map3DCenter" type="button" aria-pressed="true">Cámara general</button>
 <button id="map3DChase" type="button" aria-pressed="false" disabled>Seguir coche</button>
 <label>Piloto <select id="map3DDriver"><option value="">Vista general</option></select></label>
@@ -159,6 +161,18 @@ tbody tr:hover{background:#30445b70}
 </div>
 <p id="map3DStatus" role="status">Preparando el circuito…</p>
 <p id="map3DFlags" class="info" aria-live="polite" hidden></p>
+<details id="mapCompare">
+<summary>Comparar pilotos</summary>
+<div class="map3d-toolbar">
+<label>Piloto A <select id="mapCompareA"></select></label>
+<label>Piloto B <select id="mapCompareB"></select></label>
+<button id="mapCompareDemo" type="button" disabled>Animar demostración</button>
+</div>
+<div class="map-compare scroll">
+<table aria-label="Comparación de tiempos entre pilotos"><thead><tr><th>Tiempo</th><th id="mapCompareHeadA">Piloto A</th><th id="mapCompareHeadB">Piloto B</th><th>B − A</th></tr></thead><tbody id="mapCompareTimes"></tbody></table>
+<p id="mapCompareNote" class="note"></p>
+</div>
+</details>
 <div id="map3DViewport" aria-label="Vista tridimensional del circuito"></div>
 <p id="map3DEnvironment" class="note" hidden>Carril de boxes en azul · Edificios con alturas aproximadas · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a> · <a href="./las-vegas-entorno.osm.json">Datos del entorno (ODbL)</a></p>
 <div class="map3d-toolbar">
@@ -179,7 +193,8 @@ tbody tr:hover{background:#30445b70}
 </main><footer>RENEGADOS RACING LIVE · Datos históricos OpenF1 · Proyecto independiente · La disponibilidad del directo no está garantizada. · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
 <script src="./marcas-circuitos.js?v=1"></script>
-<script src="./posiciones-estimadas.js?v=1"></script>
+<script src="./posiciones-estimadas.js?v=2"></script>
+<script src="./comparar-pilotos.js?v=1"></script>
 <script src="./panel-fia.js?v=1"></script>
 <script>
 "use strict";
@@ -198,6 +213,9 @@ function renderData(d) {
   const stint=stints.filter(row=>row.driver_number===id).sort((a,b)=>b.stint_number-a.stint_number)[0];
   return {driver,best,sectors,result,stint};
  }).sort((a,b)=>(a.result?.position ?? Infinity)-(b.result?.position ?? Infinity));
+ comparison.setRows(rows.map(({driver,best,sectors})=>({
+  id:driver.driver_number,name:driver.name_acronym,color:driver.team_colour,best:best?.lap_duration,sectors
+ })),"Histórico · mejores sectores registrados");
  const leader=rows[0]?.best?.lap_duration;
  const isRace=/^(Race|Sprint)$/i.test(d.sesion?.session_name ?? "");
  el("timing").innerHTML=rows.map(({driver,best,result,stint},i)=>{
@@ -236,6 +254,7 @@ let availableSessions=[];
 let circuitFeatures=[], circuitDownload;
 let raceCourse, raceMap, raceMapLoad, raceFlags={};
 const liveEstimate = createLivePositionEstimate(el("map3DLive"));
+const comparison = createDriverComparison(el,esc);
 let lastMeetingInfo=null, userSelectedCircuit=false, currentMeetingKey="";
 function liveCircuitText(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
 function setRaceFlags(flags) {
@@ -248,6 +267,7 @@ function selectRaceCourse(feature) {
  if (raceCourse?.id===next?.id) return;
  raceCourse=next;
  liveEstimate.setMap(null);
+ comparison.setMap(null,false);
  if (!el("map3DPanel").hidden) void renderRaceMap();
 }
 
@@ -263,7 +283,7 @@ async function renderRaceMap() {
  }
  if (!raceMap) status.textContent="Preparando el circuito…";
  try {
-  raceMapLoad ??= import("./mapa-entrenamientos-3d.js?v=8").then(module=>module.createMap3D(el)).catch(error=>{
+  raceMapLoad ??= import("./mapa-entrenamientos-3d.js?v=9").then(module=>module.createMap3D(el)).catch(error=>{
    raceMapLoad=undefined;
    throw error;
   });
@@ -272,6 +292,7 @@ async function renderRaceMap() {
   raceMap.setContext(course);
   raceMap.setRaceFlags(raceFlags);
   syncRaceEstimateMap();
+  comparison.setMap(raceMap,true);
   raceMap.show();
  } catch {
   status.textContent="No se pudo abrir el mapa 3D.";
@@ -453,6 +474,7 @@ function changeMode(mode){
  if (activeMode===mode) return;
  ++viewRevision;
  liveEstimate.reset();
+ comparison.setRows([],"");
  lastMeetingInfo=null;
  selectRaceCourse(null);
  setRaceFlags({});
@@ -633,6 +655,11 @@ async function refreshLive(){
  const order=Array.isArray(timing.Leaderboard) ? timing.Leaderboard : Object.keys(lines);
  const ds=order.map(id=>lines[id]).filter(driver=>/^\d+$/.test(driver?.RacingNumber ?? ""));
  liveSectorRows(ds,session);
+ comparison.setRows(ds.map(driver=>{
+  const id=String(driver.RacingNumber);
+  return {id,name:driver.Tla??id,color:driver.TeamColour,best:comparisonLapSeconds(driver.BestLapTime?.Value),
+   sectors:sectorBests[id]??[]};
+ }),"Mejores sectores recibidos");
  const now=Date.now(),nextPositions=new Map();
  const validPositions=ds.filter(d=>Number.isInteger(Number(d.Position))&&Number(d.Position)>0);
  // Comparar solo clasificaciones completas para no tratar pilotos ausentes como adelantamientos.
@@ -684,6 +711,7 @@ async function refreshLive(){
  }catch(error){
   if (revision!==viewRevision) return;
   liveEstimate.reset();
+  comparison.setRows([],"");
   setRaceFlags({});
   clearCircuitWeather("Meteorología no verificada");
   el("timing").innerHTML='<tr><td colspan="9">No hay datos recientes verificados.</td></tr>';

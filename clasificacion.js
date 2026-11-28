@@ -21,6 +21,7 @@ let busy = false;
 let lastSnapshot;
 let meeting, displayedMeeting, circuits, map3DLoad, map3D;
 const liveEstimate = createLivePositionEstimate(get("map3DLive"));
+const comparison = createDriverComparison(get,esc);
 let trackFlags = {};
 let clocks;
 const snapshotKey = "renegados-clasificacion-ultima-v1";
@@ -117,6 +118,7 @@ function render({data,events,receivedAt,bestSectors,clockMessages},online) {
  if (session.Meeting && (!meeting || meeting.Key!==session.Meeting.Key || meeting.Location!==session.Meeting.Location)) {
   meeting = session.Meeting;
   liveEstimate.setMap(null);
+  comparison.setMap(null,false);
   if (!get("map3DPanel").hidden) void showCircuit();
  }
  const status = String(session.SessionStatus ?? "").toLowerCase();
@@ -158,6 +160,10 @@ function render({data,events,receivedAt,bestSectors,clockMessages},online) {
   roundEnded ? "Ronda terminada. Esperando confirmación de los eliminados o el inicio de la siguiente ronda." :
   "Las posiciones en zona de eliminación son provisionales.";
 
+ comparison.setRows(rows.map(({driver,times})=>({
+  id:driver.RacingNumber,name:driver.Tla??driver.RacingNumber,color:driver.TeamColour,
+  best:times[phase-1] ? seconds(times[phase-1]) : null,sectors:sectorTimes[driver.RacingNumber]??[]
+ })), phase ? "Mejores sectores de la clasificación · vuelta de la Q"+phase : "Esperando tiempos de clasificación");
  const seenDividers = new Set();
  get("timing").innerHTML = rows.map(({driver,times,position})=>{
   const eliminated = pending || driver.KnockedOut!==true || !position ? 0 :
@@ -231,7 +237,7 @@ async function showCircuit() {
    status.textContent = "Trazado 3D no disponible para este circuito.";
    return;
   }
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=8").then(module=>module.createMap3D(get)).catch(error=>{
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=9").then(module=>module.createMap3D(get)).catch(error=>{
    map3DLoad=undefined;
    throw error;
   });
@@ -241,6 +247,7 @@ async function showCircuit() {
   map3D.setContext({name:current.Location ?? current.Circuit?.ShortName,id:course.properties.id,points:course.geometry.coordinates});
   map3D.setRaceFlags(trackFlags);
   liveEstimate.setMap(map3D,course.properties.id);
+  comparison.setMap(map3D,true);
   displayedMeeting = current;
   map3D.show();
  } catch {

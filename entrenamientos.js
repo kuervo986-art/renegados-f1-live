@@ -40,6 +40,8 @@ function updateEstimates(id,session,data,receivedAt) {
   return;
  }
  if (estimateSession!==id || receivedAt-estimateReceivedAt>20000) resetEstimates();
+ // El cruce llega entre dos consultas. Compensamos hasta media consulta de retraso.
+ const crossedAt = receivedAt-Math.min(4000,(receivedAt-estimateReceivedAt)/2);
  estimateSession = id;
  estimateReceivedAt = receivedAt;
 
@@ -62,7 +64,7 @@ function updateEstimates(id,session,data,receivedAt) {
     (previous.times[i]!=null || time!==previous.previousValues[i]));
    if (laps>previous.laps && previous.laps!=null && seconds(row.LastLapTime)>=45) passed[2]=true;
    const changed = passed.reduce((indices,value,i)=>value?[...indices,i]:indices,[]);
-   if (changed.length===1) anchor={sector:changed[0],at:receivedAt};
+   if (changed.length===1) anchor={sector:changed[0],at:crossedAt};
    if (!changed.length && !previous.blocked) anchor=previous.anchor;
   }
   estimatedDrivers.set(driver,{

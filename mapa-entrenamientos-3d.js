@@ -339,6 +339,7 @@ export function createMap3D(el,historical) {
  const cars=new Map();
  let circuit, archived, previousContext, staticKey, mode="", curve, samples, duration=0, time=0, demoSense=1;
  let comparisonLaps=new Map(), comparisonStart=0;
+ let liveEstimate, estimateRoster="";
  let frame=0, lastFrame=0, visible=false, playing=false, job=0, previousFocus;
  let fallback, vegasData;
  const chaseButton=el("map3DChase"), centerButton=el("map3DCenter");
@@ -502,7 +503,7 @@ export function createMap3D(el,historical) {
   return fallback;
  }
 
- async function staticTrack(demo=false,pair) {
+ async function staticTrack(demo=false,pair,estimate) {
   const request=++job;
   try {
    const course=await getCircuit();
@@ -514,9 +515,11 @@ export function createMap3D(el,historical) {
    const marks=setTrack(points.map(project),course.id);
    staticKey=course;
    demoSense=marks.forward??1;
-   mode=pair?"comparison-demo":demo?"demo":"static";
-   if (pair) {
-    comparisonLaps=new Map(pair.map((pilot,index)=>[String(pilot.id),pilot.best>=45 && pilot.best<=180 ? pilot.best : 89+index*2]));
+   mode=estimate?"live-estimate":pair?"comparison-demo":demo?"demo":"static";
+   liveEstimate=estimate;
+   estimateRoster="";
+   if (pair) comparisonLaps=new Map(pair.map((pilot,index)=>[String(pilot.id),pilot.best>=45 && pilot.best<=180 ? pilot.best : 89+index*2]));
+   if (pair || estimate) {
     comparisonStart=0;
     if (marks.finish) {
      const [x,y]=marks.finish[0];
@@ -660,6 +663,23 @@ export function createMap3D(el,historical) {
    syncTime();
   }
   lastFrame=now;
+  let tracked=0;
+  let nowMs;
+  if (mode==="live-estimate") {
+   nowMs=Date.now();
+   const roster=Array.from(liveEstimate.drivers());
+   const key=roster.map(({id,name,color})=>[id,name,color].join(":")).join("|");
+   if (key!==estimateRoster) {
+    const selected=drivers.value;
+    const chase=camera.userData.chase;
+    setCars(roster);
+    if (cars.has(selected)) {
+     drivers.value=selected;
+     setChase(chase);
+    }
+    estimateRoster=key;
+   }
+  }
   let index=0;
   for (const [id,car] of cars) {
    let pose;
@@ -668,6 +688,14 @@ export function createMap3D(el,historical) {
     pose={position:curve.getPointAt(fraction),direction:curve.getTangentAt(fraction).multiplyScalar(demoSense)};
    }
    if (mode==="replay") pose=positionAt(samples.get(id),time);
+   if (mode==="live-estimate") {
+    const progress=liveEstimate.progress(id,nowMs);
+    if (progress!=null) {
+     const fraction=((comparisonStart+demoSense*progress)%1+1)%1;
+     pose={position:curve.getPointAt(fraction),direction:curve.getTangentAt(fraction).multiplyScalar(demoSense)};
+     tracked++;
+    }
+   }
    if (mode==="comparison-demo") {
     const progress=Math.min(1,time/comparisonLaps.get(id));
     const fraction=((comparisonStart+demoSense*progress)%1+1)%1;
@@ -686,6 +714,12 @@ export function createMap3D(el,historical) {
     if (pose.direction.lengthSq()>.0001) car.rotation.y=Math.atan2(pose.direction.x,pose.direction.z);
    }
    index++;
+  }
+  if (mode==="live-estimate") {
+   const status=circuit.name+" · Posiciones estimadas por tiempos de sector. "+
+    (!liveEstimate.active()?"Esperando una sesión en directo.":
+     tracked?tracked+" de "+cars.size+" pilotos con posición reciente.":"Esperando nuevos pasos por sector.");
+   if (info.textContent!==status) info.textContent=status;
   }
   const focus=cars.get(drivers.value);
   if (focus?.visible && camera.userData.chase) {
@@ -729,6 +763,9 @@ export function createMap3D(el,historical) {
 
  return {
   playComparison,
+  playLiveEstimate(estimate) {
+   void staticTrack(false,undefined,estimate);
+  },
   setRaceFlags(flags) {
    raceFlags=flags;
    updateFlags();

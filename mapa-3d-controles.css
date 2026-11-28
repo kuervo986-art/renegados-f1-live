@@ -1,0 +1,36 @@
+.map3d-resize {
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ min-height:24px;
+ padding:3px 8px;
+ background:#152235;
+ border-block:1px solid #34465e;
+ color:#c4d2e6;
+ cursor:ns-resize;
+ font-size:12px;
+ touch-action:none;
+ user-select:none;
+}
+.map3d-resize::before {
+ content:"";
+ width:22px;
+ height:3px;
+ border-block:1px solid currentColor;
+}
+.map3d-resize:hover,.map3d-resize:focus-visible,.map3d-resize[data-dragging] {
+ background:#243951;
+ color:#fff;
+}
+#map3DViewport[hidden]+.map3d-resize,#map3DPanel:fullscreen .map3d-resize {display:none}
+#map3DPanel:fullscreen {
+ display:flex;
+ flex-direction:column;
+ overflow:auto;
+ background:#101a29;
+}
+#map3DPanel:fullscreen #map3DViewport {
+ flex:1 0 250px;
+ height:auto!important;
+}

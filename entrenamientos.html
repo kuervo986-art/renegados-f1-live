@@ -51,7 +51,7 @@ select{font:inherit;color:inherit;background:#24364c;border:1px solid #50627d;bo
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
-</script></head><body>
+</script><link rel="stylesheet" href="./mapa-3d-controles.css?v=1"></head><body>
 <header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>MONITOR DE ENTRENAMIENTOS · FP1 / FP2 / FP3</small></div><nav><a href="./">Inicio</a> · <a href="./monitor.html">🏁 Volver al monitor de carrera</a></nav></header>
 <main>
 <div class="toolbar"><button id="liveMode" aria-pressed="true">En directo</button><button id="historyMode" aria-pressed="false">Histórico</button><button id="refresh">Actualizar ahora</button><button id="map3DButton" type="button" aria-controls="map3DPanel" aria-expanded="false">Abrir mapa 3D</button><span class="status" id="status" role="status">Esperando datos…</span></div>
@@ -71,6 +71,9 @@ select{font:inherit;color:inherit;background:#24364c;border:1px solid #50627d;bo
 <button id="map3DCenter" type="button" aria-pressed="true">Cámara general</button>
 <button id="map3DChase" type="button" aria-pressed="false" disabled>Seguir coche</button>
 <label>Piloto <select id="map3DDriver"><option value="">Vista general</option></select></label>
+<button id="map3DZoomIn" type="button" aria-label="Acercar mapa">Zoom +</button>
+<button id="map3DZoomOut" type="button" aria-label="Alejar mapa">Zoom −</button>
+<button id="map3DFullscreen" type="button" aria-pressed="false">Pantalla completa</button>
 <button id="map3DClose" type="button">Cerrar 3D</button>
 </div>
 <p id="map3DStatus" role="status">Preparando el circuito…</p>
@@ -118,6 +121,6 @@ select{font:inherit;color:inherit;background:#24364c;border:1px solid #50627d;bo
 <script src="./marcas-circuitos.js?v=1"></script>
 <script src="./posiciones-estimadas.js?v=2"></script>
 <script src="./comparar-pilotos.js?v=1"></script>
-<script src="./entrenamientos.js?v=15"></script>
+<script src="./entrenamientos.js?v=16"></script>
 <script type="module" src="./radio-es.js?v=5"></script>
 </body></html>

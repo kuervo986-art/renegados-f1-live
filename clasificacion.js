@@ -237,7 +237,7 @@ async function showCircuit() {
    status.textContent = "Trazado 3D no disponible para este circuito.";
    return;
   }
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=9").then(module=>module.createMap3D(get)).catch(error=>{
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=10").then(module=>module.createMap3D(get)).catch(error=>{
    map3DLoad=undefined;
    throw error;
   });

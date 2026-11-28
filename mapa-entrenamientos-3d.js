@@ -334,8 +334,74 @@ function canvasRenderer(track,fleet,environment) {
  };
 }
 
+function mapResizeHandle(view) {
+ const handle=document.createElement("div");
+ handle.className="map3d-resize";
+ handle.tabIndex=0;
+ handle.setAttribute("role","separator");
+ handle.setAttribute("aria-orientation","horizontal");
+ handle.setAttribute("aria-controls",view.id);
+ handle.setAttribute("aria-label","Altura del mapa 3D");
+ handle.textContent="Arrastra para cambiar la altura";
+ view.after(handle);
+
+ const minimum=240;
+ const maximum=()=>Math.max(580,Math.round(window.innerHeight*1.25));
+ const height=()=>view.getBoundingClientRect().height;
+ const sync = () => {
+  if (!height() || document.fullscreenElement) return;
+  handle.setAttribute("aria-valuemin",String(minimum));
+  handle.setAttribute("aria-valuemax",String(Math.max(maximum(),Math.round(height()))));
+  handle.setAttribute("aria-valuenow",String(Math.round(height())));
+ };
+ const resize = next => {
+  view.style.height=THREE.MathUtils.clamp(next,minimum,maximum())+"px";
+  sync();
+ };
+ let drag;
+ handle.onpointerdown=event=>{
+  if (!event.isPrimary || event.button!==0) return;
+  drag={id:event.pointerId,y:event.clientY,height:height()};
+  handle.setPointerCapture(drag.id);
+  handle.dataset.dragging="";
+ };
+ handle.onpointermove=event=>{
+  if (drag?.id===event.pointerId) resize(drag.height+event.clientY-drag.y);
+ };
+ handle.onlostpointercapture=()=>{
+  drag=null;
+  delete handle.dataset.dragging;
+ };
+ handle.onkeydown=event=>{
+  const step=event.shiftKey?100:30;
+  const next={ArrowUp:height()-step,ArrowDown:height()+step,Home:minimum,End:maximum()}[event.key];
+  if (next===undefined) return;
+  event.preventDefault();
+  resize(next);
+ };
+ return sync;
+}
+
 export function createMap3D(el,historical) {
  const view=el("map3DViewport");
+ const panel=el("map3DPanel"), fullScreen=el("map3DFullscreen");
+ const syncHandle=mapResizeHandle(view);
+ let chaseZoom=1;
+ function syncFullscreen() {
+  const active=document.fullscreenElement===panel;
+  fullScreen.textContent=active?"Salir de pantalla completa":"Pantalla completa";
+  fullScreen.setAttribute("aria-pressed",String(active));
+ }
+ fullScreen.hidden=!document.fullscreenEnabled || !panel.requestFullscreen;
+ fullScreen.onclick=async()=>{
+  try {
+   if (document.fullscreenElement===panel) await document.exitFullscreen();
+   else await panel.requestFullscreen();
+  } catch {
+   el("map3DStatus").textContent="No se pudo abrir el mapa en pantalla completa.";
+  }
+ };
+ document.addEventListener("fullscreenchange",syncFullscreen);
  const info=el("map3DStatus"), timeline=el("map3DTime"), playButton=el("map3DPlay"), drivers=el("map3DDriver");
  const track=new THREE.Group(), fleet=new THREE.Group(), environment=new THREE.Group();
  const canvas=document.createElement("canvas");
@@ -381,6 +447,7 @@ export function createMap3D(el,historical) {
  }
 
  function center() {
+  chaseZoom=1;
   drivers.value="";
   setChase(false);
   camera.position.set(390,840,1110);
@@ -394,6 +461,7 @@ export function createMap3D(el,historical) {
   camera.aspect=width/height;
   camera.updateProjectionMatrix();
   renderer.setSize(width,height,false);
+  syncHandle();
  }
  new ResizeObserver(resize).observe(view);
  center();
@@ -753,7 +821,7 @@ export function createMap3D(el,historical) {
   const focus=cars.get(drivers.value);
   if (focus?.visible && camera.userData.chase) {
    const heading=new THREE.Vector3(Math.sin(focus.rotation.y),0,Math.cos(focus.rotation.y));
-   const desired=focus.position.clone().addScaledVector(heading,-95).add(new THREE.Vector3(0,63,0));
+   const desired=focus.position.clone().addScaledVector(heading,-95*chaseZoom).add(new THREE.Vector3(0,63*chaseZoom,0));
    const target=focus.position.clone().addScaledVector(heading,30);
    camera.position.lerp(desired,previousFocus?.equals(focus.position)?1:.19);
    controls.target.lerp(target,previousFocus?.equals(focus.position)?1:.25);
@@ -767,6 +835,18 @@ export function createMap3D(el,historical) {
   frame=requestAnimationFrame(draw);
  }
 
+ function zoom(factor) {
+  if (camera.userData.chase) {
+   chaseZoom=THREE.MathUtils.clamp(chaseZoom*factor,.4,2.5);
+   return;
+  }
+  const offset=camera.position.clone().sub(controls.target);
+  const distance=THREE.MathUtils.clamp(offset.length()*factor,controls.minDistance,controls.maxDistance);
+  camera.position.copy(controls.target).add(offset.setLength(distance));
+  controls.update();
+ }
+ el("map3DZoomIn").onclick=()=>zoom(.8);
+ el("map3DZoomOut").onclick=()=>zoom(1/.8);
  centerButton.onclick=center;
  chaseButton.onclick=()=>{
   if(!cars.size)return;
@@ -775,7 +855,7 @@ export function createMap3D(el,historical) {
   const car=cars.get(drivers.value);
   if (car?.visible) {
    const heading=new THREE.Vector3(Math.sin(car.rotation.y),0,Math.cos(car.rotation.y));
-   camera.position.copy(car.position).addScaledVector(heading,-95).add(new THREE.Vector3(0,63,0));
+   camera.position.copy(car.position).addScaledVector(heading,-95*chaseZoom).add(new THREE.Vector3(0,63*chaseZoom,0));
    controls.target.copy(car.position).addScaledVector(heading,30);
    controls.update();
   }
@@ -826,6 +906,7 @@ export function createMap3D(el,historical) {
    } else if (!mode || (mode==="static" && circuit && staticKey?.name!==circuit.name)) void staticTrack();
   },
   hide() {
+   if (document.fullscreenElement===panel) void document.exitFullscreen().catch(()=>{});
    visible=false;
    playing=false; syncTime();
    cancelAnimationFrame(frame); frame=0;

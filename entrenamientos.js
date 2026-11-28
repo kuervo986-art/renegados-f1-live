@@ -550,7 +550,7 @@ async function openMap3D() {
  el("map3DButton").setAttribute("aria-expanded","true");
  el("map3DPanel").scrollIntoView({block:"start",behavior:"smooth"});
  try {
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=9").then(module=>module.createMap3D(el,historical));
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=10").then(module=>module.createMap3D(el,historical));
   map3D = await map3DLoad;
   updateMap3D();
   if (!el("map3DPanel").hidden) map3D.show();

@@ -21,6 +21,9 @@ let map3D;
 let map3DLoad;
 let replayContext;
 let circuit3D;
+let comparisonRows=[];
+let comparisonSource="";
+let comparisonOptions="";
 const snapshotKey = "renegados-entrenamientos-ultima-sesion-v1";
 let lastPractice;
 try {
@@ -238,6 +241,7 @@ async function renderMap(location, shortName, revision, sessionId) {
 function clearPanels(message) {
  replayContext = null;
  circuit3D = null;
+ setComparisonRows([],"");
  updateMap3D();
  renderTiming([],message);
  renderEvents(null,[]);
@@ -287,6 +291,7 @@ function renderSnapshot(snapshot, revision, online) {
   el("phaseStatus").textContent += " El receptor todavía no entrega tiempos de vuelta.";
  }
  renderTiming(rows);
+ setComparisonRows(rows,online?"En directo":"Últimos datos recibidos");
  renderEvents(fia,rows);
  renderWeather(weather);
  renderRadios(radios,rows,session);
@@ -456,6 +461,7 @@ function renderHistory(data,session,revision) {
  renderWeather(weather.at(-1));
  renderRadios(radios,rows);
  replayContext = {session, laps, rows};
+ setComparisonRows(rows,"Histórico");
  updateMap3D();
  void renderMap(session.location,session.circuit_short_name,revision);
  lapData={laps,stints};
@@ -530,6 +536,50 @@ function switchMode(mode) {
 
 function updateMap3D() {
  map3D?.setContext(circuit3D,replayContext);
+ renderComparison();
+}
+
+function setComparisonRows(rows,source) {
+ comparisonRows=rows;
+ comparisonSource=source;
+ const entries=rows.map(row=>[String(row.id),row.name]).sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
+ const signature=JSON.stringify(entries);
+ if (signature!==comparisonOptions) {
+  comparisonOptions=signature;
+  for (const [index,key] of ["mapCompareA","mapCompareB"].entries()) {
+   const select=el(key), previous=select.value;
+   setOptions(select,entries,"Elige piloto");
+   select.value=entries.some(([id])=>id===previous) ? previous : String(rows[index]?.id ?? "");
+  }
+ }
+ renderComparison();
+}
+
+function selectedComparison() {
+ return ["mapCompareA","mapCompareB"].map(key=>comparisonRows.find(row=>String(row.id)===el(key).value));
+}
+
+function renderComparison() {
+ const [a,b]=selectedComparison();
+ const ready=a && b && a!==b;
+ const header=(key,row,placeholder)=>{
+  const color=/^[a-f\d]{6}$/i.test(row?.color ?? "") ? "#"+row.color : "#8093ac";
+  el(key).innerHTML=row ? '<span class="pilot-dot" style="background:'+color+'"></span>'+esc(row.name) : placeholder;
+ };
+ header("mapCompareHeadA",a,"Piloto A");
+ header("mapCompareHeadB",b,"Piloto B");
+ el("mapCompareDemo").disabled=!ready || !map3D || !circuit3D;
+ el("mapCompareReplay").disabled=!ready || !map3D || !replayContext?.laps?.length;
+ el("mapCompareNote").textContent=!ready ? "Elige dos pilotos distintos." :
+  comparisonSource+" · "+(replayContext?"Sectores de la mejor vuelta registrada.":"Últimos sectores recibidos. La animación de prueba es simulada.");
+ const metrics=[["Mejor vuelta","best",lapTime],...["S1","S2","S3"].map((label,i)=>[label,i,sectorTime])];
+ el("mapCompareTimes").innerHTML=metrics.map(([label,key,format])=>{
+  const left=key==="best"?a?.best:a?.sectors[key];
+  const right=key==="best"?b?.best:b?.sectors[key];
+  const diff=left!=null && right!=null ? right-left : null;
+  const delta=diff===null?"—":(diff>0?"+":"")+diff.toFixed(3);
+  return '<tr><th scope="row">'+label+'</th><td>'+format(left??null)+'</td><td>'+format(right??null)+'</td><td>'+delta+'</td></tr>';
+ }).join("");
 }
 
 async function openMap3D() {
@@ -537,9 +587,9 @@ async function openMap3D() {
  el("map3DButton").setAttribute("aria-expanded","true");
  el("map3DPanel").scrollIntoView({block:"start",behavior:"smooth"});
  try {
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=4").then(module=>module.createMap3D(el,historical));
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=7").then(module=>module.createMap3D(el,historical));
   map3D = await map3DLoad;
-  map3D.setContext(circuit3D,replayContext);
+  updateMap3D();
   if (!el("map3DPanel").hidden) map3D.show();
  } catch {
   map3DLoad = null;
@@ -548,6 +598,10 @@ async function openMap3D() {
 }
 
 el("map3DButton").onclick=openMap3D;
+el("mapCompareA").onchange=renderComparison;
+el("mapCompareB").onchange=renderComparison;
+el("mapCompareDemo").onclick=()=>void map3D?.playComparison(selectedComparison(),true);
+el("mapCompareReplay").onclick=()=>void map3D?.playComparison(selectedComparison());
 el("map3DClose").onclick=()=>{
  el("map3DPanel").hidden=true;
  el("map3DButton").setAttribute("aria-expanded","false");

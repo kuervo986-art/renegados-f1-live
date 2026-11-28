@@ -43,6 +43,10 @@ select{font:inherit;color:inherit;background:#24364c;border:1px solid #50627d;bo
 .radio-es{padding:9px 12px;border-top:1px solid #34465e;font-size:12px}.radio-es p{margin:6px 0}
 .radio-es audio{display:block;width:100%;margin-top:6px}.radio-es audio[hidden]{display:none}
 .radio-action{font-size:12px;padding:5px 8px}
+.map-compare{padding:0 12px 10px}
+.map-compare td,.map-compare th{text-align:center;padding:5px 8px}
+.map-compare th:first-child,.map-compare td:first-child{text-align:left}
+.map-compare .pilot-dot{display:inline-block;width:.65em;height:.65em;margin-right:.45em;border-radius:50%}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
@@ -69,6 +73,19 @@ select{font:inherit;color:inherit;background:#24364c;border:1px solid #50627d;bo
 <button id="map3DClose" type="button">Cerrar 3D</button>
 </div>
 <p id="map3DStatus" role="status">Preparando el circuito…</p>
+<details id="mapCompare">
+<summary class="note">Comparar pilotos</summary>
+<div class="map3d-toolbar">
+<label>Piloto A <select id="mapCompareA"></select></label>
+<label>Piloto B <select id="mapCompareB"></select></label>
+<button id="mapCompareDemo" type="button" disabled>Animar demostración</button>
+<button id="mapCompareReplay" type="button" disabled>Repetir vueltas con GPS histórico</button>
+</div>
+<div class="map-compare scroll">
+<table aria-label="Comparación de tiempos entre pilotos"><thead><tr><th>Tiempo</th><th id="mapCompareHeadA">Piloto A</th><th id="mapCompareHeadB">Piloto B</th><th>B − A</th></tr></thead><tbody id="mapCompareTimes"></tbody></table>
+<p id="mapCompareNote" class="note"></p>
+</div>
+</details>
 <div id="map3DViewport" aria-label="Vista tridimensional del circuito"></div>
 <p id="map3DEnvironment" class="note" hidden>Carril de boxes en azul · Edificios con alturas aproximadas · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a> · <a href="./las-vegas-entorno.osm.json">Datos del entorno (ODbL)</a></p>
 <div class="map3d-toolbar">
@@ -98,6 +115,6 @@ select{font:inherit;color:inherit;background:#24364c;border:1px solid #50627d;bo
 </main><footer>RENEGADOS RACING LIVE · Monitor de entrenamientos · Receptor comunitario y OpenF1 · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
 <script src="./marcas-circuitos.js?v=1"></script>
-<script src="./entrenamientos.js?v=10"></script>
+<script src="./entrenamientos.js?v=11"></script>
 <script type="module" src="./radio-es.js?v=5"></script>
 </body></html>

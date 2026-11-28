@@ -338,6 +338,7 @@ export function createMap3D(el,historical) {
  grid.position.y=-2.8; scene.add(grid);
  const cars=new Map();
  let circuit, archived, previousContext, staticKey, mode="", curve, samples, duration=0, time=0, demoSense=1;
+ let comparisonLaps=new Map(), comparisonStart=0;
  let frame=0, lastFrame=0, visible=false, playing=false, job=0, previousFocus;
  let fallback, vegasData;
  const chaseButton=el("map3DChase"), centerButton=el("map3DCenter");
@@ -462,12 +463,13 @@ export function createMap3D(el,historical) {
   return marks;
  }
 
- function setCars(list) {
+ function setCars(list,staggerLabels=false) {
   cars.clear(); disposeGroup(fleet);
   drivers.replaceChildren(new Option("Vista general",""));
   for (const {id,name,color} of list) {
    const safeColor=/^[a-f0-9]{6}$/i.test(color)?parseInt(color,16):0xa9b9ce;
    const car=carModel(safeColor,String(name||id));
+   if (staggerLabels) car.children.at(-1).position.y+=cars.size*15;
    cars.set(String(id),car);
    fleet.add(car);
    drivers.add(new Option(name||id,id));
@@ -500,7 +502,7 @@ export function createMap3D(el,historical) {
   return fallback;
  }
 
- async function staticTrack(demo=false) {
+ async function staticTrack(demo=false,pair) {
   const request=++job;
   try {
    const course=await getCircuit();
@@ -512,12 +514,26 @@ export function createMap3D(el,historical) {
    const marks=setTrack(points.map(project),course.id);
    staticKey=course;
    demoSense=marks.forward??1;
-   mode=demo?"demo":"static";
-   setCars(demo?DEMO_COLORS.map((color,index)=>({id:index+1,name:"Demo "+(index+1),color:color.toString(16)})):[]);
-   setPlayback(demo?90:0);
+   mode=pair?"comparison-demo":demo?"demo":"static";
+   if (pair) {
+    comparisonLaps=new Map(pair.map((pilot,index)=>[String(pilot.id),pilot.best>=45 && pilot.best<=180 ? pilot.best : 89+index*2]));
+    comparisonStart=0;
+    if (marks.finish) {
+     const [x,y]=marks.finish[0];
+     let nearest=Infinity;
+     for (let i=0;i<800;i++) {
+      const point=curve.getPointAt(i/800);
+      const distance=(point.x-x)**2+(point.z+y)**2;
+      if (distance<nearest) {nearest=distance;comparisonStart=i/800;}
+     }
+    }
+   }
+   setCars(pair ?? (demo?DEMO_COLORS.map((color,index)=>({id:index+1,name:"Demo "+(index+1),color:color.toString(16)})):[]),Boolean(pair));
+   setPlayback(pair ? Math.max(...comparisonLaps.values()) : demo?90:0);
    info.textContent=course.name+(demo?" · Demostración 3D con coches ficticios.":" · Vista 3D del trazado.")+
     (marks.finish?" Damero: meta aproximada.":" Meta sin referencia disponible.")+" Flechas: sentido de marcha.";
-   if (demo) { playing=true; syncTime(); }
+   if (pair) info.textContent=course.name+" · "+pair.map(pilot=>pilot.name).join(" vs. ")+" · Demostración de una vuelta con posiciones simuladas.";
+   if (demo || pair) { playing=true; syncTime(); }
    center();
    if(course.id==="us-2023") {
     vegasData ??= fetch("./las-vegas-entorno.osm.json?v=1",{signal:AbortSignal.timeout(10000)}).then(response=>{
@@ -532,6 +548,58 @@ export function createMap3D(el,historical) {
    }
   } catch {
    if (request===job) info.textContent=curve?"No se pudo cargar el entorno de Las Vegas.":"No se pudo cargar el trazado del circuito.";
+  }
+ }
+
+ async function playComparison(pair,demo=false) {
+  if (pair.length!==2 || !pair[0] || !pair[1] || String(pair[0].id)===String(pair[1].id)) return;
+  if (demo) return staticTrack(false,pair);
+  if (!archived) return;
+  const {session,laps}=archived;
+  const request=++job;
+  mode="loading";
+  setCars([]);
+  setPlayback(0);
+  info.textContent="Buscando posiciones GPS históricas de ambos pilotos…";
+  try {
+   const traces=await Promise.all(pair.map(async pilot=>{
+    const lap=laps.filter(item=>String(item.driver_number)===String(pilot.id) && !item.is_pit_out_lap &&
+     item.lap_duration>=45 && item.lap_duration<=180 && Number.isFinite(Date.parse(item.date_start)))
+     .sort((a,b)=>a.lap_duration-b.lap_duration)[0];
+    if (!lap) throw Error("Falta una vuelta completa de "+pilot.name+".");
+    const start=Date.parse(lap.date_start);
+    const end=start+Math.ceil(lap.lap_duration*1000);
+    const raw=await historical("location",{session_key:session.session_key,driver_number:pilot.id,
+     "date>":new Date(start-750).toISOString(),"date<":new Date(end+750).toISOString()});
+    const points=validPositions(raw).filter(point=>String(point.driver_number)===String(pilot.id))
+     .sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+    if (points.length<35 || Date.parse(points[0].date)-start>2500 || end-Date.parse(points.at(-1).date)>2500)
+     throw Error("Faltan coordenadas de la vuelta de "+pilot.name+".");
+    return {pilot,lap,points,start};
+   }));
+   if (request!==job) return;
+   const course=traces[0].points.filter(point=>{
+    const elapsed=Date.parse(point.date)-traces[0].start;
+    return elapsed>=0 && elapsed<=traces[0].lap.lap_duration*1000;
+   }).map(point=>xyz(point,1));
+   const project=normalizer(course);
+   samples=new Map(traces.map(({pilot,points,start})=>[String(pilot.id),carsInWindow(points,start,project).get(String(pilot.id))]));
+   comparisonLaps=new Map(traces.map(({pilot,lap})=>[String(pilot.id),lap.lap_duration]));
+   setTrack(course.map(project),null,true);
+   setCars(pair,true);
+   setPlayback(Math.max(...comparisonLaps.values()));
+   mode="comparison-replay";
+   info.textContent="Repetición GPS · "+traces.map(({pilot,lap})=>pilot.name+" · vuelta "+lap.lap_number).join(" / ");
+   center();
+   playing=visible;
+   syncTime();
+  } catch (error) {
+   if (request!==job) return;
+   mode="static";
+   info.textContent=error.status===401||error.status===403 ?
+    "OpenF1 restringe ahora el GPS histórico. Puedes usar la demostración." :
+    error.status===429 ? "OpenF1 ha limitado las consultas. Inténtalo de nuevo en unos segundos." :
+    (error.message || "No hay posiciones históricas para ambos pilotos.");
   }
  }
 
@@ -600,6 +668,17 @@ export function createMap3D(el,historical) {
     pose={position:curve.getPointAt(fraction),direction:curve.getTangentAt(fraction).multiplyScalar(demoSense)};
    }
    if (mode==="replay") pose=positionAt(samples.get(id),time);
+   if (mode==="comparison-demo") {
+    const progress=Math.min(1,time/comparisonLaps.get(id));
+    const fraction=((comparisonStart+demoSense*progress)%1+1)%1;
+    const direction=curve.getTangentAt(fraction).multiplyScalar(demoSense);
+    const side=new THREE.Vector3(direction.z,0,-direction.x).normalize();
+    pose={position:curve.getPointAt(fraction).addScaledVector(side,index===0?-4:4),direction};
+   }
+   if (mode==="comparison-replay") {
+    const series=samples.get(id);
+    pose=positionAt(series,Math.max(series[0].time,Math.min(time,comparisonLaps.get(id),series.at(-1).time)));
+   }
    car.visible=Boolean(pose);
    if (pose) {
     car.position.copy(pose.position);
@@ -649,6 +728,7 @@ export function createMap3D(el,historical) {
  timeline.oninput=()=>{time=Number(timeline.value); syncTime();};
 
  return {
+  playComparison,
   setRaceFlags(flags) {
    raceFlags=flags;
    updateFlags();

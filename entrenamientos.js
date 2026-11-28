@@ -148,15 +148,10 @@ function renderEvents(events, rows) {
   (events?"Sin avisos de límites de pista detectados.":"Sin datos disponibles.");
 }
 
-function renderWeather(weather) {
- const wx = weather?.Weather ?? weather;
- const values = [
-  ["Aire",wx?.AirTemp??wx?.air_temperature," °C"],["Pista",wx?.TrackTemp??wx?.track_temperature," °C"],
-  ["Humedad",wx?.Humidity??wx?.humidity," %"],["Viento",wx?.WindSpeed??wx?.wind_speed," m/s"]
- ].filter(([,value])=>number(value)!=null).map(([label,value,unit])=>label+" "+number(value)+unit);
- const rain = wx?.Rainfall ?? wx?.rainfall;
- if (rain != null) values.push(Number(rain)===1?"Lluvia detectada":"Sin lluvia detectada");
- el("weather").textContent = values.join(" · ") || "Sin datos meteorológicos.";
+function renderWeather(weather,periodo) {
+ const text=textoMeteorologiaMapa(weather,periodo);
+ el("weather").textContent=text;
+ el("map3DWeather").textContent=text;
 }
 
 let renderedRadios;
@@ -293,7 +288,7 @@ function renderSnapshot(snapshot, revision, online) {
  renderTiming(rows);
  comparison.setRows(rows,online?"En directo":"Últimos datos recibidos");
  renderEvents(fia,rows);
- renderWeather(weather);
+ renderWeather(weather,online?"":"Última lectura");
  renderRadios(radios,rows,session);
  void renderMap(meeting.Location,meeting.Circuit?.ShortName,revision,id);
 }
@@ -462,7 +457,7 @@ function renderHistory(data,session,revision) {
  el("phaseStatus").textContent = "Histórico de OpenF1 · "+rows.length+" pilotos";
  renderTiming(rows);
  renderEvents(events,rows);
- renderWeather(weather.at(-1));
+ renderWeather(weather.at(-1),"Histórico");
  renderRadios(radios,rows);
  replayContext = {session, laps, rows};
  comparison.setRows(rows,"Histórico");
@@ -550,7 +545,7 @@ async function openMap3D() {
  el("map3DButton").setAttribute("aria-expanded","true");
  el("map3DPanel").scrollIntoView({block:"start",behavior:"smooth"});
  try {
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=10").then(module=>module.createMap3D(el,historical));
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=11").then(module=>module.createMap3D(el,historical));
   map3D = await map3DLoad;
   updateMap3D();
   if (!el("map3DPanel").hidden) map3D.show();

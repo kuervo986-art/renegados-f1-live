@@ -113,7 +113,8 @@ function renderClocks() {
  total.title=complete ? "Clasificación finalizada" : "Cuenta atrás hasta el cierre programado";
 }
 
-function render({data,events,receivedAt,bestSectors,clockMessages},online) {
+function render({data,events,receivedAt,bestSectors,clockMessages,weather},online) {
+ get("map3DWeather").textContent=textoMeteorologiaMapa(weather,online?"":"Última lectura");
  const session = data.Session;
  if (session.Meeting && (!meeting || meeting.Key!==session.Meeting.Key || meeting.Location!==session.Meeting.Location)) {
   meeting = session.Meeting;
@@ -237,7 +238,7 @@ async function showCircuit() {
    status.textContent = "Trazado 3D no disponible para este circuito.";
    return;
   }
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=10").then(module=>module.createMap3D(get)).catch(error=>{
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=11").then(module=>module.createMap3D(get)).catch(error=>{
    map3DLoad=undefined;
    throw error;
   });
@@ -273,14 +274,19 @@ async function refresh() {
   const receivedAt = Date.now();
   liveEstimate.update(data,data.Session,receivedAt);
   const prior = lastSnapshot?.data.Session.Key===data.Session.Key ? lastSnapshot : null;
-  const snapshot = {data,receivedAt,events:prior?.events,clockMessages:prior?.clockMessages,bestSectors:bestSectorTimes(data,prior?.bestSectors)};
+  const snapshot = {data,receivedAt,events:prior?.events,clockMessages:prior?.clockMessages,bestSectors:bestSectorTimes(data,prior?.bestSectors),weather:prior?.weather};
   render(snapshot,true);
-  try {
-   const fia = await read(base,"race-control");
-   snapshot.events = fia.RaceControl ?? fia.Messages;
-   snapshot.clockMessages = clockEvents(snapshot.events,prior?.clockMessages);
-   render(snapshot,true);
-  } catch {}
+  await Promise.allSettled([
+   read(base,"race-control").then(fia=>{
+    snapshot.events = fia.RaceControl ?? fia.Messages;
+    snapshot.clockMessages = clockEvents(snapshot.events,prior?.clockMessages);
+    render(snapshot,true);
+   }),
+   read(base,"weather").then(weather=>{
+    snapshot.weather=weather;
+    get("map3DWeather").textContent=textoMeteorologiaMapa(weather);
+   })
+  ]);
   if (String(data.Session.SessionStatus).toLowerCase()!=="inactive") {
    lastSnapshot = snapshot;
    try { sessionStorage.setItem(snapshotKey,JSON.stringify(snapshot)); } catch {}

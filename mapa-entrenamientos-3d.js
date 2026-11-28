@@ -6,6 +6,8 @@ const DEMO_COLORS = [0xff5268,0x66e2d5,0xff963d,0x799dff,0x5dc87d,0xcc94ff];
 // Cada número comienza en el panel correspondiente y termina en el siguiente.
 const vegasPanels = [.974,.010,.050,.094,.161,.208,.260,.284,.301,.327,.381,.414,.439,.486,.551,.612,.687,.796,.842,.894,.938];
 const vegasTiming = [.980469,1.246,1.526,1.980469];
+// Curvas del plano FIA de Catar 2026, medidas sobre la geometría local de Lusail.
+const lusailCorners=[.0884,.1526,.1965,.2704,.3015,.3543,.4398,.4714,.4948,.5394,.5925,.6499,.6863,.7283,.7827,.8715];
 const timingColors = [0x5074bb,0x347e85,0x835bac];
 const flagPaint = {
  YELLOW:[0xffd336,"Amarilla"],"DOUBLE YELLOW":[0xffd336,"Doble amarilla"],
@@ -511,6 +513,27 @@ export function createMap3D(el,historical) {
   flagStrips.set("track",marker(0,1,20,.65,0xffd336));
  }
 
+ function addLusailCorners(lap) {
+  lusailCorners.forEach((fraction,index)=>{
+   const u=lap ? (fraction+.040039)%1 : fraction;
+   const point=curve.getPointAt(u);
+   const before=curve.getPointAt((u+.994)%1);
+   const after=curve.getPointAt((u+.006)%1);
+   const outside=point.clone().sub(before.add(after).multiplyScalar(.5));
+   outside.y=0;
+   const label=textSprite("C"+(index+1));
+   const ctx=label.material.map.image.getContext("2d");
+   ctx.fillStyle="#164057";
+   ctx.fillRect(0,0,128,56);
+   ctx.fillStyle="#d2faff";
+   ctx.fillText("C"+(index+1),64,29);
+   label.material.map.needsUpdate=true;
+   label.position.copy(point).addScaledVector(outside.normalize(),28);
+   label.position.y+=12;
+   track.add(label);
+  });
+ }
+
  function setTrack(points,id,lap=false) {
   disposeGroup(track);
   disposeGroup(environment);
@@ -522,6 +545,9 @@ export function createMap3D(el,historical) {
    track.add(new THREE.Mesh(roadGeometry(curve,width,height),material));
   }
   if (flagsNote && id==="us-2023") addVegasSectors();
+  const numbered=(id??(lap ? circuit?.id : null))==="qa-2004";
+  if (numbered) addLusailCorners(lap);
+  el("map3DGuide").hidden=!numbered;
   updateFlags();
   const marks=marcasCircuito(points.map(point=>[point.x,-point.z]),id,lap);
   function paint(mark,outline,color) {

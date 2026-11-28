@@ -147,7 +147,7 @@ tbody tr:hover{background:#30445b70}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
-</script><link rel="stylesheet" href="./mapa-3d-controles.css?v=1"></head><body><header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>CENTRO DE CONTROL · MONITOR PROFESIONAL · ESPAÑOL</small></div><div><a href="./repeticion.html">Repetición clásica</a> · <a href="./directo.html">Monitor directo</a> · <a href="./">Inicio</a></div></header><main>
+</script><link rel="stylesheet" href="./mapa-3d-controles.css?v=2"></head><body><header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>CENTRO DE CONTROL · MONITOR PROFESIONAL · ESPAÑOL</small></div><div><a href="./repeticion.html">Repetición clásica</a> · <a href="./directo.html">Monitor directo</a> · <a href="./">Inicio</a></div></header><main>
 <div class="controls"><button id="modeHistory" class="primary" type="button">Histórico</button><button id="modeLive" type="button">En directo</button><button id="modeQual" type="button" onclick="window.location.href=&quot;./clasificacion.html&quot;">⏱️ Clasificación</button><label id="historyYearLabel">Temporada <select id="year"><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label><button class="primary" id="find">Buscar Grandes Premios</button><label id="historyCircuitLabel">Circuito <select id="circuit"><option value="">Primero busca una temporada</option></select></label><select id="session" aria-label="Sesión"><option value="">Selecciona sesión</option></select><button id="load">Cargar datos</button><button id="map3DButton" type="button" aria-controls="map3DPanel" aria-expanded="false">Abrir mapa 3D</button><span id="state" class="status" role="status">Modo histórico: no se muestran posiciones de coches inventadas.</span></div>
 <div id="liveSummary" class="panel" hidden style="padding:9px 13px;margin-bottom:10px"><strong class="live-title">🏎️ DATOS DE CARRERA EN DIRECTO</strong><p id="liveMeta" class="info" role="status">Esperando conexión con el proveedor.</p><label>Mapa de circuito <select id="liveCircuit"><option value="">Cargando circuitos…</option></select></label> <button id="liveMap" type="button">Cargar trazado</button> <button id="liveRefresh" type="button">Actualizar ahora</button> <small>Comprobación automática cada 5 segundos. El proveedor puede no ofrecer una carrera en directo.</small></div><section id="map3DPanel" class="panel" aria-labelledby="map3DTitle" hidden>
 <h2 id="map3DTitle">Circuito en 3D</h2>
@@ -163,6 +163,10 @@ tbody tr:hover{background:#30445b70}
 <button id="map3DClose" type="button">Cerrar 3D</button>
 </div>
 <p id="map3DStatus" role="status">Preparando el circuito…</p>
+<div class="map3d-info">
+<p id="map3DWeather">Meteorología no disponible</p>
+<p id="map3DGuide" hidden>C1 = curva 1 · P3 = tercer puesto · +1V = una vuelta por detrás del líder</p>
+</div>
 <p id="map3DFlags" class="info" aria-live="polite" hidden></p>
 <details id="mapCompare">
 <summary>Comparar pilotos</summary>
@@ -196,6 +200,7 @@ tbody tr:hover{background:#30445b70}
 </main><footer>RENEGADOS RACING LIVE · Datos históricos OpenF1 · Proyecto independiente · La disponibilidad del directo no está garantizada. · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
 <script src="./marcas-circuitos.js?v=1"></script>
+<script src="./meteorologia-mapa.js?v=1"></script>
 <script src="./posiciones-estimadas.js?v=2"></script>
 <script src="./comparar-pilotos.js?v=1"></script>
 <script src="./panel-fia.js?v=1"></script>
@@ -255,7 +260,7 @@ function draw(points, circuitId) {
 }
 let availableSessions=[];
 let circuitFeatures=[], circuitDownload;
-let raceCourse, raceMap, raceMapLoad, raceFlags={};
+let raceCourse, raceMap, raceMapLoad, raceFlags={}, raceWeather;
 const liveEstimate = createLivePositionEstimate(el("map3DLive"));
 const comparison = createDriverComparison(el,esc);
 let lastMeetingInfo=null, userSelectedCircuit=false, currentMeetingKey="";
@@ -269,6 +274,7 @@ function selectRaceCourse(feature) {
  const next=feature && {name:feature.properties.location || feature.properties.name,id:feature.properties.id,points:feature.geometry.coordinates};
  if (raceCourse?.id===next?.id) return;
  raceCourse=next;
+ renderRaceMapWeather();
  liveEstimate.setMap(null);
  comparison.setMap(null,false);
  if (!el("map3DPanel").hidden) void renderRaceMap();
@@ -286,7 +292,7 @@ async function renderRaceMap() {
  }
  if (!raceMap) status.textContent="Preparando el circuito…";
  try {
-  raceMapLoad ??= import("./mapa-entrenamientos-3d.js?v=10").then(module=>module.createMap3D(el)).catch(error=>{
+  raceMapLoad ??= import("./mapa-entrenamientos-3d.js?v=11").then(module=>module.createMap3D(el)).catch(error=>{
    raceMapLoad=undefined;
    throw error;
   });
@@ -482,6 +488,8 @@ function changeMode(mode){
  selectRaceCourse(null);
  setRaceFlags({});
  activeMode=mode;const live=mode==="live";
+ raceWeather=null;
+ renderRaceMapWeather();
  el("modeLive").classList.toggle("primary",live);el("modeHistory").classList.toggle("primary",!live);
  for(const id of ["historyYearLabel","find","historyCircuitLabel","circuit","session","load"])el(id).hidden=live;
  el("liveSummary").hidden=!live;
@@ -587,7 +595,14 @@ function radioUrl(r,sessionPath){
   return url.href;
  }catch(e){return ""}
 }
+function renderRaceMapWeather(){
+ const matches = activeMode==="live" && lastMeetingInfo && raceCourse &&
+  circuitFeatures[findLiveCircuit(lastMeetingInfo.timing,lastMeetingInfo.status).index]?.properties.id===raceCourse.id;
+ el("map3DWeather").textContent=textoMeteorologiaMapa(matches ? raceWeather : null);
+}
 function clearCircuitWeather(message){
+ raceWeather=null;
+ renderRaceMapWeather();
  const target=el("weatherStrip");
  target.hidden=activeMode!=="live";
  target.innerHTML='<span class="wx">'+esc(message||"Meteorología no disponible")+'</span>';
@@ -602,14 +617,16 @@ function renderCircuitWeather(result){
  if(result.status!=="fulfilled"||result.value?.vigente!==true){
   clearCircuitWeather("Meteorología sin datos verificados");return;
  }
- const raw=result.value.datos?.Weather;
+ const raw=result.value.datos?.Weather??result.value.datos;
  const data=raw&&typeof raw==="object"?(raw.WeatherData&&typeof raw.WeatherData==="object"?raw.WeatherData:raw):null;
  if(!data){clearCircuitWeather("Meteorología no disponible");return}
+ raceWeather=data;
+ renderRaceMapWeather();
  const specs=[
   ["🌡️ Ambiente",data.AirTemp??data.AirTemperature,-50,65,"°C",1],
   ["🔥 Pista",data.TrackTemp??data.TrackTemperature,-30,85,"°C",1],
   ["💧 Humedad",data.Humidity,0,100,"%",0],
-  ["💨 Viento",data.WindSpeed,0,100," km/h",1],
+  ["💨 Viento",data.WindSpeed,0,100," m/s",1],
   ["🧭 Dirección",data.WindDirection,0,360,"°",0],
   ["☔ Lluvia",data.Rainfall,0,1,"",0]
  ];
@@ -649,7 +666,10 @@ async function refreshLive(){
   "Último mensaje a las "+fiaTimeFormat.format(when),"Hace "+Math.max(0,Math.round(age))+" s"].filter(Boolean).join(" · ");
  el("state").textContent="● RECEPTOR CONECTADO · DATOS RECIENTES";
  el("state").style.borderColor="#35875f";
+ const previousSession=lastMeetingInfo?.timing;
+ if ((previousSession?.Session??previousSession?.SessionInfo)?.Key!==session.Key) raceWeather=null;
  syncLiveCircuit(timing,status);
+ renderRaceMapWeather();
  syncRaceEstimateMap();
  if (/^(?:race|sprint(?: race)?)$/i.test(session.Type ?? "") || /^(?:race|sprint(?: race)?|carrera(?: al sprint)?)$/i.test(session.Name ?? "")) {
   liveEstimate.update(timing,session,Date.now());

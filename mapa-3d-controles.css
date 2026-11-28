@@ -34,3 +34,14 @@
  flex:1 0 250px;
  height:auto!important;
 }
+
+.map3d-info {
+ display:flex;
+ flex-wrap:wrap;
+ gap:4px 20px;
+ padding:0 12px 8px;
+ color:#c4d2e6;
+ font-size:13px;
+}
+.map3d-info p {margin:0}
+#map3DWeather {color:#d8f3f2}

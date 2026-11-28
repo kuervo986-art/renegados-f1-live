@@ -20,6 +20,7 @@ const tyreColors = {SOFT:"#ff7e88",MEDIUM:"#ffd275",HARD:"#f5f5f5",INTERMEDIATE:
 let busy = false;
 let lastSnapshot;
 let meeting, displayedMeeting, circuits, map3DLoad, map3D;
+const liveEstimate = createLivePositionEstimate(get("map3DLive"));
 let trackFlags = {};
 let clocks;
 const snapshotKey = "renegados-clasificacion-ultima-v1";
@@ -115,6 +116,7 @@ function render({data,events,receivedAt,bestSectors,clockMessages},online) {
  const session = data.Session;
  if (session.Meeting && (!meeting || meeting.Key!==session.Meeting.Key || meeting.Location!==session.Meeting.Location)) {
   meeting = session.Meeting;
+  liveEstimate.setMap(null);
   if (!get("map3DPanel").hidden) void showCircuit();
  }
  const status = String(session.SessionStatus ?? "").toLowerCase();
@@ -229,7 +231,7 @@ async function showCircuit() {
    status.textContent = "Trazado 3D no disponible para este circuito.";
    return;
   }
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=5").then(module=>module.createMap3D(get)).catch(error=>{
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=8").then(module=>module.createMap3D(get)).catch(error=>{
    map3DLoad=undefined;
    throw error;
   });
@@ -238,6 +240,7 @@ async function showCircuit() {
   get("map3DViewport").hidden = false;
   map3D.setContext({name:current.Location ?? current.Circuit?.ShortName,id:course.properties.id,points:course.geometry.coordinates});
   map3D.setRaceFlags(trackFlags);
+  liveEstimate.setMap(map3D,course.properties.id);
   displayedMeeting = current;
   map3D.show();
  } catch {
@@ -252,6 +255,7 @@ async function refresh() {
   const {base,data} = await liveData();
   const name = String(data.Session.Name ?? data.Session.Type ?? "");
   if (!/qualif|shootout/i.test(name)) {
+   liveEstimate.reset();
    if (lastSnapshot) render(lastSnapshot,false);
    else {
     get("status").textContent = "Sesión del receptor · "+nombreSesion(name);
@@ -260,6 +264,7 @@ async function refresh() {
    return;
   }
   const receivedAt = Date.now();
+  liveEstimate.update(data,data.Session,receivedAt);
   const prior = lastSnapshot?.data.Session.Key===data.Session.Key ? lastSnapshot : null;
   const snapshot = {data,receivedAt,events:prior?.events,clockMessages:prior?.clockMessages,bestSectors:bestSectorTimes(data,prior?.bestSectors)};
   render(snapshot,true);
@@ -274,6 +279,7 @@ async function refresh() {
    try { sessionStorage.setItem(snapshotKey,JSON.stringify(snapshot)); } catch {}
   }
  } catch {
+  liveEstimate.reset();
   if (lastSnapshot) render(lastSnapshot,false);
   else get("status").textContent = "Buscando datos recientes del receptor…";
  } finally {

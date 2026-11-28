@@ -149,6 +149,7 @@ tbody tr:hover{background:#30445b70}
 <div id="liveSummary" class="panel" hidden style="padding:9px 13px;margin-bottom:10px"><strong class="live-title">🏎️ DATOS DE CARRERA EN DIRECTO</strong><p id="liveMeta" class="info" role="status">Esperando conexión con el proveedor.</p><label>Mapa de circuito <select id="liveCircuit"><option value="">Cargando circuitos…</option></select></label> <button id="liveMap" type="button">Cargar trazado</button> <button id="liveRefresh" type="button">Actualizar ahora</button> <small>Comprobación automática cada 5 segundos. El proveedor puede no ofrecer una carrera en directo.</small></div><section id="map3DPanel" class="panel" aria-labelledby="map3DTitle" hidden>
 <h2 id="map3DTitle">Circuito en 3D</h2>
 <div class="map3d-toolbar">
+<button id="map3DLive" type="button" disabled>Posiciones estimadas en directo</button>
 <button id="map3DReplay" type="button" hidden disabled>Repetir con datos reales</button>
 <button id="map3DDemo" type="button">Probar demostración</button>
 <button id="map3DCenter" type="button" aria-pressed="true">Cámara general</button>
@@ -178,6 +179,7 @@ tbody tr:hover{background:#30445b70}
 </main><footer>RENEGADOS RACING LIVE · Datos históricos OpenF1 · Proyecto independiente · La disponibilidad del directo no está garantizada. · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
 <script src="./marcas-circuitos.js?v=1"></script>
+<script src="./posiciones-estimadas.js?v=1"></script>
 <script src="./panel-fia.js?v=1"></script>
 <script>
 "use strict";
@@ -233,6 +235,7 @@ function draw(points, circuitId) {
 let availableSessions=[];
 let circuitFeatures=[], circuitDownload;
 let raceCourse, raceMap, raceMapLoad, raceFlags={};
+const liveEstimate = createLivePositionEstimate(el("map3DLive"));
 let lastMeetingInfo=null, userSelectedCircuit=false, currentMeetingKey="";
 function liveCircuitText(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
 function setRaceFlags(flags) {
@@ -244,6 +247,7 @@ function selectRaceCourse(feature) {
  const next=feature && {name:feature.properties.location || feature.properties.name,id:feature.properties.id,points:feature.geometry.coordinates};
  if (raceCourse?.id===next?.id) return;
  raceCourse=next;
+ liveEstimate.setMap(null);
  if (!el("map3DPanel").hidden) void renderRaceMap();
 }
 
@@ -259,7 +263,7 @@ async function renderRaceMap() {
  }
  if (!raceMap) status.textContent="Preparando el circuito…";
  try {
-  raceMapLoad ??= import("./mapa-entrenamientos-3d.js?v=6").then(module=>module.createMap3D(el)).catch(error=>{
+  raceMapLoad ??= import("./mapa-entrenamientos-3d.js?v=8").then(module=>module.createMap3D(el)).catch(error=>{
    raceMapLoad=undefined;
    throw error;
   });
@@ -267,6 +271,7 @@ async function renderRaceMap() {
   if (raceCourse!==course || el("map3DPanel").hidden) return;
   raceMap.setContext(course);
   raceMap.setRaceFlags(raceFlags);
+  syncRaceEstimateMap();
   raceMap.show();
  } catch {
   status.textContent="No se pudo abrir el mapa 3D.";
@@ -318,6 +323,12 @@ function findLiveCircuit(timing,status){
   return {index,score};
  }).filter(x=>x.score>=3).sort((a,b)=>b.score-a.score);
  return {index:matches.length&&(matches.length===1||matches[0].score>matches[1].score)?matches[0].index:-1,identity:details.join("|")};
+}
+function syncRaceEstimateMap(){
+ const index = activeMode==="live" && lastMeetingInfo
+  ? findLiveCircuit(lastMeetingInfo.timing,lastMeetingInfo.status).index : -1;
+ const circuitId = circuitFeatures[index]?.properties.id;
+ liveEstimate.setMap(raceMap,circuitId===raceCourse?.id ? circuitId : undefined);
 }
 function syncLiveCircuit(timing,status){
  lastMeetingInfo={timing,status};
@@ -441,13 +452,15 @@ async function raceFeed() {
 function changeMode(mode){
  if (activeMode===mode) return;
  ++viewRevision;
+ liveEstimate.reset();
+ lastMeetingInfo=null;
  selectRaceCourse(null);
  setRaceFlags({});
  activeMode=mode;const live=mode==="live";
  el("modeLive").classList.toggle("primary",live);el("modeHistory").classList.toggle("primary",!live);
  for(const id of ["historyYearLabel","find","historyCircuitLabel","circuit","session","load"])el(id).hidden=live;
  el("liveSummary").hidden=!live;
- if(live){clearCircuitWeather("Consultando meteorología…");el("sectors").innerHTML='<tr><td colspan="4">Consultando sectores…</td></tr>';previousPositions.clear();positionHighlights.clear();positionChanges=[];initLiveCircuit();el("timing").innerHTML='<tr><td colspan="9">Comprobando datos en directo…</td></tr>';el("fia").innerHTML='<div class="info">Comprobando avisos FIA…</div>';el("mapStatus").textContent="Las posiciones de los coches solo aparecen con coordenadas verificadas. La fuente gratuita actual no garantiza GPS en directo.";el("outline").setAttribute("d","");el("track").setAttribute("d","");el("placeholder").textContent="GPS en directo no disponible";refreshLive();if(!liveTimer)liveTimer=setInterval(()=>{if(activeMode==="live")refreshLive()},5000)}
+ if(live){clearCircuitWeather("Consultando meteorología…");el("sectors").innerHTML='<tr><td colspan="4">Consultando sectores…</td></tr>';previousPositions.clear();positionHighlights.clear();positionChanges=[];initLiveCircuit();el("timing").innerHTML='<tr><td colspan="9">Comprobando datos en directo…</td></tr>';el("fia").innerHTML='<div class="info">Comprobando avisos FIA…</div>';el("mapStatus").textContent="El mapa 3D ofrece posiciones estimadas en los circuitos compatibles.";el("outline").setAttribute("d","");el("track").setAttribute("d","");el("placeholder").textContent="GPS en directo no disponible";refreshLive();if(!liveTimer)liveTimer=setInterval(()=>{if(activeMode==="live")refreshLive()},5000)}
  else {el("marks2D").replaceChildren();el("weatherStrip").hidden=true;el("sectors").innerHTML='<tr><td colspan="4">Selecciona una sesión histórica.</td></tr>';el("state").textContent="Modo histórico. Elige temporada, circuito y sesión.";el("liveMeta").textContent="Monitor histórico seleccionado.";el("radios").innerHTML='<div class="info">Las radios se consultan en modo directo.</div>';el("limitsInfo").textContent="Control disponible en el modo directo.";el("limits").innerHTML='<tr><td colspan="4">Selecciona En directo para consultar los límites de pista.</td></tr>';el("timing").innerHTML='<tr><td colspan="9">Selecciona una sesión histórica.</td></tr>';el("fia").innerHTML='<div class="info">Selecciona una sesión para consultar los mensajes FIA.</div>';el("placeholder").textContent="Selecciona una sesión para cargar el circuito";el("outline").setAttribute("d","");el("track").setAttribute("d","");el("mapStatus").textContent="Mapa histórico pendiente de cargar."}
 }
 function pitStops(d){const value=d.NumberOfPitStops??d.PitStopCount??d.PitStopsCount??null;const n=Number(value);return value!==null&&value!==""&&Number.isInteger(n)&&n>=0&&n<30?String(n):"—"}
@@ -612,6 +625,10 @@ async function refreshLive(){
  el("state").textContent="● RECEPTOR CONECTADO · DATOS RECIENTES";
  el("state").style.borderColor="#35875f";
  syncLiveCircuit(timing,status);
+ syncRaceEstimateMap();
+ if (/^(?:race|sprint(?: race)?)$/i.test(session.Type ?? "") || /^(?:race|sprint(?: race)?|carrera(?: al sprint)?)$/i.test(session.Name ?? "")) {
+  liveEstimate.update(timing,session,Date.now());
+ } else liveEstimate.reset();
  const lines=timing.Lines ?? {};
  const order=Array.isArray(timing.Leaderboard) ? timing.Leaderboard : Object.keys(lines);
  const ds=order.map(id=>lines[id]).filter(driver=>/^\d+$/.test(driver?.RacingNumber ?? ""));
@@ -666,6 +683,7 @@ async function refreshLive(){
  ]);
  }catch(error){
   if (revision!==viewRevision) return;
+  liveEstimate.reset();
   setRaceFlags({});
   clearCircuitWeather("Meteorología no verificada");
   el("timing").innerHTML='<tr><td colspan="9">No hay datos recientes verificados.</td></tr>';

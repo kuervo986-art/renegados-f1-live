@@ -21,80 +21,7 @@ let map3D;
 let map3DLoad;
 let replayContext;
 let circuit3D;
-// Lusail 2026, longitudes de los sectores publicadas en el plano de la FIA.
-const estimatedTracks = {"qa-2004":[2.075/5.419,1.594/5.419,1.750/5.419]};
-const estimatedDrivers = new Map();
-let estimateSession;
-let estimateReceivedAt = 0;
-
-function resetEstimates() {
- estimateSession = null;
- estimateReceivedAt = 0;
- estimatedDrivers.clear();
- updateEstimateButton();
-}
-
-function updateEstimates(id,session,data,receivedAt) {
- if (!/^(started|active)$/i.test(session.SessionStatus??"")) {
-  resetEstimates();
-  return;
- }
- if (estimateSession!==id || receivedAt-estimateReceivedAt>20000) resetEstimates();
- // El cruce llega entre dos consultas. Compensamos hasta media consulta de retraso.
- const crossedAt = receivedAt-Math.min(4000,(receivedAt-estimateReceivedAt)/2);
- estimateSession = id;
- estimateReceivedAt = receivedAt;
-
- const currentIds = new Set();
- for (const row of list(data.Lines)) {
-  const driver = String(row?.RacingNumber??"");
-  if (!/^\d+$/.test(driver)) continue;
-  currentIds.add(driver);
-  const previous = estimatedDrivers.get(driver);
-  const times = [0,1,2].map(i=>seconds(row.Sectors?.[i]));
-  const lastTimes = [0,1,2].map(i=>{
-   const time = times[i]??seconds(row.Sectors?.[i]?.PreviousValue)??previous?.lastTimes[i];
-   return time>=15 && time<=60 ? time : null;
-  });
-  const laps = number(row.NumberOfLaps);
-  const blocked = row.InPit || row.PitOut || row.Stopped || row.Retired;
-  let anchor = null;
-  if (previous && !blocked) {
-   const passed = times.map((time,i)=>time>=15 && time<=120 && time!==previous.times[i] &&
-    (previous.times[i]!=null || time!==previous.previousValues[i]));
-   if (laps>previous.laps && previous.laps!=null && seconds(row.LastLapTime)>=45) passed[2]=true;
-   const changed = passed.reduce((indices,value,i)=>value?[...indices,i]:indices,[]);
-   if (changed.length===1) anchor={sector:changed[0],at:crossedAt};
-   if (!changed.length && !previous.blocked) anchor=previous.anchor;
-  }
-  estimatedDrivers.set(driver,{
-   id:driver,name:row.Tla??driver,color:row.TeamColour,blocked,anchor,times,lastTimes,laps,
-   previousValues:[0,1,2].map(i=>seconds(row.Sectors?.[i]?.PreviousValue))
-  });
- }
- for (const driver of estimatedDrivers.keys()) {
-  if (!currentIds.has(driver)) estimatedDrivers.delete(driver);
- }
- updateEstimateButton();
-}
-
-function estimateProgress(driver,lengths,now) {
- if (!driver?.anchor || now-estimateReceivedAt>20000) return null;
- const next = (driver.anchor.sector+1)%3;
- const length = lengths[next];
- const start = next===0 ? 0 : next===1 ? lengths[0] : 1-length;
- const expected = driver.lastTimes[next]??95*length;
- const age = (now-driver.anchor.at)/1000;
- if (age>expected+8) return null;
- return start+Math.min(.98,Math.max(0,age/expected))*length;
-}
-
-function updateEstimateButton() {
- const button = el("map3DLive");
- const supported = Boolean(estimatedTracks[circuit3D?.id]);
- button.disabled = !map3D || state.mode!=="live" || !estimateSession || !supported;
- button.title = supported ? "Disponible durante los entrenamientos en directo" : "Prueba disponible en Lusail";
-}
+const liveEstimate = createLivePositionEstimate(el("map3DLive"));
 let comparisonRows=[];
 let comparisonSource="";
 let comparisonOptions="";
@@ -313,7 +240,7 @@ async function renderMap(location, shortName, revision, sessionId) {
 }
 
 function clearPanels(message) {
- resetEstimates();
+ liveEstimate.reset();
  replayContext = null;
  circuit3D = null;
  setComparisonRows([],"");
@@ -384,7 +311,7 @@ async function refreshLive() {
   const part = practicePart(session.Name??session.SessionName) ||
    (session.Type==="Practice" && [1,2,3].includes(number(session.Number)) ? number(session.Number) : 0);
   if (!part) {
-   resetEstimates();
+   liveEstimate.reset();
    if (lastPractice) {
     renderSnapshot(lastPractice,revision,false);
     el("phaseStatus").textContent = "Mostrando los últimos entrenamientos. Esperando la próxima sesión.";
@@ -399,12 +326,12 @@ async function refreshLive() {
   const prior = lastPractice?.id===id ? lastPractice : null;
   const rows = liveRows(data);
   if (prior?.rows.some(row=>row.best!=null) && !rows.some(row=>row.best!=null)) {
-   resetEstimates();
+   liveEstimate.reset();
    renderSnapshot(prior,revision,false);
    return;
   }
   if (!prior) clearPanels("Esperando el cronometraje de la sesión.");
-  updateEstimates(id,session,data,receivedAt);
+  liveEstimate.update(data,session,receivedAt);
   const snapshot = {...prior,id,part,session,rows,receivedAt};
   savePractice(snapshot);
   renderSnapshot(snapshot,revision,true);
@@ -430,7 +357,7 @@ async function refreshLive() {
   ]);
  } catch {
   if (state.revision!==revision) return;
-  resetEstimates();
+  liveEstimate.reset();
   if (lastPractice) renderSnapshot(lastPractice,revision,false);
   else {
    clearPanels("Esperando cronometraje de entrenamientos.");
@@ -600,7 +527,7 @@ function switchMode(mode) {
  if (mode===state.mode) return;
  state.mode=mode;
  ++state.revision;
- resetEstimates();
+ liveEstimate.reset();
  el("liveMode").setAttribute("aria-pressed",String(mode==="live"));
  el("historyMode").setAttribute("aria-pressed",String(mode==="history"));
  el("historyControls").hidden=mode!=="history";
@@ -616,7 +543,7 @@ function switchMode(mode) {
 
 function updateMap3D() {
  map3D?.setContext(circuit3D,replayContext);
- updateEstimateButton();
+ liveEstimate.setMap(map3D,circuit3D?.id);
  renderComparison();
 }
 
@@ -679,15 +606,6 @@ async function openMap3D() {
 }
 
 el("map3DButton").onclick=openMap3D;
-el("map3DLive").onclick=()=>{
- const lengths = estimatedTracks[circuit3D?.id];
- if (!map3D || !lengths || !estimateSession) return;
- map3D.playLiveEstimate({
-  drivers:()=>estimatedDrivers.values(),
-  progress:(id,now)=>estimateProgress(estimatedDrivers.get(id),lengths,now),
-  active:()=>Boolean(estimateSession) && Date.now()-estimateReceivedAt<=20000
- });
-};
 el("mapCompareA").onchange=renderComparison;
 el("mapCompareB").onchange=renderComparison;
 el("mapCompareDemo").onclick=()=>void map3D?.playComparison(selectedComparison(),true);

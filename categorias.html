@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Categoría · RENEGADOS RACING LIVE</title>
+<link rel="stylesheet" href="./categorias.css?v=1">
+<link rel="stylesheet" href="./mapa-3d-controles.css?v=2">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="./">RENEGADOS <strong>RACING LIVE</strong></a>
+<nav aria-label="Categorías"><a href="./">Inicio</a><a href="./formula1.html">F1</a><a data-series="f2" href="?serie=f2">F2</a><a data-series="f3" href="?serie=f3">F3</a><a data-series="academy" href="?serie=academy">F1 Academy</a></nav>
+</header>
+<main class="shell">
+<h1 id="category">Categoría</h1>
+<div class="toolbar">
+<label>Ronda de 2026 <select id="round" disabled></select></label>
+<label>Sesión <select id="session" disabled></select></label>
+<button id="liveMode" type="button" aria-pressed="false">En directo</button>
+<a id="officialTiming" class="button" target="_blank" rel="noopener noreferrer">Cronometraje oficial ↗</a>
+<a id="officialCalendar" class="shortcut" target="_blank" rel="noopener noreferrer">Calendario oficial ↗</a>
+</div>
+<section class="panel" id="map3DPanel" aria-labelledby="map3DTitle" hidden>
+<div class="panel-head"><h2 id="map3DTitle">Mapa 3D</h2></div>
+<div class="map3d-toolbar">
+<button id="map3DCenter" aria-pressed="true">Cámara general</button>
+<button id="map3DZoomIn" aria-label="Acercar mapa">Zoom +</button>
+<button id="map3DZoomOut" aria-label="Alejar mapa">Zoom −</button>
+<button id="map3DFullscreen" aria-pressed="false">Pantalla completa</button>
+<button id="map3DClose">Cerrar 3D</button>
+<button id="map3DChase" disabled>Seguir coche</button>
+<select id="map3DDriver" aria-label="Piloto"><option value="">Vista general</option></select>
+<button id="map3DLive" hidden disabled>Volver a posiciones en directo</button>
+<button id="map3DReplay" hidden disabled>Repetir</button>
+</div>
+<p id="map3DStatus" class="note" role="status">Preparando el circuito…</p>
+<p id="map3DWeather" class="note" hidden></p>
+<p id="map3DGuide" class="note" hidden>C1 = curva 1</p>
+<div id="map3DViewport" aria-label="Vista tridimensional del circuito"></div>
+<p id="map3DEnvironment" class="note" hidden>Entorno de Las Vegas · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a></p>
+<div hidden>
+<button id="map3DPlay" disabled>Reproducir</button>
+<select id="map3DSpeed" aria-label="Velocidad"><option value="1">1×</option></select>
+<input id="map3DTime" type="range" aria-label="Tiempo de repetición">
+<output id="map3DClock"></output>
+</div>
+</section>
+<div class="dashboard">
+<section class="panel" aria-labelledby="resultsHeading">
+<div class="panel-head"><h2 id="resultsHeading">Tiempos y resultados</h2><a id="officialRound" class="shortcut" target="_blank" rel="noopener noreferrer" hidden>Resultados y horarios oficiales ↗</a></div>
+<p id="data-status" class="panel-body muted" role="status">Cargando resultados…</p>
+<div class="table-wrap"><table id="results" hidden>
+<thead><tr><th scope="col">Pos.</th><th scope="col">N.º</th><th scope="col">Piloto</th><th scope="col">Equipo</th><th scope="col" id="timeLabel">Tiempo</th><th scope="col">Diferencia</th><th scope="col">Vueltas</th><th scope="col" id="bestLabel">Mejor vuelta</th><th class="live-sector" scope="col" hidden>S1</th><th class="live-sector" scope="col" hidden>S2</th><th class="live-sector" scope="col" hidden>S3</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+<aside class="panel" aria-labelledby="circuitHeading">
+<div class="panel-head"><h2 id="circuitHeading">Circuito</h2><button id="openMap" aria-controls="map3DPanel" aria-expanded="false" disabled>Abrir mapa 3D</button></div>
+<svg id="track" viewBox="0 0 480 240" role="img" aria-label="Trazado del circuito">
+<path id="outline" fill="none" stroke="#34465f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="course" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="referenceMarks"></g>
+</svg>
+<p id="mapNote" class="note">Elige una ronda para ver su circuito.</p>
+</aside>
+</div>
+</main>
+<footer>Renegados Racing Live · Proyecto independiente creado por Kuervo.</footer>
+<script src="./marcas-circuitos.js?v=1"></script>
+<script src="./posiciones-estimadas.js?v=2"></script>
+<script src="./meteorologia-mapa.js?v=1"></script>
+<script src="./categorias-directo.js?v=1"></script>
+<script src="./categorias.js?v=1" defer></script>
+</body>
+</html>

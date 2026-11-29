@@ -45,53 +45,48 @@ tbody tr:hover{background:#30445b70}
 .layout>.limits-compact{grid-column:2;grid-row:2;align-self:start}.limits-compact h2{padding:9px 12px;font-size:12px}.limits-compact #limitsInfo{font-size:10px;line-height:1.35;padding:7px 10px;margin:0}.limits-compact .scroll{max-height:165px!important}.limits-compact th,.limits-compact td{padding:6px 9px;font-size:11px}.limits-compact th{font-size:9px}@media(max-width:1180px){.layout>.limits-compact{grid-column:2;grid-row:auto}}@media(max-width:750px){.layout>.limits-compact{grid-column:1}}
 
 .layout-toolbar{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin:0 0 9px;color:#a6b9cf;font-size:11px}.layout-toolbar button{padding:6px 10px;font-size:11px}
-#dashboardGrid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
-#dashboardGrid>.panel{flex:1 1 29%;min-width:min(100%,300px);margin:0}
-#dashboardGrid>.panel.limits-compact{grid-column:auto;grid-row:auto;flex:1 1 28%}
-#dashboardGrid>.panel.dragging{opacity:.85;outline:2px dashed #ff9aae}
-#dashboardGrid>.panel.drop-target{outline:3px solid #ff9aae;outline-offset:3px;box-shadow:0 0 0 6px #f1486122}
-#dashboardGrid>.panel>h2{cursor:grab;user-select:none;touch-action:pan-y}
-#dashboardGrid>.panel>h2:active{cursor:grabbing}
-@media(max-width:900px){#dashboardGrid>.panel{flex-basis:46%}}
-@media(max-width:650px){#dashboardGrid>.panel{flex-basis:100%}.layout-toolbar{justify-content:space-between}}
-
-/* Cronometraje de parrilla completa: 22 filas visibles, sin scroll interno vertical */
-#dashboardGrid>.panel:has(#timing){flex:1 1 36%;min-width:min(100%,475px)}
-#dashboardGrid .timing{max-height:none;overflow-x:auto;overflow-y:visible}
+#dashboardGrid{display:grid;grid-template-columns:var(--monitor-columns,repeat(3,minmax(0,1fr)));gap:12px;align-items:start}
+.monitor-column{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:48px;padding-bottom:20px}
+.monitor-column>.panel{display:flex;flex-direction:column;min-width:0;min-height:0;height:var(--panel-height,var(--panel-default,395px));margin:0;position:relative}
+.monitor-column>.panel[hidden]{display:none}
+.monitor-column>.panel:has(#timing),.monitor-column>.fiaCol{--panel-default:700px}
+.monitor-column>.circuitCol{--panel-default:520px}
+.monitor-column>.panel:has(#radios){--panel-default:320px}
+.monitor-column>.panel>h2{flex:none;cursor:grab;user-select:none;touch-action:pan-y}
+.monitor-column>.panel>h2:active{cursor:grabbing}
+.monitor-panel-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.monitor-panel-footer{display:flex;flex:none;height:18px;justify-content:flex-end;border-top:1px solid var(--stroke)}
+.monitor-panel-footer .monitor-resize-handle{width:30px;border:0;border-radius:0;background:transparent;cursor:nwse-resize;touch-action:none;padding:0;color:var(--muted)}
+.monitor-resize-handle::after{content:"";display:block;margin:0 5px 0 auto;width:10px;height:10px;background:repeating-linear-gradient(135deg,transparent 0 3px,currentColor 3px 4px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.monitor-resize-handle:focus-visible{outline-offset:-2px}
+@media(min-width:901px){
+ .monitor-column:last-child .monitor-panel-footer{justify-content:flex-start}
+ .monitor-column:last-child .monitor-resize-handle{cursor:nesw-resize;transform:scaleX(-1)}
+}
+.monitor-column>.panel.dragging{opacity:.55}
+.monitor-column>.panel:is([data-drop=before],[data-drop=after])::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:#ff8da0;pointer-events:none}
+.monitor-column>.panel[data-drop=after]::after{inset:auto 0 0}
+.monitor-column[data-drop=end]{box-shadow:inset 0 -4px #ff8da0}
+#dashboardGrid .timing,#dashboardGrid .limits-compact .scroll,#dashboardGrid .sectors-compact .scroll{max-height:none!important;height:auto!important;overflow:visible}
+#dashboardGrid :is(.fiaCol,#raceCommentary) .monitor-panel-body{display:flex;flex-direction:column;overflow:hidden}
+#dashboardGrid :is(#fia,#raceCommentaryFeed){flex:1;min-height:0;height:auto;max-height:none;overflow:auto;overscroll-behavior:contain}
 #dashboardGrid .timing table{font-size:11px;line-height:1.15}
 #dashboardGrid .timing th{padding:7px 4px;font-size:9px}
 #dashboardGrid .timing td{padding:5px 4px;height:28px}
 #dashboardGrid #timing td:first-child{font-size:12px}
 #dashboardGrid #timing td:nth-child(2){font-size:11px}
-#dashboardGrid #timing .tyre-pill,#dashboardGrid #timing .pit-pill{font-size:10px;padding:2px 4px}
-@media(max-width:720px){#dashboardGrid>.panel:has(#timing){min-width:0;flex-basis:100%}}
-#dashboardGrid>.panel.limits-compact{flex:0 1 calc(50% - 6px);width:calc(50% - 6px);max-width:calc(50% - 6px);min-width:300px}@media(max-width:700px){#dashboardGrid>.panel.limits-compact{flex:1 1 100%;width:100%;max-width:100%;min-width:0}}
-#dashboardGrid>.panel.limits-compact,#dashboardGrid>.panel.sectors-compact{flex:0 1 calc(50% - 6px);width:calc(50% - 6px);max-width:calc(50% - 6px);min-width:0}#dashboardGrid>.panel.sectors-compact h2{padding:9px 12px;font-size:12px}#dashboardGrid>.panel.sectors-compact .info{padding:7px 10px;font-size:10px}#dashboardGrid>.panel.sectors-compact th,#dashboardGrid>.panel.sectors-compact td{padding:6px 8px;font-size:11px}@media(max-width:750px){#dashboardGrid>.panel.limits-compact,#dashboardGrid>.panel.sectors-compact{flex:1 1 100%;width:100%;max-width:100%}}
-/* Filas estables: tres paneles principales y dos paneles a media anchura */
-#dashboardGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:start}
-#dashboardGrid>.panel{width:auto;max-width:none;min-width:0;grid-column:span 2;flex:none}
-#dashboardGrid>.panel:has(#timing){min-width:0;flex:none;grid-column:span 2}
-#dashboardGrid>.panel.limits-compact,#dashboardGrid>.panel.sectors-compact{width:auto;max-width:none;min-width:0;flex:none;grid-column:span 3;grid-row:auto}
-@media(max-width:1100px){#dashboardGrid>.panel{grid-column:span 3}#dashboardGrid>.panel.limits-compact,#dashboardGrid>.panel.sectors-compact{grid-column:span 3}}
-@media(max-width:720px){#dashboardGrid>.panel,#dashboardGrid>.panel:has(#timing),#dashboardGrid>.panel.limits-compact,#dashboardGrid>.panel.sectors-compact{grid-column:span 6}}
-/* Tres paneles superiores alineados; avisos FIA con scroll ocupando toda la columna */
-@media(min-width:1101px){
- #dashboardGrid{align-items:stretch}
- #dashboardGrid>.panel:has(#timing),#dashboardGrid>.panel:has(#map),#dashboardGrid>.panel.fiaCol{height:700px;min-height:700px;align-self:stretch}
- #dashboardGrid>.panel:has(#map){display:flex;flex-direction:column}
- #dashboardGrid>.panel:has(#map)>.inside{display:flex;flex-direction:column;flex:1;min-height:0}
- #dashboardGrid #map{flex:1;min-height:470px;height:auto}
- #dashboardGrid>.panel.fiaCol{display:flex;flex-direction:column;overflow:hidden}
- #dashboardGrid>.panel.fiaCol #fia{display:block;flex:1 1 0;min-height:0;height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#dashboardGrid #timing :is(.tyre-pill,.pit-pill){font-size:10px;padding:2px 4px}
+#dashboardGrid .circuitCol .inside{display:flex;flex-direction:column;height:100%;min-height:0}
+#dashboardGrid .circuit-map-wrap{flex:1;display:flex;min-height:140px}
+#dashboardGrid #map{height:100%;min-height:0;flex:1}
+@media(max-width:900px){
+ #dashboardGrid{grid-template-columns:minmax(0,1fr)}
+ .monitor-column{padding-bottom:0;min-height:0}
+ .monitor-column:not(:has(>.panel:not([hidden]))){display:none}
+ #dashboardGrid.moving-panels>.monitor-column{display:flex;min-height:36px}
+ .monitor-panel-footer .monitor-resize-handle{cursor:ns-resize}
 }
-@media(max-width:1100px){#dashboardGrid>.panel.fiaCol #fia{height:465px;max-height:465px;overflow-y:auto}}
-
-/* FIA escritorio: altura fija real, sin restricciones CSS heredadas */
-@media(min-width:1101px){
- #dashboardGrid>.panel.fiaCol{height:700px!important;min-height:700px!important;max-height:700px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
- #dashboardGrid>.panel.fiaCol>h2{flex:0 0 auto!important}
- #dashboardGrid>.panel.fiaCol>#fia{height:calc(700px - 48px)!important;max-height:calc(700px - 48px)!important;min-height:0!important;flex:1 1 auto!important;overflow-y:auto!important;overflow-x:hidden!important}
-}
+@media(max-width:650px){.layout-toolbar{justify-content:space-between;flex-wrap:wrap}}
 
 /* Compactación SOLO de cabecera y controles: paneles principales intactos */
 @media(min-width:1101px){
@@ -111,19 +106,10 @@ tbody tr:hover{background:#30445b70}
  .layout-toolbar button{padding:4px 8px}
 }
 
-/* Segunda fila: límites y sectores exactamente iguales, 10 filas visibles */
-#dashboardGrid>.panel.limits-compact,#dashboardGrid>.panel.sectors-compact{height:395px;min-height:395px;max-height:395px;display:flex;flex-direction:column;overflow:hidden}
-#dashboardGrid>.panel.limits-compact>h2,#dashboardGrid>.panel.sectors-compact>h2{height:38px;flex:0 0 38px;padding:10px 12px}
-#dashboardGrid>.panel.limits-compact>.info,#dashboardGrid>.panel.sectors-compact>.info{height:41px;flex:0 0 41px;padding:7px 10px;overflow:hidden;font-size:10px;line-height:1.3}
-#dashboardGrid>.panel.limits-compact>.scroll,#dashboardGrid>.panel.sectors-compact>.scroll{height:316px!important;max-height:316px!important;flex:0 0 316px;overflow-y:auto;overflow-x:auto}
-#dashboardGrid>.panel.limits-compact th,#dashboardGrid>.panel.sectors-compact th{height:26px;padding:5px 8px}
-#dashboardGrid>.panel.limits-compact td,#dashboardGrid>.panel.sectors-compact td{height:29px;padding:5px 8px}
-/* Sectores y límites: cabeceras más finas para que se vean 10 filas completas */
-#dashboardGrid>.panel.limits-compact>h2,#dashboardGrid>.panel.sectors-compact>h2{height:34px;flex-basis:34px;padding:8px 12px}
-#dashboardGrid>.panel.limits-compact>.info,#dashboardGrid>.panel.sectors-compact>.info{height:34px;flex-basis:34px;padding:5px 10px;line-height:1.2}
-#dashboardGrid>.panel.limits-compact>.scroll,#dashboardGrid>.panel.sectors-compact>.scroll{height:327px!important;max-height:327px!important;flex-basis:327px}
-#dashboardGrid>.panel.limits-compact th,#dashboardGrid>.panel.sectors-compact th{height:24px;padding:4px 8px}
-#dashboardGrid>.panel.limits-compact td,#dashboardGrid>.panel.sectors-compact td{height:27px;padding:4px 8px}
+#dashboardGrid :is(.limits-compact,.sectors-compact) h2{padding:9px 12px;font-size:12px}
+#dashboardGrid :is(.limits-compact,.sectors-compact) .info{margin:0;padding:7px 12px;font-size:11px}
+#dashboardGrid :is(.limits-compact,.sectors-compact) th{height:24px;padding:4px 8px}
+#dashboardGrid :is(.limits-compact,.sectors-compact) td{height:27px;padding:4px 8px}
 
 /* Meteo superpuesta en el circuito: conserva tamaños y orden de los paneles */
 .circuit-map-wrap{position:relative}
@@ -146,25 +132,11 @@ tbody tr:hover{background:#30445b70}
 #mapCompare>summary{width:fit-content;margin:0 12px 8px;padding:6px 10px;border:1px solid var(--line,#435773);border-radius:6px;cursor:pointer;font-size:13px;font-weight:700}
 
 #raceCommentary[hidden]{display:none}
-#raceCommentary{height:395px;display:flex;flex-direction:column}
 #raceCommentary h2{padding:10px 12px;font-size:12px}
 #raceCommentaryStatus{margin:0;padding:8px 12px;border-bottom:1px solid var(--stroke)}
-#raceCommentaryFeed{margin:0;padding:0;list-style:none;overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+#raceCommentaryFeed{margin:0;padding:0;list-style:none}
 #raceCommentaryFeed li{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-bottom:1px solid var(--stroke);font-size:13px}
 #raceCommentaryFeed time{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px}
-@media(min-width:1101px){
- #dashboardGrid.live-layout>.panel:is(.limits-compact,.sectors-compact){grid-column:span 2}
- #dashboardGrid.live-layout[data-circuit-docked]{grid-template-rows:395px 293px auto}
- #dashboardGrid.live-layout[data-circuit-docked]>#raceCommentary{grid-area:1 / 1 / 2 / span 2}
- #dashboardGrid.live-layout[data-circuit-docked]>.circuitCol{grid-area:2 / 1 / span 2 / span 2;height:auto;min-height:0;align-self:start}
- #dashboardGrid.live-layout[data-circuit-docked]>.panel:has(#timing),#dashboardGrid.live-layout[data-circuit-docked]>.fiaCol{grid-row:1 / span 2}
- #dashboardGrid.live-layout[data-circuit-docked]>.panel:is(.limits-compact,.sectors-compact){grid-row:3}
-}
-@media(max-width:1100px){
- #dashboardGrid>#raceCommentary,#dashboardGrid.live-layout[data-circuit-docked]>.circuitCol{grid-column:span 6}
- #dashboardGrid.live-layout[data-circuit-docked]>#raceCommentary{order:-2}
- #dashboardGrid.live-layout[data-circuit-docked]>.circuitCol{order:-1}
-}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
@@ -208,7 +180,7 @@ tbody tr:hover{background:#30445b70}
 <output id="map3DClock">00:00 / 00:00</output>
 </div>
 </section>
-<div class="layout-toolbar"><span>Arrastra los paneles desde su título para ordenarlos.</span><button type="button" id="swapLower">⇄ Intercambiar límites / sectores</button><button type="button" id="resetLayout">Restablecer distribución</button></div><div class="layout" id="dashboardGrid"><section class="panel"><h2>⏱️ CRONOMETRAJE · CARRERAS Y CLASIFICACIONES</h2><div class="timing scroll"><table><thead><tr><th>POS.</th><th>PILOTO</th><th>EQUIPO</th><th>DIFERENCIA</th><th>GAP ANTERIOR</th><th>MEJOR</th><th>NEUM.</th><th>PARADAS</th><th>BOXES</th></tr></thead><tbody id="timing"><tr><td colspan="9">Selecciona una sesión.</td></tr></tbody></table></div></section>
+<div class="layout-toolbar"><span>Arrastra un panel por el título para moverlo o por la esquina para cambiar su tamaño.</span><button type="button" id="swapLower">⇄ Intercambiar límites / sectores</button><button type="button" id="resetLayout">Restablecer distribución</button></div><div class="layout" id="dashboardGrid"><section class="panel"><h2>⏱️ CRONOMETRAJE · CARRERAS Y CLASIFICACIONES</h2><div class="timing scroll"><table><thead><tr><th>POS.</th><th>PILOTO</th><th>EQUIPO</th><th>DIFERENCIA</th><th>GAP ANTERIOR</th><th>MEJOR</th><th>NEUM.</th><th>PARADAS</th><th>BOXES</th></tr></thead><tbody id="timing"><tr><td colspan="9">Selecciona una sesión.</td></tr></tbody></table></div></section>
 <section class="panel circuitCol"><h2>📍 CIRCUITO Y LOCALIZACIÓN</h2><div class="inside"><div class="circuit-map-wrap"><svg id="map" viewBox="0 0 960 550" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del circuito reconstruido con coordenadas reales"><text x="480" y="268" text-anchor="middle" fill="#9cadc5" font-size="20" id="placeholder">Selecciona una sesión para cargar el circuito</text><path id="outline" fill="none" stroke="#394859" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path id="track" fill="none" stroke="#e84359" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g id="marks2D" aria-label="Meta, sentido de marcha y norte"></g></svg><div id="weatherStrip" class="circuit-weather" aria-live="polite" hidden></div></div><p id="mapStatus" class="info">Mapa pendiente de cargar. Los coches solo se situarán cuando haya coordenadas GPS verificables.</p><div class="legend"><span class="key">🔴 Trazado · 🏁 Meta · ▸ Sentido de marcha</span></div></div></section>
 <section class="panel fiaCol"><h2>📢 DIRECCIÓN DE CARRERA · FIA</h2><div id="fia" aria-label="Avisos FIA con desplazamiento independiente" tabindex="0"> <div class="info">Selecciona una sesión para consultar los avisos de la FIA.</div></div></section>
 <section class="panel limits-compact"><h2>🚧 LÍMITES DE PISTA</h2><p class="info" id="limitsInfo">Recuento de avisos explícitos por piloto. No equivale necesariamente al contador oficial de advertencias.</p><div class="scroll" style="max-height:260px"><table><thead><tr><th>PILOTO</th><th>DETECTADAS</th><th>V. ANULADAS</th><th>RIESGO ESTIMADO</th></tr></thead><tbody id="limits"><tr><td colspan="4">Sin avisos de límites de pista.</td></tr></tbody></table></div></section>
@@ -218,9 +190,8 @@ tbody tr:hover{background:#30445b70}
 <p class="info" id="raceCommentaryStatus" role="status"></p>
 <ol id="raceCommentaryFeed" tabindex="0" aria-label="Comentarios del cronometraje, más recientes primero" aria-live="polite" aria-relevant="additions"></ol>
 </section>
+<section class="panel"><h2>🎙️ RADIOS DE EQUIPO · AUDIO ORIGINAL</h2><p class="info">Comunicaciones del receptor. La traducción al español aún no está disponible: no se inventan transcripciones. Audio sujeto a disponibilidad y permisos de reproducción.</p><div id="radios"><div class="info">Selecciona En directo para consultar las radios.</div></div></section>
 </div>
-
-<section class="panel" style="margin-top:12px"><h2>🎙️ RADIOS DE EQUIPO · AUDIO ORIGINAL</h2><p class="info">Comunicaciones del receptor. La traducción al español aún no está disponible: no se inventan transcripciones. Audio sujeto a disponibilidad y permisos de reproducción.</p><div id="radios"><div class="info">Selecciona En directo para consultar las radios.</div></div></section>
 </main><footer>RENEGADOS RACING LIVE · Datos históricos OpenF1 · Proyecto independiente · La disponibilidad del directo no está garantizada. · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
 <script src="./radar-meteorologico.js?v=1"></script>
@@ -231,6 +202,7 @@ tbody tr:hover{background:#30445b70}
 <script src="./comparar-pilotos.js?v=1"></script>
 <script src="./panel-fia.js?v=2"></script>
 <script src="./comentarios-carrera.js?v=1"></script>
+<script src="./paneles-monitor.js?v=1"></script>
 <script>
 "use strict";
 const BASE="https://renegados-f1-live.onrender.com", el=id=>document.getElementById(id);
@@ -527,7 +499,6 @@ function changeMode(mode){
  activeMode=mode;const live=mode==="live";
  raceCommentary.reset();
  el("raceCommentary").hidden=!live;
- el("dashboardGrid").classList.toggle("live-layout",live);
  raceWeather=null;
  renderRaceMapWeather();
  el("modeLive").classList.toggle("primary",live);el("modeHistory").classList.toggle("primary",!live);
@@ -797,47 +768,9 @@ async function refreshLive(){
  }
  finally{liveBusy=false}
 }
-function enablePanelLayout(){
- const grid=el("dashboardGrid");
- const panels=[...grid.children].filter(p=>p.classList.contains("panel"));
- const circuit=grid.querySelector(".circuitCol");
- const commentary=el("raceCommentary");
- const dockKey="renegados-circuit-under-commentary-v1";
- function dockCircuit(enabled){
-  grid.toggleAttribute("data-circuit-docked",enabled);
-  try { localStorage.setItem(dockKey,String(enabled)); } catch {}
- }
- let circuitDocked=true;
- try { circuitDocked=localStorage.getItem(dockKey)!=="false"; } catch {}
- grid.toggleAttribute("data-circuit-docked",circuitDocked);
-
- panels.forEach((p,i)=>{p.dataset.panelId="panel-"+i;p.draggable=false;const handle=p.querySelector("h2");if(handle){handle.draggable=true;handle.setAttribute("title","Arrastra desde aquí para mover este panel")}});
- let saved=[];try{saved=JSON.parse(localStorage.getItem("renegados-panel-order-v4")||"[]")}catch(e){}
- if(Array.isArray(saved))saved.forEach(id=>{const p=panels.find(x=>x.dataset.panelId===id);if(p)grid.appendChild(p)});
- let dragged=null;
- grid.addEventListener("dragstart",e=>{const heading=e.target.closest("h2[draggable=true]");if(!heading||!grid.contains(heading))return;dragged=heading.closest(".panel");dragged.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",dragged.dataset.panelId)});
- grid.addEventListener("dragover",e=>{if(!dragged)return;const p=e.target.closest("#dashboardGrid>.panel");e.preventDefault();e.dataTransfer.dropEffect="move";grid.querySelectorAll(".drop-target").forEach(x=>x.classList.remove("drop-target"));if(p&&p!==dragged)p.classList.add("drop-target")});
- grid.addEventListener("dragleave",e=>{const p=e.target.closest("#dashboardGrid>.panel");if(p)p.classList.remove("drop-target")});
- grid.addEventListener("drop",e=>{
-  if(!dragged)return;
-  e.preventDefault();
-  const target=e.target.closest("#dashboardGrid>.panel");
-  if(target===dragged || (!target && e.target!==grid)) return;
-  target?.classList.remove("drop-target");
-  const rect=target?.getBoundingClientRect();
-  const after=rect && e.clientY>rect.top+rect.height/2;
-  if(grid.classList.contains("live-layout") && (dragged===circuit || dragged===commentary)){
-   dockCircuit(dragged===circuit ? target===commentary && after : target===circuit && !after);
-  }
-  if(target)grid.insertBefore(dragged,after?target.nextSibling:target);
-  else grid.appendChild(dragged);
-  try{localStorage.setItem("renegados-panel-order-v4",JSON.stringify([...grid.children].map(x=>x.dataset.panelId)))}catch(e){}
- });
- grid.addEventListener("dragend",()=>{grid.querySelectorAll(".dragging,.drop-target").forEach(p=>p.classList.remove("dragging","drop-target"));dragged=null});
- el("swapLower").onclick=()=>{const l=grid.querySelector(".limits-compact"),s=grid.querySelector(".sectors-compact");if(!l||!s)return;const marker=document.createComment("cambio");grid.insertBefore(marker,l);grid.insertBefore(l,s);grid.insertBefore(s,marker);marker.remove();try{localStorage.setItem("renegados-panel-order-v4",JSON.stringify([...grid.children].map(x=>x.dataset.panelId)))}catch(e){}};
- el("resetLayout").onclick=()=>{panels.forEach(p=>grid.appendChild(p));dockCircuit(true);try{localStorage.removeItem("renegados-panel-order-v4")}catch(e){}};
-}
-enablePanelLayout();
+configurarPanelesMonitor(el("dashboardGrid"),{
+ swapButton:el("swapLower"),resetButton:el("resetLayout")
+});
 el("modeHistory").onclick=()=>changeMode("history");
 el("modeLive").onclick=()=>changeMode("live");
 el("liveRefresh").onclick=refreshLive;

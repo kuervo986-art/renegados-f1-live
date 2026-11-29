@@ -153,9 +153,18 @@ tbody tr:hover{background:#30445b70}
 #raceCommentaryFeed li{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-bottom:1px solid var(--stroke);font-size:13px}
 #raceCommentaryFeed time{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px}
 @media(min-width:1101px){
- #dashboardGrid:has(>#raceCommentary:not([hidden]))>.panel:is(.limits-compact,.sectors-compact){grid-column:span 2}
+ #dashboardGrid.live-layout>.panel:is(.limits-compact,.sectors-compact){grid-column:span 2}
+ #dashboardGrid.live-layout[data-circuit-docked]{grid-template-rows:395px 293px auto}
+ #dashboardGrid.live-layout[data-circuit-docked]>#raceCommentary{grid-area:1 / 1 / 2 / span 2}
+ #dashboardGrid.live-layout[data-circuit-docked]>.circuitCol{grid-area:2 / 1 / span 2 / span 2;height:auto;min-height:0;align-self:start}
+ #dashboardGrid.live-layout[data-circuit-docked]>.panel:has(#timing),#dashboardGrid.live-layout[data-circuit-docked]>.fiaCol{grid-row:1 / span 2}
+ #dashboardGrid.live-layout[data-circuit-docked]>.panel:is(.limits-compact,.sectors-compact){grid-row:3}
 }
-@media(max-width:1100px){#dashboardGrid>#raceCommentary{grid-column:span 6}}
+@media(max-width:1100px){
+ #dashboardGrid>#raceCommentary,#dashboardGrid.live-layout[data-circuit-docked]>.circuitCol{grid-column:span 6}
+ #dashboardGrid.live-layout[data-circuit-docked]>#raceCommentary{order:-2}
+ #dashboardGrid.live-layout[data-circuit-docked]>.circuitCol{order:-1}
+}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
@@ -200,7 +209,7 @@ tbody tr:hover{background:#30445b70}
 </div>
 </section>
 <div class="layout-toolbar"><span>Arrastra los paneles desde su título para ordenarlos.</span><button type="button" id="swapLower">⇄ Intercambiar límites / sectores</button><button type="button" id="resetLayout">Restablecer distribución</button></div><div class="layout" id="dashboardGrid"><section class="panel"><h2>⏱️ CRONOMETRAJE · CARRERAS Y CLASIFICACIONES</h2><div class="timing scroll"><table><thead><tr><th>POS.</th><th>PILOTO</th><th>EQUIPO</th><th>DIFERENCIA</th><th>GAP ANTERIOR</th><th>MEJOR</th><th>NEUM.</th><th>PARADAS</th><th>BOXES</th></tr></thead><tbody id="timing"><tr><td colspan="9">Selecciona una sesión.</td></tr></tbody></table></div></section>
-<section class="panel"><h2>📍 CIRCUITO Y LOCALIZACIÓN</h2><div class="inside"><div class="circuit-map-wrap"><svg id="map" viewBox="0 0 960 550" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del circuito reconstruido con coordenadas reales"><text x="480" y="268" text-anchor="middle" fill="#9cadc5" font-size="20" id="placeholder">Selecciona una sesión para cargar el circuito</text><path id="outline" fill="none" stroke="#394859" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path id="track" fill="none" stroke="#e84359" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g id="marks2D" aria-label="Meta, sentido de marcha y norte"></g></svg><div id="weatherStrip" class="circuit-weather" aria-live="polite" hidden></div></div><p id="mapStatus" class="info">Mapa pendiente de cargar. Los coches solo se situarán cuando haya coordenadas GPS verificables.</p><div class="legend"><span class="key">🔴 Trazado · 🏁 Meta · ▸ Sentido de marcha</span></div></div></section>
+<section class="panel circuitCol"><h2>📍 CIRCUITO Y LOCALIZACIÓN</h2><div class="inside"><div class="circuit-map-wrap"><svg id="map" viewBox="0 0 960 550" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del circuito reconstruido con coordenadas reales"><text x="480" y="268" text-anchor="middle" fill="#9cadc5" font-size="20" id="placeholder">Selecciona una sesión para cargar el circuito</text><path id="outline" fill="none" stroke="#394859" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path id="track" fill="none" stroke="#e84359" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g id="marks2D" aria-label="Meta, sentido de marcha y norte"></g></svg><div id="weatherStrip" class="circuit-weather" aria-live="polite" hidden></div></div><p id="mapStatus" class="info">Mapa pendiente de cargar. Los coches solo se situarán cuando haya coordenadas GPS verificables.</p><div class="legend"><span class="key">🔴 Trazado · 🏁 Meta · ▸ Sentido de marcha</span></div></div></section>
 <section class="panel fiaCol"><h2>📢 DIRECCIÓN DE CARRERA · FIA</h2><div id="fia" aria-label="Avisos FIA con desplazamiento independiente" tabindex="0"> <div class="info">Selecciona una sesión para consultar los avisos de la FIA.</div></div></section>
 <section class="panel limits-compact"><h2>🚧 LÍMITES DE PISTA</h2><p class="info" id="limitsInfo">Recuento de avisos explícitos por piloto. No equivale necesariamente al contador oficial de advertencias.</p><div class="scroll" style="max-height:260px"><table><thead><tr><th>PILOTO</th><th>DETECTADAS</th><th>V. ANULADAS</th><th>RIESGO ESTIMADO</th></tr></thead><tbody id="limits"><tr><td colspan="4">Sin avisos de límites de pista.</td></tr></tbody></table></div></section>
 <section class="panel sectors-compact"><h2>⏱️ SECTORES · S1 / S2 / S3</h2><p class="info">Tiempos S1, S2 y S3. La diferencia con el líder y el GAP entre pilotos aparecen juntos en el cronometraje principal.</p><div class="scroll" style="max-height:270px"><table><thead><tr><th>POS.</th><th>PILOTO</th><th>S1</th><th>S2</th><th>S3</th></tr></thead><tbody id="sectors"><tr><td colspan="5">Sin datos de sectores.</td></tr></tbody></table></div></section>
@@ -518,6 +527,7 @@ function changeMode(mode){
  activeMode=mode;const live=mode==="live";
  raceCommentary.reset();
  el("raceCommentary").hidden=!live;
+ el("dashboardGrid").classList.toggle("live-layout",live);
  raceWeather=null;
  renderRaceMapWeather();
  el("modeLive").classList.toggle("primary",live);el("modeHistory").classList.toggle("primary",!live);
@@ -790,6 +800,16 @@ async function refreshLive(){
 function enablePanelLayout(){
  const grid=el("dashboardGrid");
  const panels=[...grid.children].filter(p=>p.classList.contains("panel"));
+ const circuit=grid.querySelector(".circuitCol");
+ const commentary=el("raceCommentary");
+ const dockKey="renegados-circuit-under-commentary-v1";
+ function dockCircuit(enabled){
+  grid.toggleAttribute("data-circuit-docked",enabled);
+  try { localStorage.setItem(dockKey,String(enabled)); } catch {}
+ }
+ let circuitDocked=true;
+ try { circuitDocked=localStorage.getItem(dockKey)!=="false"; } catch {}
+ grid.toggleAttribute("data-circuit-docked",circuitDocked);
 
  panels.forEach((p,i)=>{p.dataset.panelId="panel-"+i;p.draggable=false;const handle=p.querySelector("h2");if(handle){handle.draggable=true;handle.setAttribute("title","Arrastra desde aquí para mover este panel")}});
  let saved=[];try{saved=JSON.parse(localStorage.getItem("renegados-panel-order-v4")||"[]")}catch(e){}
@@ -798,10 +818,24 @@ function enablePanelLayout(){
  grid.addEventListener("dragstart",e=>{const heading=e.target.closest("h2[draggable=true]");if(!heading||!grid.contains(heading))return;dragged=heading.closest(".panel");dragged.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",dragged.dataset.panelId)});
  grid.addEventListener("dragover",e=>{if(!dragged)return;const p=e.target.closest("#dashboardGrid>.panel");e.preventDefault();e.dataTransfer.dropEffect="move";grid.querySelectorAll(".drop-target").forEach(x=>x.classList.remove("drop-target"));if(p&&p!==dragged)p.classList.add("drop-target")});
  grid.addEventListener("dragleave",e=>{const p=e.target.closest("#dashboardGrid>.panel");if(p)p.classList.remove("drop-target")});
- grid.addEventListener("drop",e=>{const p=e.target.closest("#dashboardGrid>.panel");if(!dragged)return;e.preventDefault();if(p&&p!==dragged){p.classList.remove("drop-target");const rect=p.getBoundingClientRect();const after=e.clientY>rect.top+rect.height/2;grid.insertBefore(dragged,after?p.nextSibling:p)}else if(e.target===grid){grid.appendChild(dragged)}try{localStorage.setItem("renegados-panel-order-v4",JSON.stringify([...grid.children].map(x=>x.dataset.panelId)))}catch(e){}});
+ grid.addEventListener("drop",e=>{
+  if(!dragged)return;
+  e.preventDefault();
+  const target=e.target.closest("#dashboardGrid>.panel");
+  if(target===dragged || (!target && e.target!==grid)) return;
+  target?.classList.remove("drop-target");
+  const rect=target?.getBoundingClientRect();
+  const after=rect && e.clientY>rect.top+rect.height/2;
+  if(grid.classList.contains("live-layout") && (dragged===circuit || dragged===commentary)){
+   dockCircuit(dragged===circuit ? target===commentary && after : target===circuit && !after);
+  }
+  if(target)grid.insertBefore(dragged,after?target.nextSibling:target);
+  else grid.appendChild(dragged);
+  try{localStorage.setItem("renegados-panel-order-v4",JSON.stringify([...grid.children].map(x=>x.dataset.panelId)))}catch(e){}
+ });
  grid.addEventListener("dragend",()=>{grid.querySelectorAll(".dragging,.drop-target").forEach(p=>p.classList.remove("dragging","drop-target"));dragged=null});
  el("swapLower").onclick=()=>{const l=grid.querySelector(".limits-compact"),s=grid.querySelector(".sectors-compact");if(!l||!s)return;const marker=document.createComment("cambio");grid.insertBefore(marker,l);grid.insertBefore(l,s);grid.insertBefore(s,marker);marker.remove();try{localStorage.setItem("renegados-panel-order-v4",JSON.stringify([...grid.children].map(x=>x.dataset.panelId)))}catch(e){}};
- el("resetLayout").onclick=()=>{panels.forEach(p=>grid.appendChild(p));try{localStorage.removeItem("renegados-panel-order-v4")}catch(e){}};
+ el("resetLayout").onclick=()=>{panels.forEach(p=>grid.appendChild(p));dockCircuit(true);try{localStorage.removeItem("renegados-panel-order-v4")}catch(e){}};
 }
 enablePanelLayout();
 el("modeHistory").onclick=()=>changeMode("history");

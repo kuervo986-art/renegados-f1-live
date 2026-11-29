@@ -58,3 +58,17 @@ footer{padding:20px 16px;color:var(--muted);text-align:center;font-size:13px}
 #fia article .flag{font-weight:700}
 
 .tyre.soft{color:#ff8798}.tyre.medium{color:#fbd67a}.tyre.hard{color:#f6f7fb}.tyre.inter{color:#9aebaa}.tyre.wet{color:#82bcfb}
+
+@media(min-width:1150px){
+ .f2 .shell{width:min(1920px,100%);padding:16px clamp(18px,2.25vw,40px)}
+ .f2 .site-header{padding-block:12px}
+ .f2 .shell>h1{font-size:clamp(28px,3vw,38px);margin-bottom:10px}
+ .f2 .toolbar{margin-bottom:10px}
+ .f2 .dashboard{grid-template-columns:minmax(0,1fr) clamp(290px,22vw,390px)}
+ .f2 .dashboard .panel-head{padding:9px 12px}
+ .f2 #data-status{padding:7px 12px}
+ .f2 #tyre-status{padding-block:3px}
+ .f2 #results th,.f2 #results td{padding:4px 7px;line-height:1.2}
+ .f2 #results th{padding-block:6px}
+ .f2 #results th:nth-child(3),.f2 #results td:nth-child(3){min-width:9rem}
+}

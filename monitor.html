@@ -144,6 +144,18 @@ tbody tr:hover{background:#30445b70}
 #mapCompare .map-compare{padding:0 12px 10px}
 #mapCompare .pilot-dot{display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.4em}
 #mapCompare>summary{width:fit-content;margin:0 12px 8px;padding:6px 10px;border:1px solid var(--line,#435773);border-radius:6px;cursor:pointer;font-size:13px;font-weight:700}
+
+#raceCommentary[hidden]{display:none}
+#raceCommentary{height:395px;display:flex;flex-direction:column}
+#raceCommentary h2{padding:10px 12px;font-size:12px}
+#raceCommentaryStatus{margin:0;padding:8px 12px;border-bottom:1px solid var(--stroke)}
+#raceCommentaryFeed{margin:0;padding:0;list-style:none;overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+#raceCommentaryFeed li{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-bottom:1px solid var(--stroke);font-size:13px}
+#raceCommentaryFeed time{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px}
+@media(min-width:1101px){
+ #dashboardGrid:has(>#raceCommentary:not([hidden]))>.panel:is(.limits-compact,.sectors-compact){grid-column:span 2}
+}
+@media(max-width:1100px){#dashboardGrid>#raceCommentary{grid-column:span 6}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
@@ -192,6 +204,11 @@ tbody tr:hover{background:#30445b70}
 <section class="panel fiaCol"><h2>📢 DIRECCIÓN DE CARRERA · FIA</h2><div id="fia" aria-label="Avisos FIA con desplazamiento independiente" tabindex="0"> <div class="info">Selecciona una sesión para consultar los avisos de la FIA.</div></div></section>
 <section class="panel limits-compact"><h2>🚧 LÍMITES DE PISTA</h2><p class="info" id="limitsInfo">Recuento de avisos explícitos por piloto. No equivale necesariamente al contador oficial de advertencias.</p><div class="scroll" style="max-height:260px"><table><thead><tr><th>PILOTO</th><th>DETECTADAS</th><th>V. ANULADAS</th><th>RIESGO ESTIMADO</th></tr></thead><tbody id="limits"><tr><td colspan="4">Sin avisos de límites de pista.</td></tr></tbody></table></div></section>
 <section class="panel sectors-compact"><h2>⏱️ SECTORES · S1 / S2 / S3</h2><p class="info">Tiempos S1, S2 y S3. La diferencia con el líder y el GAP entre pilotos aparecen juntos en el cronometraje principal.</p><div class="scroll" style="max-height:270px"><table><thead><tr><th>POS.</th><th>PILOTO</th><th>S1</th><th>S2</th><th>S3</th></tr></thead><tbody id="sectors"><tr><td colspan="5">Sin datos de sectores.</td></tr></tbody></table></div></section>
+<section class="panel" id="raceCommentary" aria-labelledby="raceCommentaryTitle" hidden>
+<h2 id="raceCommentaryTitle">💬 COMENTARIOS EN DIRECTO</h2>
+<p class="info" id="raceCommentaryStatus" role="status"></p>
+<ol id="raceCommentaryFeed" tabindex="0" aria-label="Comentarios del cronometraje, más recientes primero" aria-live="polite" aria-relevant="additions"></ol>
+</section>
 </div>
 
 <section class="panel" style="margin-top:12px"><h2>🎙️ RADIOS DE EQUIPO · AUDIO ORIGINAL</h2><p class="info">Comunicaciones del receptor. La traducción al español aún no está disponible: no se inventan transcripciones. Audio sujeto a disponibilidad y permisos de reproducción.</p><div id="radios"><div class="info">Selecciona En directo para consultar las radios.</div></div></section>
@@ -204,10 +221,12 @@ tbody tr:hover{background:#30445b70}
 <script src="./posiciones-estimadas.js?v=2"></script>
 <script src="./comparar-pilotos.js?v=1"></script>
 <script src="./panel-fia.js?v=2"></script>
+<script src="./comentarios-carrera.js?v=1"></script>
 <script>
 "use strict";
 const BASE="https://renegados-f1-live.onrender.com", el=id=>document.getElementById(id);
 const raceTower=crearTorreCarrera(el("map3DPanel"));
+const raceCommentary=crearComentariosCarrera(el("raceCommentaryStatus"),el("raceCommentaryFeed"));
 let towerTime;
 function esc(s){return String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function api(path){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);try{let r=await fetch(BASE+path,{signal:controller.signal}),d=await r.json();if(!r.ok)throw Error(d.error||"Error "+r.status);return d}finally{clearTimeout(timeout)}}
@@ -497,6 +516,8 @@ function changeMode(mode){
  selectRaceCourse(null);
  setRaceFlags({});
  activeMode=mode;const live=mode==="live";
+ raceCommentary.reset();
+ el("raceCommentary").hidden=!live;
  raceWeather=null;
  renderRaceMapWeather();
  el("modeLive").classList.toggle("primary",live);el("modeHistory").classList.toggle("primary",!live);
@@ -680,12 +701,15 @@ async function refreshLive(){
  syncLiveCircuit(timing,status);
  renderRaceMapWeather();
  syncRaceEstimateMap();
- if (/^(?:race|sprint(?: race)?)$/i.test(session.Type ?? "") || /^(?:race|sprint(?: race)?|carrera(?: al sprint)?)$/i.test(session.Name ?? "")) {
+ const isRace=/^(?:race|sprint(?: race)?)$/i.test(session.Type ?? "") ||
+  /^(?:race|sprint(?: race)?|carrera(?: al sprint)?)$/i.test(session.Name ?? "");
+ if (isRace) {
   liveEstimate.update(timing,session,Date.now());
  } else liveEstimate.reset();
  const lines=timing.Lines ?? {};
  const order=Array.isArray(timing.Leaderboard) ? timing.Leaderboard : Object.keys(lines);
  const ds=order.map(id=>lines[id]).filter(driver=>/^\d+$/.test(driver?.RacingNumber ?? ""));
+ raceCommentary.update(session,ds,when,isRace);
  const sessionLabel=nombreSesion(session.Name??session.Type);
  const laps=Number(ds.find(driver=>Number(driver.Position)===1)?.NumberOfLaps);
  const lapLabel=Number.isInteger(laps)&&laps>0?(laps===1?"1 vuelta completada":laps+" vueltas completadas"):null;
@@ -747,6 +771,7 @@ async function refreshLive(){
   if (revision!==viewRevision) return;
   liveEstimate.reset();
   comparison.setRows([],"");
+  raceCommentary.suspend("Esperando datos recientes. Se conservan los últimos comentarios.");
   setRaceFlags({});
   clearCircuitWeather("Meteorología no verificada");
   el("timing").innerHTML='<tr><td colspan="9">No hay datos recientes verificados.</td></tr>';

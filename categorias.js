@@ -20,6 +20,11 @@ let lastRace, lastRaceNotices;
 const raceSnapshotLifetime=2*60*60000;
 const livePositions=createLivePositionEstimate(el("map3DLive"));
 const raceTower=crearTorreCarrera(mapPanel,el("toggleRaceTower"));
+if (key==="f2") {
+ el("map3DTitle").after(el("map3DStatus"));
+ el("mapRadarTitle").after(el("map3DWeather"));
+ el("map3DReplay").after(el("map3DGuide"));
+}
 
 document.body.classList.add(key);
 document.title=category.name+" · RENEGADOS RACING LIVE";

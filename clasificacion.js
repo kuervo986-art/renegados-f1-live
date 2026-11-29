@@ -21,6 +21,7 @@ let busy = false;
 let lastSnapshot;
 let meeting, displayedMeeting, circuits, map3DLoad, map3D;
 const liveEstimate = createLivePositionEstimate(get("map3DLive"));
+const raceTower=crearTorreCarrera(get("map3DPanel"));
 const comparison = createDriverComparison(get,esc);
 let trackFlags = {};
 let clocks;
@@ -164,6 +165,12 @@ function render({data,events,receivedAt,bestSectors,clockMessages,weather},onlin
   id:driver.RacingNumber,name:driver.Tla??driver.RacingNumber,color:driver.TeamColour,
   best:times[phase-1] ? seconds(times[phase-1]) : null,sectors:sectorTimes[driver.RacingNumber]??[]
  })), phase ? "Mejores sectores de la clasificación · vuelta de la Q"+phase : "Esperando tiempos de clasificación");
+ raceTower.render([
+  phase ? nombreSesion(session.Name??session.Type)+" · Q"+phase : nombreSesion(session.Name??session.Type),
+  (online?"Actualizado a las ":"Últimos datos de las ")+timeFormat.format(receivedAt)
+ ].filter(Boolean).join(" · "),rows.map(({driver,position})=>({
+  position,name:driver.FullName??driver.Tla??driver.BroadcastName??driver.RacingNumber,color:driver.TeamColour
+ })));
  const seenDividers = new Set();
  get("timing").innerHTML = rows.map(({driver,times,position})=>{
   const eliminated = pending || driver.KnockedOut!==true || !position ? 0 :
@@ -293,7 +300,10 @@ async function refresh() {
  } catch {
   liveEstimate.reset();
   if (lastSnapshot) render(lastSnapshot,false);
-  else get("status").textContent = "Buscando datos recientes del receptor…";
+  else {
+   get("status").textContent = "Buscando datos recientes del receptor…";
+   raceTower.render("Esperando datos recientes de clasificación.");
+  }
  } finally {
   busy = false;
  }

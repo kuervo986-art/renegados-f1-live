@@ -1,0 +1,27 @@
+.race-tower[hidden],.race-tower [hidden],#mapRaceTowerToggle[hidden]{display:none!important}
+.race-tower{min-width:0;overflow:hidden;border:1px solid var(--line,#30435d);border-radius:13px;background:#111d2d;position:fixed;z-index:30;top:var(--tower-top,12px);right:var(--tower-right,12px);left:var(--tower-left,auto);width:min(280px,calc(100% - 24px));max-height:calc(100dvh - 24px);display:flex;flex-direction:column;border-top-color:var(--accent,#66daf1);box-shadow:0 12px 28px #0009}
+.race-tower-head{display:flex;align-items:center;gap:6px;padding:4px 7px;border-bottom:1px solid var(--line,#30435d)}
+.race-tower-head h2{flex:1;font-size:14px;margin:0}
+#moveRaceTower{display:block;width:100%;text-align:left;font-weight:750;cursor:grab;touch-action:none;user-select:none}
+#moveRaceTower:active{cursor:grabbing}
+#closeRaceTower{padding:4px 10px;font-size:17px;min-width:32px;justify-content:center}
+.race-tower-status{margin:0;padding:5px 12px 8px;color:var(--muted,#a8bad2);font-size:12px}
+.race-tower ol{overflow:auto;list-style:none;margin:0;padding:0;font-size:12px}
+.race-tower ol:empty{display:none}
+.race-tower li{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:7px;min-height:20px;border-top:1px solid #273950}
+.race-tower li:nth-child(even){background:#152338}
+.race-tower li:first-child{background:#184255}
+.race-tower li span:first-child{text-align:center;font-variant-numeric:tabular-nums;border-inline-end:3px solid var(--team,transparent)}
+.race-tower li span:last-child{padding-inline-end:8px}
+
+.map3d-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.map3d-stage:has(>.race-tower:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(205px,23vw,280px)}
+.map3d-canvas{min-width:0;display:flex;flex-direction:column}
+.map3d-stage .race-tower{position:static;width:auto;max-height:none;contain:size;border-radius:0;box-shadow:none}
+.race-tower-docked-title{display:block;padding:4px}
+#map3DPanel:fullscreen .map3d-stage{flex:1 0 250px;grid-template-columns:minmax(0,1fr)}
+#map3DPanel:fullscreen .map3d-stage .race-tower{position:absolute;inset:0 0 0 auto;width:min(280px,80%);border-radius:0;box-shadow:-8px 0 24px #0006}
+@media(max-width:650px){
+ #map3DPanel:not(:fullscreen) .map3d-stage{grid-template-columns:minmax(0,1fr)}
+ #map3DPanel:not(:fullscreen) .map3d-stage .race-tower{contain:none;max-height:360px}
+}

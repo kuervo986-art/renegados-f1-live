@@ -23,6 +23,7 @@ let map3DLoad;
 let replayContext;
 let circuit3D;
 const liveEstimate = createLivePositionEstimate(el("map3DLive"));
+const raceTower=crearTorreCarrera(el("map3DPanel"));
 const comparison = createDriverComparison(el,esc);
 const snapshotKey = "renegados-entrenamientos-ultima-sesion-v1";
 let lastPractice;
@@ -102,7 +103,8 @@ function highlight(part) {
  for (let i=1; i<=3; i++) el("phase"+i).classList.toggle("on",i===part);
 }
 
-function renderTiming(rows, empty="Todavía no hay pilotos para esta sesión.") {
+function renderTiming(rows, empty="Todavía no hay pilotos para esta sesión.", towerStatus=empty) {
+ raceTower.render(towerStatus,rows.map((row,index)=>({position:row.position??index+1,name:row.name,color:row.color})));
  const fastest = rows.filter(row=>row.best!=null).map(row=>row.best);
  const leader = fastest.length ? Math.min(...fastest) : null;
  let previous;
@@ -293,7 +295,7 @@ function renderSnapshot(snapshot, revision, online) {
  if (online && !rows.some(row=>row.best!=null)) {
   el("phaseStatus").textContent += " El receptor todavía no entrega tiempos de vuelta.";
  }
- renderTiming(rows);
+ renderTiming(rows,undefined,el("status").textContent);
  comparison.setRows(rows,online?"En directo":"Últimos datos recibidos");
  renderEvents(fia,rows);
  setPracticeFlags(fia,online ? session : null);
@@ -465,7 +467,7 @@ function renderHistory(data,session,revision) {
  highlight(practicePart(session.session_name));
  el("status").textContent = nombreSesion(session.session_name)+" · "+session.location+" · "+dateFormat.format(timestamp(session.date_start));
  el("phaseStatus").textContent = "Histórico de OpenF1 · "+rows.length+" pilotos";
- renderTiming(rows);
+ renderTiming(rows,undefined,"Histórico · "+nombreSesion(session.session_name));
  renderEvents(events,rows);
  renderWeather(weather.at(-1),"Histórico");
  renderRadios(radios,rows);

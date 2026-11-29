@@ -10,11 +10,33 @@ const vegasTiming = [.980469,1.246,1.526,1.980469];
 const lusailCorners=[.0884,.1526,.1965,.2704,.3015,.3543,.4398,.4714,.4948,.5394,.5925,.6499,.6863,.7283,.7827,.8715];
 const lusailTiming = [.959961,.959961+2.075/5.419,.959961+3.669/5.419,1.959961];
 const timingColors = [0x5074bb,0x347e85,0x835bac];
-const flagPaint = {
- YELLOW:[0xffd336,"Amarilla"],"DOUBLE YELLOW":[0xffd336,"Doble amarilla"],
- RED:[0xff5268,"Roja"],BLUE:[0x5eb5ff,"Azul"],WHITE:[0xf3f6fa,"Blanca"],
- SC:[0xffb84c,"Coche de seguridad"],VSC:[0xffb84c,"Coche de seguridad virtual"]
+const flagIndicators = {
+ GREEN:["⚑","Bandera verde","green"],
+ YELLOW:["⚑","Bandera amarilla","yellow",0xffd336],
+ "DOUBLE YELLOW":["⚑","Doble bandera amarilla","yellow",0xffd336],
+ RED:["⚑","Bandera roja","red",0xff5268],
+ BLUE:["⚑","Bandera azul","blue",0x5eb5ff],
+ WHITE:["⚑","Bandera blanca","white",0xf3f6fa],
+ BLACK:["⚑","Bandera negra","black"],
+ "BLACK AND WHITE":["⚑","Bandera blanca y negra","black"],
+ CHEQUERED:["🏁","Bandera a cuadros","white"],
+ SC:["SC","Coche de seguridad desplegado","yellow",0xffb84c],
+ VSC:["SCV","Coche de seguridad virtual desplegado","yellow",0xffb84c],
+ VSC_ENDING:["SCV","Coche de seguridad virtual en retirada","yellow",0xffb84c]
 };
+
+function flagIndicatorsForMap(flags) {
+ return Object.entries(flags).sort(([a],[b])=>Number(b==="track")-Number(a==="track")).flatMap(([zone,flag])=>{
+  const indicator=flagIndicators[flag];
+  if (!indicator) return [];
+  const [code,text,tone]=indicator;
+  const [kind,location]=zone.split(":");
+  const scope=zone==="track" ? "" : zone==="notice" ? "tramo sin confirmar" :
+   (kind==="sector" ? "sector " : kind==="turn" ? "curva " : "zona ")+(location??zone);
+  return [{code,tone,label:scope ? text+" · "+scope : text}];
+ });
+}
+
 const clock = seconds => {
  const whole = Math.max(0,Math.floor(seconds));
  return String(Math.floor(whole/60)).padStart(2,"0")+":"+String(whole%60).padStart(2,"0");
@@ -438,6 +460,12 @@ export function createMap3D(el,historical) {
  const chaseButton=el("map3DChase"), centerButton=el("map3DCenter");
  const environmentNote=el("map3DEnvironment");
  const flagsNote=el("map3DFlags");
+ let flagBadgeKey="";
+ if (flagsNote) {
+  flagsNote.classList.add("map3d-flags");
+  flagsNote.setAttribute("role","status");
+  view.append(flagsNote);
+ }
  const flagStrips=new Map();
  let raceFlags={};
  chaseButton.disabled=true;
@@ -472,26 +500,27 @@ export function createMap3D(el,historical) {
 
  function updateFlags() {
   if (!flagsNote) return;
-  const current = raceFlags.track;
-  for (const [number,strip] of flagStrips) {
-   const flag = number==="track" ? current : raceFlags[number];
-   const paint = flagPaint[flag];
-   strip.visible = Boolean(paint) && (number==="track" || !flagPaint[current]);
-   if (paint) strip.material.color.setHex(paint[0]);
+  const globalPaint=flagIndicators[raceFlags.track]?.[3];
+  for (const [zone,strip] of flagStrips) {
+   const color=flagIndicators[raceFlags[zone]]?.[3];
+   strip.visible=color!==undefined && (zone==="track" || globalPaint===undefined);
+   if (strip.visible) strip.material.color.setHex(color);
   }
-  const active = Object.entries(raceFlags).flatMap(([number,flag])=>{
-   if (number==="track") {
-    const text=flagPaint[flag]?.[1] ?? (flag==="CHEQUERED" ? "A cuadros" : null);
-    return text ? [text+" en toda la pista"] : [];
-   }
-   if (number==="notice" && flag==="YELLOW") return ["Bandera amarilla · tramo sin confirmar"];
-   const [kind,location]=number.split(":");
-   const label=kind==="sector" ? "sector "+location : kind==="turn" ? "curva "+location : "zona "+number;
-   const paint=flagPaint[flag];
-   return (flagStrips.has(number)||flagStrips.has(Number(number))) && paint ? [paint[1]+" · "+label] : [];
-  });
-  flagsNote.textContent = active.join(" · ");
-  flagsNote.hidden = active.length===0;
+  const active=flagIndicatorsForMap(raceFlags);
+  const key=JSON.stringify(active);
+  if (flagBadgeKey===key) return;
+  flagBadgeKey=key;
+  flagsNote.replaceChildren(...active.map(({code,label,tone})=>{
+   const badge=document.createElement("span");
+   badge.className="map3d-flag-badge";
+   badge.dataset.tone=tone;
+   const icon=document.createElement("strong");
+   icon.textContent=code;
+   icon.setAttribute("aria-hidden","true");
+   badge.append(icon,label);
+   return badge;
+  }));
+  flagsNote.hidden=active.length===0;
  }
 
  function trackStrip(start,end,width,height,color) {

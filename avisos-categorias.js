@@ -6,7 +6,7 @@ const estadosPistaCategorias={
  "4":{flag:"SC",message:"Coche de seguridad desplegado"},
  "5":{flag:"RED",message:"Bandera roja"},
  "6":{flag:"VSC",message:"Coche de seguridad virtual desplegado"},
- "7":{flag:"VSC",message:"Coche de seguridad virtual en retirada"}
+ "7":{flag:"VSC_ENDING",message:"Coche de seguridad virtual en retirada"}
 };
 
 function avisosPistaCategorias(data,finished=false) {
@@ -15,8 +15,8 @@ function avisosPistaCategorias(data,finished=false) {
  const notes=Array.isArray(data.commentaryfeed?.[0]) ? data.commentaryfeed[0] : [];
  const snippets=[...new Set(notes.filter(note=>typeof note==="string").map(note=>note.trim()).filter(Boolean))];
  const flags={};
- if (finished) return {snippets,flags,current:{flag:"CHEQUERED",message:"Bandera a cuadros · sesión terminada"},when:null};
- if (["RED","SC","VSC"].includes(current?.flag)) flags.track=current.flag;
+ if (finished) return {snippets,flags:{track:"CHEQUERED"},current:{flag:"CHEQUERED",message:"Bandera a cuadros · sesión terminada"},when:null};
+ if (["GREEN","RED","SC","VSC","VSC_ENDING"].includes(current?.flag)) flags.track=current.flag;
  if (current?.flag==="YELLOW") {
   const explicit=String(state?.Message??"");
   const note=snippets.at(-1)??"";

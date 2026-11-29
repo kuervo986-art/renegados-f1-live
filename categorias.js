@@ -126,7 +126,7 @@ async function openMap() {
  mapButton.setAttribute("aria-expanded","true");
  mapPanel.scrollIntoView({block:"start"});
  try {
-  mapLoad??=import("./mapa-entrenamientos-3d.js?v=12").then(module=>module.createMap3D(el));
+  mapLoad??=import("./mapa-entrenamientos-3d.js?v=13").then(module=>module.createMap3D(el));
   map=await mapLoad;
   if (mapPanel.hidden || !circuit) return;
   map.setContext(circuit);

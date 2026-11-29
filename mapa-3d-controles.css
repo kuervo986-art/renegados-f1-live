@@ -45,3 +45,44 @@
 }
 .map3d-info p {margin:0}
 #map3DWeather {color:#d8f3f2}
+
+#map3DFlags.map3d-flags {
+ position:absolute;
+ inset:12px auto auto 12px;
+ z-index:1;
+ display:grid;
+ justify-items:start;
+ gap:5px;
+ max-width:calc(100% - 24px);
+ margin:0;
+ padding:0;
+ pointer-events:none;
+}
+#map3DFlags.map3d-flags[hidden]{display:none}
+.map3d-flag-badge {
+ --flag:#eaf1f9;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:5px 9px 5px 5px;
+ border:1px solid var(--flag);
+ border-radius:7px;
+ background:#0d1828;
+ box-shadow:0 2px 8px #0009;
+ color:#f6f8fb;
+ font:700 13px/1.2 system-ui,sans-serif;
+}
+.map3d-flag-badge strong {
+ min-width:25px;
+ text-align:center;
+ padding:3px 4px;
+ border-radius:4px;
+ background:var(--flag);
+ color:#07101c;
+ font-size:13px;
+}
+.map3d-flag-badge[data-tone="yellow"]{--flag:#ffd34f}
+.map3d-flag-badge[data-tone="green"]{--flag:#66e699}
+.map3d-flag-badge[data-tone="red"]{--flag:#ff7889}
+.map3d-flag-badge[data-tone="blue"]{--flag:#82c8ff}
+.map3d-flag-badge[data-tone="black"]{--flag:#c5cfdd}

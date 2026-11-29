@@ -15,6 +15,7 @@ const shortDate=new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short"});
 const dateTime=new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZoneName:"short"});
 let rounds=[], features=[], circuit, map, mapLoad, disconnect;
 let weather=null, raceFlags={};
+let openLiveOnLoad=key==="f2";
 const livePositions=createLivePositionEstimate(el("map3DLive"));
 
 document.body.classList.add(key);
@@ -46,8 +47,10 @@ function renderResults() {
  const round=rounds[roundsSelect.selectedIndex];
  const session=round?.sessions[sessionSelect.selectedIndex];
  const table=el("results");
- el("tyreLabel").hidden=true;
- el("tyre-status").hidden=true;
+ el("tyreLabel").hidden=key!=="f2";
+ const tyreStatus=el("tyre-status");
+ tyreStatus.hidden=key!=="f2" || !session?.rows.length;
+ tyreStatus.textContent="Los resultados oficiales no incluyen el compuesto por piloto.";
  document.querySelectorAll(".live-sector").forEach(th=>th.hidden=true);
  table.hidden=!session?.rows.length;
  el("rows").replaceChildren();
@@ -74,7 +77,7 @@ function renderResults() {
   const delta=position==="1"||position===1||gap==="0" ? null :
    gap || (!session.race && leader!=null && seconds!=null ? (seconds-leader).toFixed(3) : null);
   const difference=/^[\d.]+s?$/.test(delta??"") ? "+"+String(delta).replace(/s$/,"")+" s" : delta;
-  for (const value of [position,number,driver,team,time,difference,laps,...(showBest?[best]:[])]) {
+  for (const value of [position,number,driver,team,time,difference,laps,...(showBest?[best]:[]),...(key==="f2"?[null]:[])]) {
    tr.insertCell().textContent=visibleValue(value);
   }
   el("rows").append(tr);
@@ -231,11 +234,14 @@ function renderLive(data) {
   meta.Race,liveSessionNames[meta.Session]??meta.Session,phase==="Started"&&time&&"Quedan "+time,flag].filter(Boolean).join(" · ");
  el("timeLabel").textContent=isRace?"Última vuelta / estado":"Mejor tiempo / estado";
  el("bestLabel").hidden=!isRace;
- const tyres=rows.map(neumáticoCategoría).some(Boolean);
- el("tyreLabel").hidden=!tyres;
+ const confirmedTyres=rows.filter(row=>neumáticoCategoría(row)).length;
+ const showTyres=key==="f2" || confirmedTyres>0;
+ el("tyreLabel").hidden=!showTyres;
  const tyreStatus=el("tyre-status");
- tyreStatus.hidden=tyres;
- tyreStatus.textContent="El cronometraje oficial no indica el neumático de cada piloto.";
+ tyreStatus.hidden=key==="f2"?confirmedTyres===rows.length:confirmedTyres>0;
+ tyreStatus.textContent=confirmedTyres>0
+  ?"— indica que el cronometraje no ha confirmado el compuesto de ese piloto."
+  :"El cronometraje oficial no indica el neumático de cada piloto.";
  document.querySelectorAll(".live-sector").forEach(th=>th.hidden=false);
  el("rows").replaceChildren();
  const estimateRows=[];
@@ -250,7 +256,7 @@ function renderLive(data) {
   const values=[row.position?.Value,id,name,info?.[3],status??(isRace?row.last?.Value:row.best?.Value),
    row.gap?.Value,row.laps?.Value,...(isRace?[row.best?.Value]:[]),...sectors.map(s=>s?.Value)];
   for (const [index,value] of values.entries()) {
-   if (tyres && index===values.length-3) {
+   if (showTyres && index===values.length-3) {
     const tyre=neumáticoCategoría(row);
     const cell=tr.insertCell();
     cell.textContent=tyre?.label??"—";
@@ -274,24 +280,26 @@ function renderLive(data) {
  } else livePositions.reset();
 }
 
-el("liveMode").onclick=()=>{
+function toggleLiveMode() {
  const button=el("liveMode");
  if (disconnect) {
   disconnect();
   disconnect=null;
   livePositions.reset();
-  renderF2Notices(null,false,"Activa «En directo» para ver los avisos disponibles.");
+  const liveLabel=key==="f2"?"Volver al directo":"En directo";
+  renderF2Notices(null,false,`Activa «${liveLabel}» para ver los avisos disponibles.`);
   weather=null;
   renderMapWeather();
   button.setAttribute("aria-pressed","false");
-  button.textContent="En directo";
+  button.textContent=liveLabel;
   roundsSelect.disabled=!rounds.length;
-  sessionSelect.disabled=false;
-  updateRound();
+  sessionSelect.disabled=!rounds.length;
+  if (rounds.length) updateRound();
+  else status.textContent="No hay rondas disponibles. Puedes consultar el calendario oficial.";
   return;
  }
  button.setAttribute("aria-pressed","true");
- button.textContent="Volver a resultados";
+ button.textContent=key==="f2"?"Ver histórico":"Volver a resultados";
  roundsSelect.disabled=sessionSelect.disabled=true;
  el("results").hidden=true;
  status.textContent="Conectando con el cronometraje oficial…";
@@ -303,6 +311,11 @@ el("liveMode").onclick=()=>{
   livePositions.reset();
   renderF2Notices(null,false,"Conexión interrumpida. Esperando avisos recientes.");
  });
+}
+
+el("liveMode").onclick=()=>{
+ openLiveOnLoad=false;
+ toggleLiveMode();
 };
 window.addEventListener("pagehide",()=>disconnect?.());
 
@@ -317,7 +330,8 @@ async function load() {
   getJSON("./"+category.file+"-temporada-2026.json?v=1"),getJSON("./circuits.geojson?v=1")
  ]);
  if (schedule.status!=="fulfilled") {
-  status.textContent="No se han podido cargar las rondas. Puedes consultar el calendario oficial.";
+  if (openLiveOnLoad) toggleLiveMode();
+  else if (!disconnect) status.textContent="No se han podido cargar las rondas. Puedes consultar el calendario oficial.";
   return;
  }
  rounds=schedule.value;
@@ -326,7 +340,10 @@ async function load() {
  const last=rounds.findLastIndex(round=>round.sessions.some(session=>session.rows.length));
  roundsSelect.selectedIndex=last<0?0:last;
  if (disconnect) roundsSelect.disabled=true;
- else updateRound();
+ else {
+  updateRound();
+  if (openLiveOnLoad) toggleLiveMode();
+ }
 }
 
 roundsSelect.onchange=updateRound;

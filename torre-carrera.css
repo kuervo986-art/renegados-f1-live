@@ -1,14 +1,14 @@
 .race-tower[hidden],.race-tower [hidden],#mapRaceTowerToggle[hidden],.map3d-side[hidden],.map-weather-radar[hidden]{display:none!important}
 .race-tower{min-width:0;overflow:hidden;border:1px solid var(--line,#30435d);border-radius:13px;background:#111d2d;position:fixed;z-index:30;top:var(--tower-top,12px);right:var(--tower-right,12px);left:var(--tower-left,auto);width:min(280px,calc(100% - 24px));max-height:calc(100dvh - 24px);display:flex;flex-direction:column;border-top-color:var(--accent,#66daf1);box-shadow:0 12px 28px #0009}
-.race-tower-head{display:flex;align-items:center;gap:6px;padding:4px 7px;border-bottom:1px solid var(--line,#30435d)}
-.race-tower-head h2{flex:1;font-size:14px;margin:0}
-#moveRaceTower{display:block;width:100%;text-align:left;font-weight:750;cursor:grab;touch-action:none;user-select:none}
+.race-tower-head{display:flex;align-items:center;gap:6px;padding:2px 7px;border-bottom:1px solid var(--line,#30435d)}
+#raceTower .race-tower-head h2{flex:1;min-width:0;margin:0;padding:0;border:0;background:none;font-size:13px;line-height:1.2}
+#moveRaceTower{display:block;width:100%;padding:4px 6px;text-align:left;font-weight:750;cursor:grab;touch-action:none;user-select:none}
 #moveRaceTower:active{cursor:grabbing}
-#closeRaceTower{padding:4px 10px;font-size:17px;min-width:32px;justify-content:center}
-.race-tower-status{margin:0;padding:5px 12px 8px;color:var(--muted,#a8bad2);font-size:12px}
+#closeRaceTower{flex:none;width:28px;min-width:28px;height:26px;padding:0;font-size:16px;line-height:1;justify-content:center}
+.race-tower-status{margin:0;padding:4px 8px;color:var(--muted,#a8bad2);font-size:12px;line-height:1.2}
 .race-tower ol{overflow:auto;list-style:none;margin:0;padding:0;font-size:12px}
 .race-tower ol:empty{display:none}
-.race-tower li{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:7px;min-height:20px;border-top:1px solid #273950}
+.race-tower li{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:6px;min-height:18px;line-height:1.15;border-top:1px solid #273950}
 .race-tower li:nth-child(even){background:#152338}
 .race-tower li:first-child{background:#184255}
 .race-tower li span:first-child{text-align:center;font-variant-numeric:tabular-nums;border-inline-end:3px solid var(--team,transparent)}
@@ -32,7 +32,7 @@
 .map-radar-marker{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:15px;color:#ff516b;text-shadow:0 0 3px #000,0 0 5px #fff;pointer-events:none}
 .map-radar-status,.map-radar-sources{margin:6px 0;font-size:12px}
 .map-weather-radar input{display:block;width:100%;padding:0}
-.race-tower-docked-title{display:block;padding:4px}
+.race-tower-docked-title{display:block;padding-inline:2px}
 #map3DPanel:fullscreen .map3d-stage{flex:1 0 250px;grid-template-columns:minmax(0,1fr)}
 #map3DPanel:fullscreen .map3d-side{position:absolute;z-index:30;inset:0 0 0 auto;width:min(280px,80%);box-shadow:-8px 0 24px #0006}
 #map3DPanel:fullscreen .map3d-side:has(.map-weather-radar:not([hidden])){width:min(365px,88%)}

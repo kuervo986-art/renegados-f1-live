@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Categoría · RENEGADOS RACING LIVE</title>
-<link rel="stylesheet" href="./categorias.css?v=8">
+<link rel="stylesheet" href="./categorias.css?v=9">
 <link rel="stylesheet" href="./panel-fia.css?v=1">
 <link rel="stylesheet" href="./mapa-3d-controles.css?v=3">
-<link rel="stylesheet" href="./torre-carrera.css?v=3">
+<link rel="stylesheet" href="./torre-carrera.css?v=4">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
 </script>
@@ -28,7 +28,7 @@
 <a id="officialCalendar" class="shortcut" target="_blank" rel="noopener noreferrer">Calendario oficial ↗</a>
 </div>
 <section class="panel" id="map3DPanel" aria-labelledby="map3DTitle" hidden>
-<div class="panel-head"><h2 id="map3DTitle">Mapa 3D</h2></div>
+<div class="map3d-heading"><h2 id="map3DTitle">Mapa 3D</h2><p id="map3DStatus" class="note" role="status">Preparando el circuito…</p></div>
 <div class="map3d-toolbar">
 <button id="map3DCenter" aria-pressed="true">Cámara general</button>
 <button id="map3DZoomIn" aria-label="Acercar mapa">Zoom +</button>
@@ -39,11 +39,10 @@
 <select id="map3DDriver" aria-label="Piloto"><option value="">Vista general</option></select>
 <button id="map3DLive" hidden disabled>Volver a posiciones en directo</button>
 <button id="map3DReplay" hidden disabled>Repetir</button>
+<p id="map3DGuide" class="note" hidden>C1 = curva 1</p>
 </div>
-<p id="map3DStatus" class="note" role="status">Preparando el circuito…</p>
 <p id="map3DFlags" class="note" hidden></p>
 <p id="map3DWeather" class="note" hidden></p>
-<p id="map3DGuide" class="note" hidden>C1 = curva 1</p>
 <div id="map3DViewport" aria-label="Vista tridimensional del circuito"></div>
 <p id="map3DEnvironment" class="note" hidden>Entorno de Las Vegas · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a></p>
 <div hidden>
@@ -86,9 +85,9 @@
 <script src="./meteorologia-mapa.js?v=1"></script>
 <script src="./f1-es.js?v=6"></script>
 <script src="./radar-meteorologico.js?v=1"></script>
-<script src="./torre-carrera.js?v=3"></script>
+<script src="./torre-carrera.js?v=4"></script>
 <script src="./avisos-categorias.js?v=3"></script>
 <script src="./categorias-directo.js?v=2"></script>
-<script src="./categorias.js?v=10" defer></script>
+<script src="./categorias.js?v=11" defer></script>
 </body>
 </html>

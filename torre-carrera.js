@@ -41,6 +41,8 @@ function crearTorreCarrera(mapPanel,towerToggle) {
    · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div>
  </section>`);
  const radar=sidebar.querySelector("#mapWeatherRadar");
+ const weather=mapPanel.querySelector("#map3DWeather");
+ if (weather) radar.querySelector("#mapRadarTitle").after(weather);
  const radarMap=crearRadarMeteorologico(radar);
  towerHome.insertAdjacentHTML("beforeend",`<section class="race-tower" id="raceTower" aria-labelledby="raceTowerTitle" hidden>
  <div class="race-tower-head">

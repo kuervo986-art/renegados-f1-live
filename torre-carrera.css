@@ -40,3 +40,19 @@
  #map3DPanel:not(:fullscreen) .map3d-stage{grid-template-columns:minmax(0,1fr)}
  #map3DPanel:not(:fullscreen) .map3d-side{contain:none}
 }
+
+.map3d-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line,#30435d)}
+#map3DPanel .map3d-heading h2{padding:0;border:0;margin:0}
+#map3DPanel #map3DStatus,#map3DPanel #map3DGuide{padding:0;margin:0;color:var(--muted,#a8bad2);font-size:13px}
+#mapWeatherRadar #map3DWeather{margin:5px 0 0;padding:0;font-size:12px}
+.map-radar-view{width:min(100%,260px);margin-inline:auto}
+
+@media(min-width:651px){
+ .map3d-side:has(.map-weather-radar:not([hidden])){display:flex;flex-direction:column;container-type:size}
+}
+#map3DPanel:fullscreen .map3d-side:has(.map-weather-radar:not([hidden])){display:flex;flex-direction:column;container-type:size}
+@container (height > 0px){
+ .map3d-side:has(.map-weather-radar:not([hidden])) .race-tower{min-height:0;flex:0 1 auto}
+ .map-weather-radar{flex:none}
+ .map-radar-view{width:min(100%,clamp(132px,43cqh,260px))}
+}

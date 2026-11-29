@@ -148,10 +148,10 @@ tbody tr:hover{background:#30445b70}
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
 </script><link rel="stylesheet" href="./mapa-3d-controles.css?v=3">
-<link rel="stylesheet" href="./torre-carrera.css?v=3"></head><body><header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>CENTRO DE CONTROL · MONITOR PROFESIONAL · ESPAÑOL</small></div><div><a href="./repeticion.html">Repetición clásica</a> · <a href="./directo.html">Monitor directo</a> · <a href="./">Inicio</a></div></header><main>
+<link rel="stylesheet" href="./torre-carrera.css?v=4"></head><body><header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>CENTRO DE CONTROL · MONITOR PROFESIONAL · ESPAÑOL</small></div><div><a href="./repeticion.html">Repetición clásica</a> · <a href="./directo.html">Monitor directo</a> · <a href="./">Inicio</a></div></header><main>
 <div class="controls"><button id="modeHistory" class="primary" type="button">Histórico</button><button id="modeLive" type="button">En directo</button><button id="modeQual" type="button" onclick="window.location.href=&quot;./clasificacion.html&quot;">⏱️ Clasificación</button><label id="historyYearLabel">Temporada <select id="year"><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label><button class="primary" id="find">Buscar Grandes Premios</button><label id="historyCircuitLabel">Circuito <select id="circuit"><option value="">Primero busca una temporada</option></select></label><select id="session" aria-label="Sesión"><option value="">Selecciona sesión</option></select><button id="load">Cargar datos</button><button id="map3DButton" type="button" aria-controls="map3DPanel" aria-expanded="false">Abrir mapa 3D</button><span id="state" class="status" role="status">Modo histórico: no se muestran posiciones de coches inventadas.</span></div>
 <div id="liveSummary" class="panel" hidden style="padding:9px 13px;margin-bottom:10px"><strong class="live-title">🏎️ DATOS DE CARRERA EN DIRECTO</strong><p id="liveMeta" class="info" role="status">Esperando conexión con el proveedor.</p><label>Mapa de circuito <select id="liveCircuit"><option value="">Cargando circuitos…</option></select></label> <button id="liveMap" type="button">Cargar trazado</button> <button id="liveRefresh" type="button">Actualizar ahora</button> <small>Comprobación automática cada 5 segundos. El proveedor puede no ofrecer una carrera en directo.</small></div><section id="map3DPanel" class="panel" aria-labelledby="map3DTitle" hidden>
-<h2 id="map3DTitle">Circuito en 3D</h2>
+<div class="map3d-heading"><h2 id="map3DTitle">Circuito en 3D</h2><p id="map3DStatus" role="status">Preparando el circuito…</p></div>
 <div class="map3d-toolbar">
 <button id="map3DLive" type="button" disabled>Volver a posiciones en directo</button>
 <button id="map3DReplay" type="button" hidden disabled>Repetir con datos reales</button>
@@ -162,12 +162,9 @@ tbody tr:hover{background:#30445b70}
 <button id="map3DZoomOut" type="button" aria-label="Alejar mapa">Zoom −</button>
 <button id="map3DFullscreen" type="button" aria-pressed="false">Pantalla completa</button>
 <button id="map3DClose" type="button">Cerrar 3D</button>
-</div>
-<p id="map3DStatus" role="status">Preparando el circuito…</p>
-<div class="map3d-info">
-<p id="map3DWeather">Meteorología no disponible</p>
 <p id="map3DGuide" hidden>C1 = curva 1 · P3 = tercer puesto · +1V = una vuelta por detrás del líder</p>
 </div>
+<p id="map3DWeather">Meteorología no disponible</p>
 <p id="map3DFlags" class="info" aria-live="polite" hidden></p>
 <details id="mapCompare">
 <summary>Comparar pilotos</summary>
@@ -201,7 +198,7 @@ tbody tr:hover{background:#30445b70}
 </main><footer>RENEGADOS RACING LIVE · Datos históricos OpenF1 · Proyecto independiente · La disponibilidad del directo no está garantizada. · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
 <script src="./radar-meteorologico.js?v=1"></script>
-<script src="./torre-carrera.js?v=3"></script>
+<script src="./torre-carrera.js?v=4"></script>
 <script src="./marcas-circuitos.js?v=1"></script>
 <script src="./meteorologia-mapa.js?v=1"></script>
 <script src="./posiciones-estimadas.js?v=2"></script>

@@ -23,8 +23,15 @@
 .map-weather-radar{border-top:1px solid var(--line,#30435d);padding:8px;color:inherit}
 .map-weather-radar h2{font-size:14px;margin:0;padding:0;border:0}
 .map-radar-caption{font-size:12px;margin:5px 0 8px;color:var(--muted,#a8bad2)}
-.map-weather-radar iframe{display:block;width:100%;height:260px;border:0;border-radius:6px;background:#16273a}
-.map-weather-radar>a{display:inline-block;margin-top:6px;font-size:12px}
+.map-weather-radar [hidden]{display:none!important}
+.map-radar-view{position:relative;overflow:hidden;aspect-ratio:1;border-radius:6px;background:#16273a}
+.map-radar-tiles{position:absolute;inset:0;filter:brightness(.8) saturate(.8)}
+.map-radar-view img{position:absolute;width:100%;height:100%;max-width:none;display:block}
+.map-radar-coverage{inset:0;opacity:.35}
+.map-radar-image{inset:0}
+.map-radar-marker{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:15px;color:#ff516b;text-shadow:0 0 3px #000,0 0 5px #fff;pointer-events:none}
+.map-radar-status,.map-radar-sources{margin:6px 0;font-size:12px}
+.map-weather-radar input{display:block;width:100%;padding:0}
 .race-tower-docked-title{display:block;padding:4px}
 #map3DPanel:fullscreen .map3d-stage{flex:1 0 250px;grid-template-columns:minmax(0,1fr)}
 #map3DPanel:fullscreen .map3d-side{position:absolute;z-index:30;inset:0 0 0 auto;width:min(280px,80%);box-shadow:-8px 0 24px #0006}

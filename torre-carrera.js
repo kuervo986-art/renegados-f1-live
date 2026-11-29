@@ -29,13 +29,19 @@ function crearTorreCarrera(mapPanel,towerToggle) {
  sidebar.insertAdjacentHTML("beforeend",`<section class="map-weather-radar" id="mapWeatherRadar" aria-labelledby="mapRadarTitle" hidden>
   <h2 id="mapRadarTitle">Radar de lluvia</h2>
   <p class="map-radar-caption"></p>
-  <iframe title="Radar de lluvia de Windy centrado en el circuito" allow="geolocation 'none'" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <a target="_blank" rel="noopener noreferrer">Abrir radar en Windy ↗</a>
+  <div class="map-radar-view" aria-label="Radar de precipitación centrado en el circuito">
+   <div class="map-radar-tiles" aria-hidden="true"></div>
+   <img class="map-radar-coverage" alt="" crossorigin="anonymous" hidden>
+   <img class="map-radar-image" alt="Precipitación detectada por radar" hidden>
+   <span class="map-radar-marker" title="Circuito">●</span>
+  </div>
+  <p class="map-radar-status" role="status"></p>
+  <input type="range" min="0" value="0" aria-label="Hora de la imagen de radar" hidden>
+  <div class="map-radar-sources"><a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer">Radar de RainViewer</a>
+   · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div>
  </section>`);
  const radar=sidebar.querySelector("#mapWeatherRadar");
- const radarCaption=radar.querySelector(".map-radar-caption");
- const radarFrame=radar.querySelector("iframe");
- const radarLink=radar.querySelector("a");
+ const radarMap=crearRadarMeteorologico(radar);
  towerHome.insertAdjacentHTML("beforeend",`<section class="race-tower" id="raceTower" aria-labelledby="raceTowerTitle" hidden>
  <div class="race-tower-head">
  <h2 id="raceTowerTitle"><span class="race-tower-docked-title" hidden>Torre de carrera</span><button id="moveRaceTower" type="button" aria-label="Mover torre de carrera con las flechas" title="Arrastra para mover o usa las flechas">Torre de carrera <span aria-hidden="true">✥</span></button></h2>
@@ -52,7 +58,7 @@ function crearTorreCarrera(mapPanel,towerToggle) {
  const towerRows=tower.querySelector("#raceTowerRows");
  let towerAvailable=false, floatingTowerOpen=false, mapTowerOpen=true, fullscreenTowerOpen=false;
  let towerDrag;
- let radarOpen=false, radarUrl="";
+ let radarOpen=false, radarAvailable=false;
 
  function syncRaceTower() {
   const docked=!mapPanel.hidden;
@@ -75,34 +81,16 @@ function crearTorreCarrera(mapPanel,towerToggle) {
  }
 
  function syncRadar() {
-  const open=!mapPanel.hidden && radarOpen && Boolean(radarUrl);
-  radarButton.disabled=!radarUrl;
+  const open=!mapPanel.hidden && radarOpen && radarAvailable;
+  radarButton.disabled=!radarAvailable;
   radarButton.setAttribute("aria-expanded",String(open));
   radar.hidden=!open;
   sidebar.hidden=radar.hidden && (tower.parentElement!==sidebar || tower.hidden);
-  if (open && radarFrame.getAttribute("src")!==radarUrl) radarFrame.src=radarUrl;
-  if (!open && radarFrame.hasAttribute("src")) radarFrame.removeAttribute("src");
+  radarMap.setVisible(open);
  }
 
  function setCircuit(circuit) {
-  const points=circuit?.points??[];
-  if (!points.length) {
-   radarUrl="";
-   syncRadar();
-   return;
-  }
-  // Center on the circuit, using the same GeoJSON coordinates as the 3D map.
-  const [west,south,east,north]=points.reduce(([minX,minY,maxX,maxY],[lon,lat])=>[
-   Math.min(minX,lon),Math.min(minY,lat),Math.max(maxX,lon),Math.max(maxY,lat)
-  ],[Infinity,Infinity,-Infinity,-Infinity]);
-  const lat=((south+north)/2).toFixed(4), lon=((west+east)/2).toFixed(4);
-  const options=new URLSearchParams({
-   type:"map",location:"coordinates",zoom:"8",overlay:"radar",product:"radar",
-   marker:"true",message:"false",metricTemp:"°C",metricRain:"mm",lat,lon
-  });
-  radarUrl="https://embed.windy.com/embed.html?"+options;
-  radarCaption.textContent=[circuit.name,"Observación actual"].filter(Boolean).join(" · ");
-  radarLink.href=radarUrl;
+  radarAvailable=radarMap.setCircuit(circuit);
   syncRadar();
  }
 

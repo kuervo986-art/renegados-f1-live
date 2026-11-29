@@ -14,7 +14,7 @@ const status=el("data-status"), mapPanel=el("map3DPanel"), mapButton=el("openMap
 const shortDate=new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short"});
 const dateTime=new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZoneName:"short"});
 let rounds=[], features=[], circuit, map, mapLoad, disconnect;
-let weather=null;
+let weather=null, raceFlags={};
 const livePositions=createLivePositionEstimate(el("map3DLive"));
 
 document.body.classList.add(key);
@@ -46,6 +46,8 @@ function renderResults() {
  const round=rounds[roundsSelect.selectedIndex];
  const session=round?.sessions[sessionSelect.selectedIndex];
  const table=el("results");
+ el("tyreLabel").hidden=true;
+ el("tyre-status").hidden=true;
  document.querySelectorAll(".live-sector").forEach(th=>th.hidden=true);
  table.hidden=!session?.rows.length;
  el("rows").replaceChildren();
@@ -124,10 +126,11 @@ async function openMap() {
  mapButton.setAttribute("aria-expanded","true");
  mapPanel.scrollIntoView({block:"start"});
  try {
-  mapLoad??=import("./mapa-entrenamientos-3d.js?v=11").then(module=>module.createMap3D(el));
+  mapLoad??=import("./mapa-entrenamientos-3d.js?v=12").then(module=>module.createMap3D(el));
   map=await mapLoad;
   if (mapPanel.hidden || !circuit) return;
   map.setContext(circuit);
+  map.setRaceFlags(raceFlags);
   livePositions.setMap(map,circuit.id);
   map.show();
  } catch {
@@ -155,6 +158,39 @@ const liveSessionNames={
  "Opening Race":"Carrera de apertura"
 };
 
+const escapeText=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+const timeOfNotice=new Intl.DateTimeFormat("es-ES",{timeStyle:"medium"});
+function renderF2Notices(data,finished=false,empty="No hay avisos de esta sesión.") {
+ const panel=el("fia");
+ const notices=data ? avisosPistaCategorias(data,finished) : {snippets:[],flags:{}};
+ raceFlags=notices.flags;
+ map?.setRaceFlags(raceFlags);
+ const {current,when}=notices;
+ const time=Date.parse(when && (/(?:Z|[+-]\d\d:\d\d)$/i.test(when)?when:when+"Z"));
+ const currentStatus=current ? '<article class="fia-'+fiaTone({Flag:current.flag,Message:current.message})+'">'+
+  (Number.isFinite(time)?'<time>'+timeOfNotice.format(time)+'</time>':'')+
+  '<div class="flag">Estado de pista</div>'+escapeText(current.message)+'</article>' : "";
+ const comments=notices.snippets.slice(-25).reverse().map(note=>'<article class="fia-'+fiaTone({text:note})+
+  '"><div class="flag">Comentario del cronometraje</div>'+mensajeFiaHtml(note,escapeText)+'</article>').join("");
+ const next=currentStatus+comments||'<p class="fia-empty">'+escapeText(empty)+'</p>';
+ if(panel.dataset.content!==next){
+  const previousScroll=panel.scrollTop;
+  panel.innerHTML=next;
+  panel.dataset.content=next;
+  if(previousScroll)panel.scrollTop=previousScroll;
+ }
+}
+
+function neumáticoCategoría(row) {
+ const raw=row.tyre?.Compound??row.tyre?.Value??row.tyreCompound??row.Compound;
+ const compounds={
+  SOFT:{label:"Blando",className:"soft"},MEDIUM:{label:"Medio",className:"medium"},
+  HARD:{label:"Duro",className:"hard"},SUPERSOFT:{label:"Superblando",className:"soft"},
+  INTERMEDIATE:{label:"Intermedio",className:"inter"},WET:{label:"Lluvia",className:"wet"}
+ };
+ return compounds[String(raw??"").toUpperCase().replace(/[^A-Z]/g,"")]??null;
+}
+
 function renderLive(data) {
  const [observed,session,lines]=data.data??[];
  const meta=data.racedetailsfeed?.[1];
@@ -167,15 +203,18 @@ function renderLive(data) {
  if (!meta || session?.DataWithheld || !rows.length || !Number.isFinite(age) || age< -15000 ||
   (!latest && (!stateOk || age>90000))) {
   el("results").hidden=true;
+  el("tyre-status").hidden=true;
   status.textContent="No hay una sesión en directo confirmada para esta categoría.";
   weather=null;
   renderMapWeather();
   livePositions.reset();
+  renderF2Notices(null,false,"No hay avisos de una sesión activa.");
   return;
  }
  const match=String(meta.Round).match(/\d+/)?.[0];
  const round=rounds.find(event=>String(event.round)===match && meta.Season?.includes("2026") &&
   [event.name,event.circuit].some(name=>name?.toLowerCase()===String(meta.Race).toLowerCase()||name?.toLowerCase()===String(meta.Circuit).toLowerCase()));
+ renderF2Notices(data,latest);
  const entry=round?.sessions.find(item=>item.name===(liveSessionNames[meta.Session]??meta.Session));
  if (round) {
   if (circuit?.id!==round.track) renderCircuit(round);
@@ -184,6 +223,7 @@ function renderLive(data) {
  }
  const driverInfo=new Map((round?.sessions??[]).flatMap(s=>s.rows.map(r=>[String(r[1]),r])));
  const isRace=session?.Session==="Race";
+ const enabled=value=>value===true || value===1 || value==="1";
  const time=data.timefeed?.[2];
  const track=data.trackfeed?.[1]?.Value;
  const flag=({"2":"Bandera amarilla","4":"Coche de seguridad","5":"Bandera roja","6":"Coche de seguridad virtual"})[track];
@@ -191,6 +231,11 @@ function renderLive(data) {
   meta.Race,liveSessionNames[meta.Session]??meta.Session,phase==="Started"&&time&&"Quedan "+time,flag].filter(Boolean).join(" · ");
  el("timeLabel").textContent=isRace?"Última vuelta / estado":"Mejor tiempo / estado";
  el("bestLabel").hidden=!isRace;
+ const tyres=rows.map(neumáticoCategoría).some(Boolean);
+ el("tyreLabel").hidden=!tyres;
+ const tyreStatus=el("tyre-status");
+ tyreStatus.hidden=tyres;
+ tyreStatus.textContent="El cronometraje oficial no indica el neumático de cada piloto.";
  document.querySelectorAll(".live-sector").forEach(th=>th.hidden=false);
  el("rows").replaceChildren();
  const estimateRows=[];
@@ -198,17 +243,25 @@ function renderLive(data) {
  for (const row of rows) {
   const id=String(row.driver.RacingNumber), info=driverInfo.get(id);
   const name=row.driver.FullName??row.driver.BroadcastName??id, color=info?.[8];
-  const status=row.status?.Retired?"Abandono":row.status?.InPit?"En boxes":row.status?.PitOut?"Saliendo de boxes":row.status?.Stopped?"Detenido":null;
+  const status=enabled(row.status?.Retired)?"Abandono":enabled(row.status?.PitOut)?"Saliendo de boxes":enabled(row.status?.InPit)?"En boxes":enabled(row.status?.Stopped)?"Detenido":null;
   const sectors=[1,2,3].map(id=>Object.values(row.sectors??{}).find(sector=>Number(sector.Id)===id));
   const tr=document.createElement("tr");
   if (/^[a-f\d]{6}$/i.test(color??"")) tr.style.setProperty("--team","#"+color);
   const values=[row.position?.Value,id,name,info?.[3],status??(isRace?row.last?.Value:row.best?.Value),
    row.gap?.Value,row.laps?.Value,...(isRace?[row.best?.Value]:[]),...sectors.map(s=>s?.Value)];
-  for (const value of values) tr.insertCell().textContent=value==="."?"—":visibleValue(value);
+  for (const [index,value] of values.entries()) {
+   if (tyres && index===values.length-3) {
+    const tyre=neumáticoCategoría(row);
+    const cell=tr.insertCell();
+    cell.textContent=tyre?.label??"—";
+    if (tyre) cell.className="tyre "+tyre.className;
+   }
+   tr.insertCell().textContent=value==="."?"—":visibleValue(value);
+  }
   el("rows").append(tr);
   estimateRows.push({RacingNumber:id,Tla:row.driver.TLA??id,TeamColour:color,Position:row.position?.Value,
    NumberOfLaps:row.laps?.Value,GapToLeader:row.gap?.Value,Sectors:sectors,LastLapTime:row.last,
-   InPit:Boolean(row.status?.InPit),PitOut:Boolean(row.status?.PitOut),Stopped:Boolean(row.status?.Stopped),Retired:Boolean(row.status?.Retired)});
+   InPit:enabled(row.status?.InPit),PitOut:enabled(row.status?.PitOut),Stopped:enabled(row.status?.Stopped),Retired:enabled(row.status?.Retired)});
  }
  const wx=data.weatherfeed?.[1];
  weather=wx ? {AirTemp:wx.airtemp,TrackTemp:wx.tracktemp,Humidity:wx.humidity,WindSpeed:wx.windspeed,Rainfall:wx.rainfall} : null;
@@ -227,6 +280,7 @@ el("liveMode").onclick=()=>{
   disconnect();
   disconnect=null;
   livePositions.reset();
+  renderF2Notices(null,false,"Activa «En directo» para ver los avisos disponibles.");
   weather=null;
   renderMapWeather();
   button.setAttribute("aria-pressed","false");
@@ -241,10 +295,13 @@ el("liveMode").onclick=()=>{
  roundsSelect.disabled=sessionSelect.disabled=true;
  el("results").hidden=true;
  status.textContent="Conectando con el cronometraje oficial…";
+ renderF2Notices(null,false,"Esperando el estado de pista…");
  disconnect=conectarCronometraje(category.hub,category.feed,renderLive,message=>{
   status.textContent=message;
   el("results").hidden=true;
+  el("tyre-status").hidden=true;
   livePositions.reset();
+  renderF2Notices(null,false,"Conexión interrumpida. Esperando avisos recientes.");
  });
 };
 window.addEventListener("pagehide",()=>disconnect?.());

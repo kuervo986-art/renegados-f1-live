@@ -50,3 +50,11 @@ td:nth-child(3){border-left:3px solid var(--team,transparent)}
 footer{padding:20px 16px;color:var(--muted);text-align:center;font-size:13px}
 @media(max-width:850px){.dashboard{grid-template-columns:1fr}.dashboard aside{grid-row:1}}
 @media(max-width:560px){.category-grid{grid-template-columns:1fr}.site-header{padding:12px 16px}}
+
+.dashboard-side{display:grid;gap:14px;min-width:0}
+#fia{max-height:290px;overflow:auto}
+#fia article{padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+#fia article time,#fia article .flag{display:block;color:var(--muted);font-size:12px}
+#fia article .flag{font-weight:700}
+
+.tyre.soft{color:#ff8798}.tyre.medium{color:#fbd67a}.tyre.hard{color:#f6f7fb}.tyre.inter{color:#9aebaa}.tyre.wet{color:#82bcfb}

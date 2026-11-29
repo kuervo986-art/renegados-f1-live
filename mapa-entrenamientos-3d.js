@@ -8,10 +8,12 @@ const vegasPanels = [.974,.010,.050,.094,.161,.208,.260,.284,.301,.327,.381,.414
 const vegasTiming = [.980469,1.246,1.526,1.980469];
 // Curvas del plano FIA de Catar 2026, medidas sobre la geometría local de Lusail.
 const lusailCorners=[.0884,.1526,.1965,.2704,.3015,.3543,.4398,.4714,.4948,.5394,.5925,.6499,.6863,.7283,.7827,.8715];
+const lusailTiming = [.959961,.959961+2.075/5.419,.959961+3.669/5.419,1.959961];
 const timingColors = [0x5074bb,0x347e85,0x835bac];
 const flagPaint = {
  YELLOW:[0xffd336,"Amarilla"],"DOUBLE YELLOW":[0xffd336,"Doble amarilla"],
- RED:[0xff5268,"Roja"],BLUE:[0x5eb5ff,"Azul"],WHITE:[0xf3f6fa,"Blanca"]
+ RED:[0xff5268,"Roja"],BLUE:[0x5eb5ff,"Azul"],WHITE:[0xf3f6fa,"Blanca"],
+ SC:[0xffb84c,"Coche de seguridad"],VSC:[0xffb84c,"Coche de seguridad virtual"]
 };
 const clock = seconds => {
  const whole = Math.max(0,Math.floor(seconds));
@@ -482,24 +484,28 @@ export function createMap3D(el,historical) {
     const text=flagPaint[flag]?.[1] ?? (flag==="CHEQUERED" ? "A cuadros" : null);
     return text ? [text+" en toda la pista"] : [];
    }
+   if (number==="notice" && flag==="YELLOW") return ["Bandera amarilla · tramo sin confirmar"];
+   const [kind,location]=number.split(":");
+   const label=kind==="sector" ? "sector "+location : kind==="turn" ? "curva "+location : "zona "+number;
    const paint=flagPaint[flag];
-   return flagStrips.has(Number(number)) && paint ? [paint[1]+" · zona "+number] : [];
+   return (flagStrips.has(number)||flagStrips.has(Number(number))) && paint ? [paint[1]+" · "+label] : [];
   });
   flagsNote.textContent = active.join(" · ");
   flagsNote.hidden = active.length===0;
  }
 
+ function trackStrip(start,end,width,height,color) {
+  const mesh=new THREE.Mesh(roadGeometry(curve,width,height,start,end),
+   new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));
+  mesh.userData.trackColor=true;
+  track.add(mesh);
+  return mesh;
+ }
+
  function addVegasSectors() {
-  const marker = (start,end,width,height,color) => {
-   const mesh=new THREE.Mesh(roadGeometry(curve,width,height,start,end),
-    new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));
-   mesh.userData.trackColor=true;
-   track.add(mesh);
-   return mesh;
-  };
   timingColors.forEach((color,index)=>{
    const start=vegasTiming[index],end=vegasTiming[index+1];
-   marker(start,end,12,.3,color);
+   trackStrip(start,end,12,.3,color);
    const point=curve.getPointAt(((start+end)/2)%1);
    const label=textSprite("S"+(index+1));
    label.position.copy(point);
@@ -508,9 +514,17 @@ export function createMap3D(el,historical) {
   });
   vegasPanels.forEach((start,index)=>{
    const next=vegasPanels[(index+1)%vegasPanels.length];
-   flagStrips.set(index+1,marker(start,next<start?next+1:next,20,.65,0xffd336));
+   flagStrips.set(index+1,trackStrip(start,next<start?next+1:next,20,.65,0xffd336));
   });
-  flagStrips.set("track",marker(0,1,20,.65,0xffd336));
+ }
+
+ function addLusailFlagZones() {
+  for (let i=0;i<3;i++) {
+   flagStrips.set("sector:"+(i+1),trackStrip(lusailTiming[i],lusailTiming[i+1],20,.64,0xffd336));
+  }
+  lusailCorners.forEach((at,i)=>{
+   flagStrips.set("turn:"+(i+1),trackStrip(at-.012,at+.012,20,.7,0xffd336));
+  });
  }
 
  function addLusailCorners(lap) {
@@ -544,7 +558,11 @@ export function createMap3D(el,historical) {
    const material=new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:.95});
    track.add(new THREE.Mesh(roadGeometry(curve,width,height),material));
   }
-  if (flagsNote && id==="us-2023") addVegasSectors();
+  if (flagsNote && !lap) {
+   if (id==="us-2023") addVegasSectors();
+   if (id==="qa-2004") addLusailFlagZones();
+   flagStrips.set("track",trackStrip(0,1,20,.75,0xffd336));
+  }
   const numbered=(id??(lap ? circuit?.id : null))==="qa-2004";
   if (numbered) addLusailCorners(lap);
   el("map3DGuide").hidden=!numbered;

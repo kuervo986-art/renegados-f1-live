@@ -9,6 +9,7 @@ function conectarCronometraje(url,serie,onData,onStatus) {
  function cleanup() {
   clearInterval(refresh);
   clearTimeout(watchdog);
+  watchdog=null;
   if (socket) {
    socket.onclose=null;
    socket.close();
@@ -31,10 +32,10 @@ function conectarCronometraje(url,serie,onData,onStatus) {
   return response.json();
  }
  function request() {
-  if (socket?.readyState!==WebSocket.OPEN) return;
+  if (socket?.readyState!==WebSocket.OPEN || watchdog) return;
   socket.send(JSON.stringify({
    H:"streaming",M:"getData2",I:requestId++,
-   A:[serie,["data","sessionfeed","weatherfeed","racedetailsfeed","trackfeed","timefeed"]]
+   A:[serie,["data","sessionfeed","weatherfeed","racedetailsfeed","trackfeed","timefeed","commentaryfeed"]]
   }));
   clearTimeout(watchdog);
   watchdog=setTimeout(retry,10000);
@@ -60,10 +61,13 @@ function conectarCronometraje(url,serie,onData,onStatus) {
       started=true;
       await receive("start",query);
       if (stopped || socket!==from) return;
+      clearTimeout(watchdog);
+      watchdog=null;
       request();
-      refresh=setInterval(request,12000);
+      refresh=setInterval(request,6000);
      } else if (Object.hasOwn(message,"R")) {
       clearTimeout(watchdog);
+      watchdog=null;
       onData(message.R??{});
      } else if (message.E) retry();
     } catch {

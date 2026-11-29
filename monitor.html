@@ -508,6 +508,22 @@ function changeMode(mode){
  else {el("marks2D").replaceChildren();el("weatherStrip").hidden=true;el("sectors").innerHTML='<tr><td colspan="4">Selecciona una sesión histórica.</td></tr>';el("state").textContent="Modo histórico. Elige temporada, circuito y sesión.";el("liveMeta").textContent="Monitor histórico seleccionado.";el("radios").innerHTML='<div class="info">Las radios se consultan en modo directo.</div>';el("limitsInfo").textContent="Control disponible en el modo directo.";el("limits").innerHTML='<tr><td colspan="4">Selecciona En directo para consultar los límites de pista.</td></tr>';el("timing").innerHTML='<tr><td colspan="9">Selecciona una sesión histórica.</td></tr>';el("fia").innerHTML='<div class="info">Selecciona una sesión para consultar los mensajes FIA.</div>';el("placeholder").textContent="Selecciona una sesión para cargar el circuito";el("outline").setAttribute("d","");el("track").setAttribute("d","");el("mapStatus").textContent="Mapa histórico pendiente de cargar."}
 }
 function pitStops(d){const value=d.NumberOfPitStops??d.PitStopCount??d.PitStopsCount??null;const n=Number(value);return value!==null&&value!==""&&Number.isInteger(n)&&n>=0&&n<30?String(n):"—"}
+function racePitStops(driver) {
+ const stints=Object.entries(driver.Stints??{})
+  .filter(([index,stint])=>/^\d+$/.test(index)&&stint&&typeof stint==="object")
+  .sort(([a],[b])=>Number(a)-Number(b));
+ const lastIndex=stints.at(-1)?.[0];
+ const confirmed=stints.filter(([index,stint])=>{
+  if(Number(index)===0) return false;
+  if(Number(stint.TotalLaps)>0) return true;
+  return Boolean(raceTyres[String(stint.Compound??"").toUpperCase()]) &&
+   (index!==lastIndex || driver.InPit!==true || driver.PitOut===true);
+ }).length;
+ if(confirmed) return String(confirmed);
+ // The receiver can retain the previous session's counter until the first stop.
+ const initial=stints.find(([index])=>Number(index)===0)?.[1];
+ return Number(initial?.TotalLaps)>0 ? "0" : "—";
+}
 function pitStatus(d){
  return d.PitOut===true?"Saliendo de boxes":d.InPit===true?"En boxes":d.Retired?"Retirado":d.Stopped?"Detenido":"—";
 }
@@ -728,8 +744,10 @@ async function refreshLive(){
  const indicator=active?'<span class="pos-delta '+(active.change>0?'pos-up':'pos-down')+'">'+(active.change>0?'▲ +':'▼ ')+active.change+'</span>':'';
  const color=teamColor(d.TeamColour), stint=lastStint(d);
  const tyre=tyreHtml(stint?.Compound ?? d.Compound ?? d.TyreCompound,stint?.New);
+ const stops=isRace?racePitStops(d):pitStops(d);
+ const stopsHint=isRace?' title="Paradas confirmadas por las tandas de esta carrera"':'';
  const pit=pitStatus(d),pitClass=pit==="En boxes"?"pit-active":pit==="Saliendo de boxes"?"pit-out":"";
- return '<tr data-team-color="1" style="--team-color:'+color+'" class="'+(active?(active.change>0?'changed-up':'changed-down'):'')+'"><td>'+esc(d.Position||"—")+indicator+'</td><td><b>'+esc(d.Tla||d.BroadcastName||d.RacingNumber)+'</b></td><td>'+esc(d.TeamName||"—")+'</td><td>'+esc(gap||"—")+'</td><td>'+esc(Number(d.Position)===1?"Líder":interval||"—")+'</td><td>'+esc(lap||"—")+'</td><td>'+tyre+'</td><td>'+esc(pitStops(d))+'</td><td><span class="pit-pill '+pitClass+'">'+esc(pit)+'</span></td></tr>'
+ return '<tr data-team-color="1" style="--team-color:'+color+'" class="'+(active?(active.change>0?'changed-up':'changed-down'):'')+'"><td>'+esc(d.Position||"—")+indicator+'</td><td><b>'+esc(d.Tla||d.BroadcastName||d.RacingNumber)+'</b></td><td>'+esc(d.TeamName||"—")+'</td><td>'+esc(gap||"—")+'</td><td>'+esc(Number(d.Position)===1?"Líder":interval||"—")+'</td><td>'+esc(lap||"—")+'</td><td>'+tyre+'</td><td'+stopsHint+'>'+esc(stops)+'</td><td><span class="pit-pill '+pitClass+'">'+esc(pit)+'</span></td></tr>'
  }).join(""):'<tr><td colspan="9">Conexión reciente, pero el proveedor no ha entregado pilotos utilizables.</td></tr>';
  const extra=async (channel,render)=>{
   const [result]=await Promise.allSettled([readRaceChannel(channel,direct)]);

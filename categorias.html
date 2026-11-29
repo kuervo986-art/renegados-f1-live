@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Categoría · RENEGADOS RACING LIVE</title>
-<link rel="stylesheet" href="./categorias.css?v=5">
+<link rel="stylesheet" href="./categorias.css?v=6">
 <link rel="stylesheet" href="./panel-fia.css?v=1">
 <link rel="stylesheet" href="./mapa-3d-controles.css?v=3">
 <script type="importmap">
@@ -33,6 +33,7 @@
 <button id="map3DZoomIn" aria-label="Acercar mapa">Zoom +</button>
 <button id="map3DZoomOut" aria-label="Alejar mapa">Zoom −</button>
 <button id="map3DFullscreen" aria-pressed="false">Pantalla completa</button>
+<button id="mapRaceTowerToggle" type="button" aria-controls="raceTower" aria-expanded="false" hidden>Torre de carrera</button>
 <button id="map3DClose">Cerrar 3D</button>
 <button id="map3DChase" disabled>Seguir coche</button>
 <select id="map3DDriver" aria-label="Piloto"><option value="">Vista general</option></select>
@@ -43,7 +44,9 @@
 <p id="map3DFlags" class="note" hidden></p>
 <p id="map3DWeather" class="note" hidden></p>
 <p id="map3DGuide" class="note" hidden>C1 = curva 1</p>
-<div id="map3DViewport" aria-label="Vista tridimensional del circuito"></div>
+<div class="map3d-stage" id="map3DStage">
+<div class="map3d-canvas"><div id="map3DViewport" aria-label="Vista tridimensional del circuito"></div></div>
+</div>
 <p id="map3DEnvironment" class="note" hidden>Entorno de Las Vegas · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a></p>
 <div hidden>
 <button id="map3DPlay" disabled>Reproducir</button>
@@ -80,7 +83,7 @@
 </div>
 <section class="panel race-tower" id="raceTower" aria-labelledby="raceTowerTitle" hidden>
 <div class="race-tower-head">
-<h2 id="raceTowerTitle"><button id="moveRaceTower" type="button" aria-label="Mover torre de carrera con las flechas" title="Arrastra para mover o usa las flechas">Torre de carrera <span aria-hidden="true">✥</span></button></h2>
+<h2 id="raceTowerTitle"><span class="race-tower-docked-title" hidden>Torre de carrera</span><button id="moveRaceTower" type="button" aria-label="Mover torre de carrera con las flechas" title="Arrastra para mover o usa las flechas">Torre de carrera <span aria-hidden="true">✥</span></button></h2>
 <button id="closeRaceTower" type="button" aria-label="Cerrar torre de carrera">×</button>
 </div>
 <p id="raceTowerStatus" class="race-tower-status"></p>
@@ -94,6 +97,6 @@
 <script src="./f1-es.js?v=6"></script>
 <script src="./avisos-categorias.js?v=3"></script>
 <script src="./categorias-directo.js?v=2"></script>
-<script src="./categorias.js?v=6" defer></script>
+<script src="./categorias.js?v=7" defer></script>
 </body>
 </html>

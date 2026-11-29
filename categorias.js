@@ -128,6 +128,7 @@ function updateRound() {
 
 async function openMap() {
  mapPanel.hidden=false;
+ syncRaceTower();
  mapButton.setAttribute("aria-expanded","true");
  mapPanel.scrollIntoView({block:"start"});
  try {
@@ -146,6 +147,7 @@ async function openMap() {
 
 function closeMap() {
  mapPanel.hidden=true;
+ syncRaceTower();
  mapButton.setAttribute("aria-expanded","false");
  map?.hide();
 }
@@ -191,35 +193,59 @@ function feedDate(value) {
 }
 
 const tower=el("raceTower"), towerToggle=el("toggleRaceTower"), towerHandle=el("moveRaceTower");
+const towerStage=el("map3DStage"), towerToolbar=el("mapRaceTowerToggle");
+const towerHome=tower.parentElement;
+let towerAvailable=false, floatingTowerOpen=false, mapTowerOpen=true, fullscreenTowerOpen=false;
 let towerDrag;
 
-function setRaceTowerOpen(open) {
- tower.hidden=!open;
- towerToggle.setAttribute("aria-expanded",String(open));
- if (open) fitRaceTower();
+function syncRaceTower() {
+ if (key!=="f2") return;
+ const docked=!mapPanel.hidden;
+ const fullscreen=document.fullscreenElement===mapPanel;
+ const parent=docked?towerStage:towerHome;
+ if (tower.parentElement!==parent) parent.append(tower);
+ tower.hidden=!towerAvailable || !(fullscreen?fullscreenTowerOpen:docked?mapTowerOpen:floatingTowerOpen);
+ towerToggle.hidden=!towerAvailable || docked;
+ towerToolbar.hidden=!towerAvailable || !docked;
+ towerToggle.setAttribute("aria-expanded",String(!docked && !tower.hidden));
+ towerToolbar.setAttribute("aria-expanded",String(docked && !tower.hidden));
+ towerHandle.hidden=docked;
+ tower.querySelector(".race-tower-docked-title").hidden=!docked;
+ fitRaceTower();
 }
 
 function positionRaceTower(x,y) {
  const maxX=document.documentElement.clientWidth-tower.offsetWidth;
  const maxY=document.documentElement.clientHeight-tower.offsetHeight;
- tower.style.right="auto";
- tower.style.left=Math.max(0,Math.min(x,maxX))+"px";
- tower.style.top=Math.max(0,Math.min(y,maxY))+"px";
+ tower.style.setProperty("--tower-right","auto");
+ tower.style.setProperty("--tower-left",Math.max(0,Math.min(x,maxX))+"px");
+ tower.style.setProperty("--tower-top",Math.max(0,Math.min(y,maxY))+"px");
 }
 
 function fitRaceTower() {
- if (tower.hidden || !tower.style.left) return;
+ if (tower.hidden || !mapPanel.hidden || !tower.style.getPropertyValue("--tower-left")) return;
  positionRaceTower(tower.offsetLeft,tower.offsetTop);
 }
 
 towerToggle.onclick=()=>{
- setRaceTowerOpen(tower.hidden);
+ floatingTowerOpen=!floatingTowerOpen;
+ syncRaceTower();
  if (!tower.hidden) towerHandle.focus();
 };
-el("closeRaceTower").onclick=()=>{
- setRaceTowerOpen(false);
- towerToggle.focus();
+towerToolbar.onclick=()=>{
+ if (document.fullscreenElement===mapPanel) fullscreenTowerOpen=!fullscreenTowerOpen;
+ else mapTowerOpen=!mapTowerOpen;
+ syncRaceTower();
 };
+el("closeRaceTower").onclick=()=>{
+ if (mapPanel.hidden) towerToggle.click();
+ else towerToolbar.click();
+ (mapPanel.hidden?towerToggle:towerToolbar).focus();
+};
+document.addEventListener("fullscreenchange",()=>{
+ fullscreenTowerOpen=false;
+ syncRaceTower();
+});
 towerHandle.onpointerdown=event=>{
  if (!event.isPrimary || event.button!==0) return;
  towerDrag={x:event.clientX-tower.offsetLeft,y:event.clientY-tower.offsetTop};
@@ -243,7 +269,10 @@ window.addEventListener("resize",fitRaceTower);
 
 function renderRaceTower(message,rows=[],drivers=new Map()) {
  if (key!=="f2") return;
- towerToggle.hidden=false;
+ if (!towerAvailable) {
+  towerAvailable=true;
+  syncRaceTower();
+ }
  el("raceTowerStatus").textContent=message;
  el("raceTowerRows").replaceChildren(...rows.map(row=>{
   const item=document.createElement("li");
@@ -365,8 +394,8 @@ function renderLive(data) {
   renderRaceTower([state,details,"Actualizado a las "+timeOfNotice.format(date)].filter(Boolean).join(" · "),rows,driverInfo);
   lastRace=latest ? null : {sessionKey:raceKey,date,details};
  } else {
-  setRaceTowerOpen(false);
-  towerToggle.hidden=true;
+  towerAvailable=floatingTowerOpen=fullscreenTowerOpen=false;
+  syncRaceTower();
  }
  status.textContent=statusParts.filter(Boolean).join(" · ");
  for (const row of rows) {
@@ -409,8 +438,8 @@ function toggleLiveMode() {
   disconnect();
   disconnect=null;
   lastRace=lastRaceNotices=null;
-  setRaceTowerOpen(false);
-  towerToggle.hidden=true;
+  towerAvailable=floatingTowerOpen=fullscreenTowerOpen=false;
+  syncRaceTower();
   livePositions.reset();
   const liveLabel=key==="f2"?"Volver al directo":"En directo";
   renderF2Notices(null,false,`Activa «${liveLabel}» para ver los avisos disponibles.`);

@@ -58,10 +58,9 @@ function sessionDate(session,key) {
 }
 
 function renderFia(events,session,online) {
- const start = sessionDate(session,"StartDate");
- const messages = fiaChronology(events,start-15*60*1000);
- trackFlags = online && !/^(?:inactive|finali[sz]ed|ended)$/i.test(session.SessionStatus)
-  ? flagsBySector(messages) : {};
+ const start=fiaSessionStartTime(session);
+ const messages=fiaChronology(events,Number.isFinite(start) ? start-900000 : -Infinity);
+ trackFlags=online ? fiaFlagsDuringSession(messages,session) : {};
  map3D?.setRaceFlags(trackFlags);
  paintFiaPanel(get("fia"),messages,esc);
 }
@@ -238,7 +237,7 @@ async function showCircuit() {
    status.textContent = "Trazado 3D no disponible para este circuito.";
    return;
   }
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=11").then(module=>module.createMap3D(get)).catch(error=>{
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=14").then(module=>module.createMap3D(get)).catch(error=>{
    map3DLoad=undefined;
    throw error;
   });

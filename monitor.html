@@ -147,7 +147,7 @@ tbody tr:hover{background:#30445b70}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
-</script><link rel="stylesheet" href="./mapa-3d-controles.css?v=2"></head><body><header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>CENTRO DE CONTROL · MONITOR PROFESIONAL · ESPAÑOL</small></div><div><a href="./repeticion.html">Repetición clásica</a> · <a href="./directo.html">Monitor directo</a> · <a href="./">Inicio</a></div></header><main>
+</script><link rel="stylesheet" href="./mapa-3d-controles.css?v=3"></head><body><header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>CENTRO DE CONTROL · MONITOR PROFESIONAL · ESPAÑOL</small></div><div><a href="./repeticion.html">Repetición clásica</a> · <a href="./directo.html">Monitor directo</a> · <a href="./">Inicio</a></div></header><main>
 <div class="controls"><button id="modeHistory" class="primary" type="button">Histórico</button><button id="modeLive" type="button">En directo</button><button id="modeQual" type="button" onclick="window.location.href=&quot;./clasificacion.html&quot;">⏱️ Clasificación</button><label id="historyYearLabel">Temporada <select id="year"><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label><button class="primary" id="find">Buscar Grandes Premios</button><label id="historyCircuitLabel">Circuito <select id="circuit"><option value="">Primero busca una temporada</option></select></label><select id="session" aria-label="Sesión"><option value="">Selecciona sesión</option></select><button id="load">Cargar datos</button><button id="map3DButton" type="button" aria-controls="map3DPanel" aria-expanded="false">Abrir mapa 3D</button><span id="state" class="status" role="status">Modo histórico: no se muestran posiciones de coches inventadas.</span></div>
 <div id="liveSummary" class="panel" hidden style="padding:9px 13px;margin-bottom:10px"><strong class="live-title">🏎️ DATOS DE CARRERA EN DIRECTO</strong><p id="liveMeta" class="info" role="status">Esperando conexión con el proveedor.</p><label>Mapa de circuito <select id="liveCircuit"><option value="">Cargando circuitos…</option></select></label> <button id="liveMap" type="button">Cargar trazado</button> <button id="liveRefresh" type="button">Actualizar ahora</button> <small>Comprobación automática cada 5 segundos. El proveedor puede no ofrecer una carrera en directo.</small></div><section id="map3DPanel" class="panel" aria-labelledby="map3DTitle" hidden>
 <h2 id="map3DTitle">Circuito en 3D</h2>
@@ -203,7 +203,7 @@ tbody tr:hover{background:#30445b70}
 <script src="./meteorologia-mapa.js?v=1"></script>
 <script src="./posiciones-estimadas.js?v=2"></script>
 <script src="./comparar-pilotos.js?v=1"></script>
-<script src="./panel-fia.js?v=1"></script>
+<script src="./panel-fia.js?v=2"></script>
 <script>
 "use strict";
 const BASE="https://renegados-f1-live.onrender.com", el=id=>document.getElementById(id);
@@ -292,7 +292,7 @@ async function renderRaceMap() {
  }
  if (!raceMap) status.textContent="Preparando el circuito…";
  try {
-  raceMapLoad ??= import("./mapa-entrenamientos-3d.js?v=11").then(module=>module.createMap3D(el)).catch(error=>{
+  raceMapLoad ??= import("./mapa-entrenamientos-3d.js?v=14").then(module=>module.createMap3D(el)).catch(error=>{
    raceMapLoad=undefined;
    throw error;
   });
@@ -720,13 +720,10 @@ async function refreshLive(){
   extra("weather",renderCircuitWeather),
   extra("race-control",result=>{
    const raw=result.value?.datos ?? {};
-   const startValue=session.StartDate ?? "";
-   const offset=String(session.GmtOffset ?? "").match(/^[+-]\d\d:\d\d/)?.[0] ?? "Z";
-   const start=fiaTimestamp(startValue && !/(?:Z|[+-]\d\d:\d\d)$/i.test(startValue) ? startValue+offset : startValue);
+   const start=fiaSessionStartTime(session);
    const messages=fiaChronology(raw.RaceControl ?? raw.Messages ?? raw.messages ?? raw,Number.isFinite(start) ? start-900000 : -Infinity);
-   const flagSession=!/^(inactive|finished|finali[sz]ed|ended)$/i.test(session.SessionStatus ?? "");
    const circuitMatches=!userSelectedCircuit || findLiveCircuit(timing,status).index===Number(el("liveCircuit").value);
-   setRaceFlags(flagSession && circuitMatches ? flagsBySector(messages) : {});
+   setRaceFlags(circuitMatches ? fiaFlagsDuringSession(messages,session) : {});
    renderTrackLimits(messages,result.status==="fulfilled",ds);
    paintFiaPanel(el("fia"),messages,esc,result.status==="fulfilled" ? undefined : "No se pudieron recuperar los avisos FIA.");
   })

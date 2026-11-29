@@ -18,6 +18,7 @@ const state = { mode:"live", revision:0, liveRevision:null, seasons:new Map(), h
 let circuits;
 let lapData;
 let map3D;
+let practiceFlags={};
 let map3DLoad;
 let replayContext;
 let circuit3D;
@@ -232,7 +233,14 @@ async function renderMap(location, shortName, revision, sessionId) {
  label.textContent = (location||shortName)+" · "+(marks.finish?"Meta aproximada y sentido de marcha. ":"Sentido de marcha. Meta sin referencia disponible. ")+"Posiciones GPS no disponibles.";
 }
 
+function setPracticeFlags(events,session) {
+ const start=session ? fiaSessionStartTime(session) : NaN;
+ practiceFlags=Number.isFinite(start) ? fiaFlagsDuringSession(fiaChronology(events,start-900000),session) : {};
+ map3D?.setRaceFlags(practiceFlags);
+}
+
 function clearPanels(message) {
+ setPracticeFlags(null);
  liveEstimate.reset();
  replayContext = null;
  circuit3D = null;
@@ -288,6 +296,7 @@ function renderSnapshot(snapshot, revision, online) {
  renderTiming(rows);
  comparison.setRows(rows,online?"En directo":"Últimos datos recibidos");
  renderEvents(fia,rows);
+ setPracticeFlags(fia,online ? session : null);
  renderWeather(weather,online?"":"Última lectura");
  renderRadios(radios,rows,session);
  void renderMap(meeting.Location,meeting.Circuit?.ShortName,revision,id);
@@ -338,6 +347,7 @@ async function refreshLive() {
    update("race-control",extra=>{
     snapshot.fia = list(extra.RaceControl??extra.Messages??extra);
     renderEvents(snapshot.fia,rows);
+    setPracticeFlags(snapshot.fia,session);
    }),
    update("weather",extra=>{
     snapshot.weather = extra;
@@ -520,6 +530,7 @@ function switchMode(mode) {
  if (mode===state.mode) return;
  state.mode=mode;
  ++state.revision;
+ setPracticeFlags(null);
  liveEstimate.reset();
  el("liveMode").setAttribute("aria-pressed",String(mode==="live"));
  el("historyMode").setAttribute("aria-pressed",String(mode==="history"));
@@ -536,6 +547,7 @@ function switchMode(mode) {
 
 function updateMap3D() {
  map3D?.setContext(circuit3D,replayContext);
+ map3D?.setRaceFlags(practiceFlags);
  liveEstimate.setMap(map3D,circuit3D?.id);
  comparison.setMap(map3D,Boolean(circuit3D),Boolean(replayContext?.laps?.length));
 }
@@ -545,7 +557,7 @@ async function openMap3D() {
  el("map3DButton").setAttribute("aria-expanded","true");
  el("map3DPanel").scrollIntoView({block:"start",behavior:"smooth"});
  try {
-  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=11").then(module=>module.createMap3D(el,historical));
+  map3DLoad ??= import("./mapa-entrenamientos-3d.js?v=14").then(module=>module.createMap3D(el,historical));
   map3D = await map3DLoad;
   updateMap3D();
   if (!el("map3DPanel").hidden) map3D.show();

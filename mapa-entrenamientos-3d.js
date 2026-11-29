@@ -21,6 +21,7 @@ const flagIndicators = {
  "BLACK AND WHITE":["⚑","Bandera blanca y negra","black"],
  CHEQUERED:["🏁","Bandera a cuadros","white"],
  SC:["SC","Coche de seguridad desplegado","yellow",0xffb84c],
+ SC_ENDING:["SC","Coche de seguridad entra en boxes esta vuelta","yellow",0xffb84c],
  VSC:["SCV","Coche de seguridad virtual desplegado","yellow",0xffb84c],
  VSC_ENDING:["SCV","Coche de seguridad virtual en retirada","yellow",0xffb84c]
 };

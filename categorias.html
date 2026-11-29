@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Categoría · RENEGADOS RACING LIVE</title>
-<link rel="stylesheet" href="./categorias.css?v=4">
+<link rel="stylesheet" href="./categorias.css?v=5">
 <link rel="stylesheet" href="./panel-fia.css?v=1">
 <link rel="stylesheet" href="./mapa-3d-controles.css?v=3">
 <script type="importmap">
@@ -23,6 +23,7 @@
 <label>Sesión <select id="session" disabled></select></label>
 <button id="liveMode" type="button" aria-pressed="false">En directo</button>
 <a id="officialTiming" class="button" target="_blank" rel="noopener noreferrer">Cronometraje oficial ↗</a>
+<button id="toggleRaceTower" type="button" aria-controls="raceTower" aria-expanded="false" hidden>Torre de carrera</button>
 <a id="officialCalendar" class="shortcut" target="_blank" rel="noopener noreferrer">Calendario oficial ↗</a>
 </div>
 <section class="panel" id="map3DPanel" aria-labelledby="map3DTitle" hidden>
@@ -62,11 +63,6 @@
 </table></div>
 </section>
 <aside class="dashboard-side">
-<details class="panel race-tower" id="raceTower" open hidden>
-<summary>Torre de carrera</summary>
-<p id="raceTowerStatus" class="race-tower-status"></p>
-<ol id="raceTowerRows" aria-label="Posiciones de carrera"></ol>
-</details>
 <section class="panel" aria-labelledby="circuitHeading">
 <div class="panel-head"><h2 id="circuitHeading">Circuito</h2><button id="openMap" aria-controls="map3DPanel" aria-expanded="false" disabled>Abrir mapa 3D</button></div>
 <svg id="track" viewBox="0 0 480 240" role="img" aria-label="Trazado del circuito">
@@ -82,6 +78,14 @@
 </section>
 </aside>
 </div>
+<section class="panel race-tower" id="raceTower" aria-labelledby="raceTowerTitle" hidden>
+<div class="race-tower-head">
+<h2 id="raceTowerTitle"><button id="moveRaceTower" type="button" aria-label="Mover torre de carrera con las flechas" title="Arrastra para mover o usa las flechas">Torre de carrera <span aria-hidden="true">✥</span></button></h2>
+<button id="closeRaceTower" type="button" aria-label="Cerrar torre de carrera">×</button>
+</div>
+<p id="raceTowerStatus" class="race-tower-status"></p>
+<ol id="raceTowerRows" aria-label="Posiciones de carrera"></ol>
+</section>
 </main>
 <footer>Renegados Racing Live · Proyecto independiente creado por Kuervo.</footer>
 <script src="./marcas-circuitos.js?v=1"></script>
@@ -90,6 +94,6 @@
 <script src="./f1-es.js?v=6"></script>
 <script src="./avisos-categorias.js?v=3"></script>
 <script src="./categorias-directo.js?v=2"></script>
-<script src="./categorias.js?v=5" defer></script>
+<script src="./categorias.js?v=6" defer></script>
 </body>
 </html>

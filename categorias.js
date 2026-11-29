@@ -190,9 +190,60 @@ function feedDate(value) {
  return Date.parse(value && (/(?:Z|[+-]\d\d:\d\d)$/i.test(value)?value:value+"Z"));
 }
 
-function showRaceTower(message,rows=[],drivers=new Map()) {
+const tower=el("raceTower"), towerToggle=el("toggleRaceTower"), towerHandle=el("moveRaceTower");
+let towerDrag;
+
+function setRaceTowerOpen(open) {
+ tower.hidden=!open;
+ towerToggle.setAttribute("aria-expanded",String(open));
+ if (open) fitRaceTower();
+}
+
+function positionRaceTower(x,y) {
+ const maxX=document.documentElement.clientWidth-tower.offsetWidth;
+ const maxY=document.documentElement.clientHeight-tower.offsetHeight;
+ tower.style.right="auto";
+ tower.style.left=Math.max(0,Math.min(x,maxX))+"px";
+ tower.style.top=Math.max(0,Math.min(y,maxY))+"px";
+}
+
+function fitRaceTower() {
+ if (tower.hidden || !tower.style.left) return;
+ positionRaceTower(tower.offsetLeft,tower.offsetTop);
+}
+
+towerToggle.onclick=()=>{
+ setRaceTowerOpen(tower.hidden);
+ if (!tower.hidden) towerHandle.focus();
+};
+el("closeRaceTower").onclick=()=>{
+ setRaceTowerOpen(false);
+ towerToggle.focus();
+};
+towerHandle.onpointerdown=event=>{
+ if (!event.isPrimary || event.button!==0) return;
+ towerDrag={x:event.clientX-tower.offsetLeft,y:event.clientY-tower.offsetTop};
+ towerHandle.setPointerCapture(event.pointerId);
+};
+towerHandle.onpointermove=event=>{
+ if (!towerDrag || !towerHandle.hasPointerCapture(event.pointerId)) return;
+ positionRaceTower(event.clientX-towerDrag.x,event.clientY-towerDrag.y);
+};
+towerHandle.onlostpointercapture=()=>{towerDrag=null;};
+towerHandle.onkeydown=event=>{
+ const offset={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+ if (!offset) return;
+ event.preventDefault();
+ positionRaceTower(tower.offsetLeft+offset[0]*20,tower.offsetTop+offset[1]*20);
+};
+tower.onkeydown=event=>{
+ if (event.key==="Escape") el("closeRaceTower").click();
+};
+window.addEventListener("resize",fitRaceTower);
+
+function renderRaceTower(message,rows=[],drivers=new Map()) {
  if (key!=="f2") return;
- el("raceTower").hidden=false;
+ towerToggle.hidden=false;
  el("raceTowerStatus").textContent=message;
  el("raceTowerRows").replaceChildren(...rows.map(row=>{
   const item=document.createElement("li");
@@ -205,14 +256,17 @@ function showRaceTower(message,rows=[],drivers=new Map()) {
   item.append(position,name);
   return item;
  }));
+ fitRaceTower();
 }
 
 function keepRaceSnapshot(sessionKey) {
  if (!lastRace || (sessionKey && lastRace.sessionKey!==sessionKey) ||
   Date.now()-lastRace.date>=raceSnapshotLifetime) return false;
  const message="Últimos datos de carrera · "+timeOfNotice.format(lastRace.date)+" · Esperando actualización";
- status.textContent=message;
- el("raceTowerStatus").textContent=[lastRace.towerMessage,message].filter(Boolean).join(" · ");
+ const summary=[lastRace.details,message].filter(Boolean).join(" · ");
+ status.textContent=summary;
+ el("raceTowerStatus").textContent=summary;
+ fitRaceTower();
  livePositions.reset();
  return true;
 }
@@ -245,7 +299,7 @@ function renderLive(data) {
  if (invalid) {
   if (!session?.DataWithheld && !/^(finished|finalised|ended)$/i.test(phase??"") && keepRaceSnapshot(raceKey)) return;
   lastRace=lastRaceNotices=null;
-  showRaceTower("Esperando el cronometraje de carrera.");
+  renderRaceTower("Esperando el cronometraje de carrera.");
   el("results").hidden=true;
   el("tyre-status").hidden=true;
   status.textContent="No hay una sesión en directo confirmada para esta categoría.";
@@ -281,9 +335,9 @@ function renderLive(data) {
  const time=data.timefeed?.[2];
  const track=(isF2Race?lastRaceNotices.trackfeed:data.trackfeed)?.[1]?.Value;
  const flag=({"2":"Bandera amarilla","4":"Coche de seguridad","5":"Bandera roja","6":"Coche de seguridad virtual"})[track];
- status.textContent=[latest?"Últimos tiempos · sesión terminada":phase==="Started"?"En directo":"Sesión interrumpida",
+ const statusParts=[latest?"Últimos tiempos · sesión terminada":phase==="Started"?"En directo":"Sesión interrumpida",
   meta.Race,liveSessionNames[meta.Session]??meta.Session,phase==="Started"&&time&&"Quedan "+time,flag,
-  pausedRace&&age>90000&&"Últimos datos de las "+timeOfNotice.format(date)].filter(Boolean).join(" · ");
+  pausedRace&&age>90000&&"Últimos datos de las "+timeOfNotice.format(date)];
  el("timeLabel").textContent=isRace?"Última vuelta / estado":"Mejor tiempo / estado";
  el("bestLabel").hidden=!isRace;
  const confirmedTyres=rows.filter(row=>neumáticoCategoría(row)).length;
@@ -305,11 +359,16 @@ function renderLive(data) {
   const pitExit=comments.findLast(note=>typeof note==="string" &&
    /^\s*PIT (?:LANE )?EXIT (?:IS )?(?:OPEN|CLOSED)[.!]?\s*$/i.test(note));
   const pitStatus=pitExit && (/CLOSED/i.test(pitExit)?"Salida de boxes cerrada":"Salida de boxes abierta");
-  const details=[Number.isInteger(laps)&&laps>0&&(laps===1?"1 vuelta completada":laps+" vueltas completadas"),flag,pitStatus]
-   .filter(Boolean).join(" · ");
-  showRaceTower([state,details,"Actualizado a las "+timeOfNotice.format(date)].filter(Boolean).join(" · "),rows,driverInfo);
-  lastRace=latest ? null : {sessionKey:raceKey,date,towerMessage:details};
- } else el("raceTower").hidden=true;
+  const lapText=Number.isInteger(laps)&&laps>0&&(laps===1?"1 vuelta completada":laps+" vueltas completadas");
+  const details=[lapText,flag,pitStatus].filter(Boolean).join(" · ");
+  statusParts.push(lapText,pitStatus);
+  renderRaceTower([state,details,"Actualizado a las "+timeOfNotice.format(date)].filter(Boolean).join(" · "),rows,driverInfo);
+  lastRace=latest ? null : {sessionKey:raceKey,date,details};
+ } else {
+  setRaceTowerOpen(false);
+  towerToggle.hidden=true;
+ }
+ status.textContent=statusParts.filter(Boolean).join(" · ");
  for (const row of rows) {
   const id=String(row.driver.RacingNumber), info=driverInfo.get(id);
   const name=row.driver.FullName??row.driver.BroadcastName??id, color=info?.[8];
@@ -350,7 +409,8 @@ function toggleLiveMode() {
   disconnect();
   disconnect=null;
   lastRace=lastRaceNotices=null;
-  el("raceTower").hidden=true;
+  setRaceTowerOpen(false);
+  towerToggle.hidden=true;
   livePositions.reset();
   const liveLabel=key==="f2"?"Volver al directo":"En directo";
   renderF2Notices(null,false,`Activa «${liveLabel}» para ver los avisos disponibles.`);
@@ -369,12 +429,12 @@ function toggleLiveMode() {
  roundsSelect.disabled=sessionSelect.disabled=true;
  el("results").hidden=true;
  status.textContent="Conectando con el cronometraje oficial…";
- showRaceTower("Esperando el cronometraje de carrera.");
+ renderRaceTower("Esperando el cronometraje de carrera.");
  renderF2Notices(null,false,"Esperando el estado de pista…");
  disconnect=conectarCronometraje(category.hub,category.feed,renderLive,message=>{
   if (keepRaceSnapshot()) return;
   lastRace=lastRaceNotices=null;
-  showRaceTower("Reconectando con el cronometraje.");
+  renderRaceTower("Reconectando con el cronometraje.");
   status.textContent=message;
   el("results").hidden=true;
   el("tyre-status").hidden=true;

@@ -148,7 +148,7 @@ tbody tr:hover{background:#30445b70}
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
 </script><link rel="stylesheet" href="./mapa-3d-controles.css?v=3">
-<link rel="stylesheet" href="./torre-carrera.css?v=1"></head><body><header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>CENTRO DE CONTROL · MONITOR PROFESIONAL · ESPAÑOL</small></div><div><a href="./repeticion.html">Repetición clásica</a> · <a href="./directo.html">Monitor directo</a> · <a href="./">Inicio</a></div></header><main>
+<link rel="stylesheet" href="./torre-carrera.css?v=2"></head><body><header><div><h1>🏁 RENEGADOS <b>RACING LIVE</b></h1><small>CENTRO DE CONTROL · MONITOR PROFESIONAL · ESPAÑOL</small></div><div><a href="./repeticion.html">Repetición clásica</a> · <a href="./directo.html">Monitor directo</a> · <a href="./">Inicio</a></div></header><main>
 <div class="controls"><button id="modeHistory" class="primary" type="button">Histórico</button><button id="modeLive" type="button">En directo</button><button id="modeQual" type="button" onclick="window.location.href=&quot;./clasificacion.html&quot;">⏱️ Clasificación</button><label id="historyYearLabel">Temporada <select id="year"><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label><button class="primary" id="find">Buscar Grandes Premios</button><label id="historyCircuitLabel">Circuito <select id="circuit"><option value="">Primero busca una temporada</option></select></label><select id="session" aria-label="Sesión"><option value="">Selecciona sesión</option></select><button id="load">Cargar datos</button><button id="map3DButton" type="button" aria-controls="map3DPanel" aria-expanded="false">Abrir mapa 3D</button><span id="state" class="status" role="status">Modo histórico: no se muestran posiciones de coches inventadas.</span></div>
 <div id="liveSummary" class="panel" hidden style="padding:9px 13px;margin-bottom:10px"><strong class="live-title">🏎️ DATOS DE CARRERA EN DIRECTO</strong><p id="liveMeta" class="info" role="status">Esperando conexión con el proveedor.</p><label>Mapa de circuito <select id="liveCircuit"><option value="">Cargando circuitos…</option></select></label> <button id="liveMap" type="button">Cargar trazado</button> <button id="liveRefresh" type="button">Actualizar ahora</button> <small>Comprobación automática cada 5 segundos. El proveedor puede no ofrecer una carrera en directo.</small></div><section id="map3DPanel" class="panel" aria-labelledby="map3DTitle" hidden>
 <h2 id="map3DTitle">Circuito en 3D</h2>
@@ -200,7 +200,7 @@ tbody tr:hover{background:#30445b70}
 <section class="panel" style="margin-top:12px"><h2>🎙️ RADIOS DE EQUIPO · AUDIO ORIGINAL</h2><p class="info">Comunicaciones del receptor. La traducción al español aún no está disponible: no se inventan transcripciones. Audio sujeto a disponibilidad y permisos de reproducción.</p><div id="radios"><div class="info">Selecciona En directo para consultar las radios.</div></div></section>
 </main><footer>RENEGADOS RACING LIVE · Datos históricos OpenF1 · Proyecto independiente · La disponibilidad del directo no está garantizada. · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
-<script src="./torre-carrera.js?v=1"></script>
+<script src="./torre-carrera.js?v=2"></script>
 <script src="./marcas-circuitos.js?v=1"></script>
 <script src="./meteorologia-mapa.js?v=1"></script>
 <script src="./posiciones-estimadas.js?v=2"></script>
@@ -281,6 +281,7 @@ function selectRaceCourse(feature) {
  const next=feature && {name:feature.properties.location || feature.properties.name,id:feature.properties.id,points:feature.geometry.coordinates};
  if (raceCourse?.id===next?.id) return;
  raceCourse=next;
+ raceTower.setCircuit(raceCourse);
  renderRaceMapWeather();
  liveEstimate.setMap(null);
  comparison.setMap(null,false);

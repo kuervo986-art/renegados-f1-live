@@ -1,4 +1,4 @@
-.race-tower[hidden],.race-tower [hidden],#mapRaceTowerToggle[hidden]{display:none!important}
+.race-tower[hidden],.race-tower [hidden],#mapRaceTowerToggle[hidden],.map3d-side[hidden],.map-weather-radar[hidden]{display:none!important}
 .race-tower{min-width:0;overflow:hidden;border:1px solid var(--line,#30435d);border-radius:13px;background:#111d2d;position:fixed;z-index:30;top:var(--tower-top,12px);right:var(--tower-right,12px);left:var(--tower-left,auto);width:min(280px,calc(100% - 24px));max-height:calc(100dvh - 24px);display:flex;flex-direction:column;border-top-color:var(--accent,#66daf1);box-shadow:0 12px 28px #0009}
 .race-tower-head{display:flex;align-items:center;gap:6px;padding:4px 7px;border-bottom:1px solid var(--line,#30435d)}
 .race-tower-head h2{flex:1;font-size:14px;margin:0}
@@ -15,13 +15,21 @@
 .race-tower li span:last-child{padding-inline-end:8px}
 
 .map3d-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
-.map3d-stage:has(>.race-tower:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(205px,23vw,280px)}
+.map3d-stage:has(>.map3d-side:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(205px,23vw,280px)}
+.map3d-stage:has(.map-weather-radar:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(290px,28vw,365px)}
 .map3d-canvas{min-width:0;display:flex;flex-direction:column}
-.map3d-stage .race-tower{position:static;width:auto;max-height:none;contain:size;border-radius:0;box-shadow:none}
+.map3d-side{min-width:0;min-height:0;contain:size;overflow:auto;overscroll-behavior:contain;background:#111d2d}
+.map3d-stage .race-tower{position:static;width:auto;max-height:none;border-radius:0;box-shadow:none}
+.map-weather-radar{border-top:1px solid var(--line,#30435d);padding:8px;color:inherit}
+.map-weather-radar h2{font-size:14px;margin:0;padding:0;border:0}
+.map-radar-caption{font-size:12px;margin:5px 0 8px;color:var(--muted,#a8bad2)}
+.map-weather-radar iframe{display:block;width:100%;height:260px;border:0;border-radius:6px;background:#16273a}
+.map-weather-radar>a{display:inline-block;margin-top:6px;font-size:12px}
 .race-tower-docked-title{display:block;padding:4px}
 #map3DPanel:fullscreen .map3d-stage{flex:1 0 250px;grid-template-columns:minmax(0,1fr)}
-#map3DPanel:fullscreen .map3d-stage .race-tower{position:absolute;inset:0 0 0 auto;width:min(280px,80%);border-radius:0;box-shadow:-8px 0 24px #0006}
+#map3DPanel:fullscreen .map3d-side{position:absolute;z-index:30;inset:0 0 0 auto;width:min(280px,80%);box-shadow:-8px 0 24px #0006}
+#map3DPanel:fullscreen .map3d-side:has(.map-weather-radar:not([hidden])){width:min(365px,88%)}
 @media(max-width:650px){
  #map3DPanel:not(:fullscreen) .map3d-stage{grid-template-columns:minmax(0,1fr)}
- #map3DPanel:not(:fullscreen) .map3d-stage .race-tower{contain:none;max-height:360px}
+ #map3DPanel:not(:fullscreen) .map3d-side{contain:none}
 }

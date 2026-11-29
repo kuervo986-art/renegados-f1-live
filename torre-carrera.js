@@ -8,7 +8,10 @@ function crearTorreCarrera(mapPanel,towerToggle) {
  const canvas=document.createElement("div");
  canvas.className="map3d-canvas";
  viewport.before(towerStage);
- towerStage.append(canvas);
+ const sidebar=document.createElement("div");
+ sidebar.className="map3d-side";
+ sidebar.hidden=true;
+ towerStage.append(canvas,sidebar);
  canvas.append(viewport);
 
  const towerToolbar=document.createElement("button");
@@ -16,7 +19,23 @@ function crearTorreCarrera(mapPanel,towerToggle) {
  towerToolbar.type="button";
  towerToolbar.textContent="Torre de carrera";
  towerToolbar.setAttribute("aria-controls","raceTower");
- mapPanel.querySelector("#map3DFullscreen").after(towerToolbar);
+ const radarButton=document.createElement("button");
+ radarButton.type="button";
+ radarButton.textContent="Radar meteorológico";
+ radarButton.disabled=true;
+ radarButton.setAttribute("aria-controls","mapWeatherRadar");
+ radarButton.setAttribute("aria-expanded","false");
+ mapPanel.querySelector("#map3DFullscreen").after(towerToolbar,radarButton);
+ sidebar.insertAdjacentHTML("beforeend",`<section class="map-weather-radar" id="mapWeatherRadar" aria-labelledby="mapRadarTitle" hidden>
+  <h2 id="mapRadarTitle">Radar de lluvia</h2>
+  <p class="map-radar-caption"></p>
+  <iframe title="Radar de lluvia de Windy centrado en el circuito" allow="geolocation 'none'" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <a target="_blank" rel="noopener noreferrer">Abrir radar en Windy ↗</a>
+ </section>`);
+ const radar=sidebar.querySelector("#mapWeatherRadar");
+ const radarCaption=radar.querySelector(".map-radar-caption");
+ const radarFrame=radar.querySelector("iframe");
+ const radarLink=radar.querySelector("a");
  towerHome.insertAdjacentHTML("beforeend",`<section class="race-tower" id="raceTower" aria-labelledby="raceTowerTitle" hidden>
  <div class="race-tower-head">
  <h2 id="raceTowerTitle"><span class="race-tower-docked-title" hidden>Torre de carrera</span><button id="moveRaceTower" type="button" aria-label="Mover torre de carrera con las flechas" title="Arrastra para mover o usa las flechas">Torre de carrera <span aria-hidden="true">✥</span></button></h2>
@@ -33,12 +52,16 @@ function crearTorreCarrera(mapPanel,towerToggle) {
  const towerRows=tower.querySelector("#raceTowerRows");
  let towerAvailable=false, floatingTowerOpen=false, mapTowerOpen=true, fullscreenTowerOpen=false;
  let towerDrag;
+ let radarOpen=false, radarUrl="";
 
  function syncRaceTower() {
   const docked=!mapPanel.hidden;
   const fullscreen=docked && document.fullscreenElement===mapPanel;
-  const parent=docked?towerStage:towerHome;
-  if (tower.parentElement!==parent) parent.append(tower);
+  const parent=docked?sidebar:towerHome;
+  if (tower.parentElement!==parent) {
+   if (docked) sidebar.prepend(tower);
+   else towerHome.append(tower);
+  }
   tower.hidden=!towerAvailable || !(fullscreen?fullscreenTowerOpen:docked?mapTowerOpen:floatingTowerOpen);
   if (towerToggle) towerToggle.hidden=!towerAvailable || docked;
   towerToolbar.hidden=!towerAvailable || !docked;
@@ -46,8 +69,47 @@ function crearTorreCarrera(mapPanel,towerToggle) {
   towerToolbar.setAttribute("aria-expanded",String(docked && !tower.hidden));
   towerHandle.hidden=docked;
   dockedTitle.hidden=!docked;
+  if (!docked) radarOpen=false;
+  syncRadar();
   fitRaceTower();
  }
+
+ function syncRadar() {
+  const open=!mapPanel.hidden && radarOpen && Boolean(radarUrl);
+  radarButton.disabled=!radarUrl;
+  radarButton.setAttribute("aria-expanded",String(open));
+  radar.hidden=!open;
+  sidebar.hidden=radar.hidden && (tower.parentElement!==sidebar || tower.hidden);
+  if (open && radarFrame.getAttribute("src")!==radarUrl) radarFrame.src=radarUrl;
+  if (!open && radarFrame.hasAttribute("src")) radarFrame.removeAttribute("src");
+ }
+
+ function setCircuit(circuit) {
+  const points=circuit?.points??[];
+  if (!points.length) {
+   radarUrl="";
+   syncRadar();
+   return;
+  }
+  // Center on the circuit, using the same GeoJSON coordinates as the 3D map.
+  const [west,south,east,north]=points.reduce(([minX,minY,maxX,maxY],[lon,lat])=>[
+   Math.min(minX,lon),Math.min(minY,lat),Math.max(maxX,lon),Math.max(maxY,lat)
+  ],[Infinity,Infinity,-Infinity,-Infinity]);
+  const lat=((south+north)/2).toFixed(4), lon=((west+east)/2).toFixed(4);
+  const options=new URLSearchParams({
+   type:"map",location:"coordinates",zoom:"8",overlay:"radar",product:"radar",
+   marker:"true",message:"false",metricTemp:"°C",metricRain:"mm",lat,lon
+  });
+  radarUrl="https://embed.windy.com/embed.html?"+options;
+  radarCaption.textContent=[circuit.name,"Observación actual"].filter(Boolean).join(" · ");
+  radarLink.href=radarUrl;
+  syncRadar();
+ }
+
+ radarButton.onclick=()=>{
+  radarOpen=!radarOpen;
+  syncRadar();
+ };
 
  function positionRaceTower(x,y) {
   const maxX=document.documentElement.clientWidth-tower.offsetWidth;
@@ -135,5 +197,5 @@ function crearTorreCarrera(mapPanel,towerToggle) {
 
  new MutationObserver(syncRaceTower).observe(mapPanel,{attributes:true,attributeFilter:["hidden"]});
  syncRaceTower();
- return {render,setStatus,clear};
+ return {render,setStatus,clear,setCircuit};
 }

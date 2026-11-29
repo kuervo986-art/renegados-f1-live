@@ -96,6 +96,7 @@ function renderResults() {
 function renderCircuit(round) {
  const feature=features.find(item=>item.properties.id===round.track);
  circuit=feature ? {id:round.track,name:round.circuit,points:feature.geometry.coordinates} : null;
+ raceTower.setCircuit(circuit);
  mapButton.disabled=!circuit;
  el("circuitHeading").textContent=round.circuit||round.name;
  if (!circuit) {

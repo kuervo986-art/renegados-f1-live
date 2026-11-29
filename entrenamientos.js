@@ -548,6 +548,7 @@ function switchMode(mode) {
 }
 
 function updateMap3D() {
+ raceTower.setCircuit(circuit3D);
  map3D?.setContext(circuit3D,replayContext);
  map3D?.setRaceFlags(practiceFlags);
  liveEstimate.setMap(map3D,circuit3D?.id);

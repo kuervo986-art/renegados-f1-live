@@ -118,6 +118,7 @@ function render({data,events,receivedAt,bestSectors,clockMessages,weather},onlin
  const session = data.Session;
  if (session.Meeting && (!meeting || meeting.Key!==session.Meeting.Key || meeting.Location!==session.Meeting.Location)) {
   meeting = session.Meeting;
+  raceTower.setCircuit(null);
   liveEstimate.setMap(null);
   comparison.setMap(null,false);
   if (!get("map3DPanel").hidden) void showCircuit();
@@ -251,7 +252,9 @@ async function showCircuit() {
   map3D = await map3DLoad;
   if (meeting!==current || get("map3DPanel").hidden) return;
   get("map3DViewport").hidden = false;
-  map3D.setContext({name:current.Location ?? current.Circuit?.ShortName,id:course.properties.id,points:course.geometry.coordinates});
+  const circuit={name:current.Location ?? current.Circuit?.ShortName,id:course.properties.id,points:course.geometry.coordinates};
+  raceTower.setCircuit(circuit);
+  map3D.setContext(circuit);
   map3D.setRaceFlags(trackFlags);
   liveEstimate.setMap(map3D,course.properties.id);
   comparison.setMap(map3D,true);

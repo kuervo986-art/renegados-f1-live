@@ -72,3 +72,15 @@ footer{padding:20px 16px;color:var(--muted);text-align:center;font-size:13px}
  .f2 #results th{padding-block:6px}
  .f2 #results th:nth-child(3),.f2 #results td:nth-child(3){min-width:9rem}
 }
+
+.dashboard-side:has(.race-tower:not([hidden])) > [aria-labelledby="fiaHeading"]{grid-row:2}
+.race-tower{border-top-color:var(--accent)}
+.race-tower summary{padding:8px 12px;font-weight:750;cursor:pointer}
+.race-tower-status{margin:0;padding:5px 12px 8px;color:var(--muted);font-size:12px}
+.race-tower ol{list-style:none;margin:0;padding:0;font-size:12px}
+.race-tower ol:empty{display:none}
+.race-tower li{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:7px;min-height:20px;border-top:1px solid #273950}
+.race-tower li:nth-child(even){background:#152338}
+.race-tower li:first-child{background:#184255}
+.race-tower li span:first-child{text-align:center;font-variant-numeric:tabular-nums;border-inline-end:3px solid var(--team,transparent)}
+.race-tower li span:last-child{padding-inline-end:8px}

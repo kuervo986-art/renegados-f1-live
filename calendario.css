@@ -1,0 +1,32 @@
+.calendar-shell{max-width:1180px}
+.calendar-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.calendar-nav .button{border-color:var(--line);background:#121d2b;padding:8px 14px}
+.calendar-nav .button[aria-current]{background:var(--accent);border-color:var(--accent);color:#091422}
+.calendar-feature{position:relative;display:grid;grid-template-columns:1fr minmax(0,.85fr);align-items:center;gap:20px;padding:clamp(16px,3vw,34px);border-left:3px solid var(--accent);background:linear-gradient(125deg,#23354d,#111d2d 66%)}
+.calendar-feature canvas{display:block;width:100%;height:auto;max-height:180px;object-fit:contain}
+.calendar-kicker{margin:0 0 6px;color:var(--accent);font-size:.84rem;font-weight:750}
+.calendar-feature h2{font-size:clamp(24px,4.6vw,46px);line-height:1.04;margin-bottom:8px}
+.calendar-feature p{margin-block:5px}
+.calendar-feature .actions{margin-top:16px}
+.calendar-list-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:22px 0 9px}
+.calendar-list-head a{color:var(--muted);font-size:.85rem}
+.calendar-rounds{display:grid;gap:8px}
+.calendar-round summary{display:grid;grid-template-columns:minmax(8.5rem,24%) minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px;cursor:pointer}
+.calendar-round summary::after{content:"+";font-size:18px;color:var(--accent)}
+.calendar-round[open] summary::after{content:"−"}
+.calendar-round.next{border-color:var(--accent)}
+.calendar-round .dates{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:750}
+.calendar-round strong,.calendar-round small{display:block}
+.calendar-round small{color:var(--muted);margin-top:2px}
+.calendar-detail{padding:10px 14px;border-top:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;font-size:.88rem}
+.calendar-detail .session-list{width:100%;margin:0;padding:0;list-style:none}
+.session-list li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.session-list li span:last-child{text-align:right;color:var(--muted)}
+.calendar-detail .button{font-size:.85rem}
+.calendar-home-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.calendar-home-heading h1{margin:0}
+@media(max-width:600px){
+ .calendar-feature{grid-template-columns:1fr;gap:0}
+ .calendar-feature canvas{max-height:105px;margin-top:8px}
+ .calendar-round summary{grid-template-columns:minmax(5.5rem,28%) minmax(0,1fr) auto;gap:7px;padding:9px}
+}

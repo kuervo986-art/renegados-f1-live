@@ -21,6 +21,7 @@ let busy = false;
 let lastSnapshot;
 let meeting, displayedMeeting, circuits, map3DLoad, map3D;
 const liveEstimate = createLivePositionEstimate(get("map3DLive"));
+const liveCommentary = crearComentariosCarrera(get("qualiCommentaryStatus"),get("qualiCommentaryFeed"));
 const raceTower=crearTorreCarrera(get("map3DPanel"));
 const comparison = createDriverComparison(get,esc);
 let trackFlags = {};
@@ -141,6 +142,8 @@ function render({data,events,receivedAt,bestSectors,clockMessages,weather},onlin
  const phase = pending ? 0 : Math.max(Number(explicitPhase)||0,timedPhase,clock?.phase ?? 1);
  const complete = /^(?:finali[sz]ed|ended)$/.test(status) || (status==="finished" && phase===3);
  const roundEnded = status==="finished" || clock?.phase===phase && clock.closed;
+ if (online) liveCommentary.update(session,lines,receivedAt,false,{round:phase,complete,roundEnded});
+ else liveCommentary.suspend("Sin datos recientes. Se conservan los últimos comentarios.");
  clocks = {clock,phase,complete,status,online,durations,end:sessionDate(session,"EndDate")};
  renderClocks();
  const q1Cutoff = rows.length>=20 ? Math.ceil((rows.length+10)/2) : 16;
@@ -275,6 +278,7 @@ async function refresh() {
    liveEstimate.reset();
    if (lastSnapshot) render(lastSnapshot,false);
    else {
+    liveCommentary.suspend("Esperando la próxima clasificación.");
     get("status").textContent = "Sesión del receptor · "+nombreSesion(name);
     get("phaseStatus").textContent = "Esperando la próxima clasificación.";
    }
@@ -304,6 +308,7 @@ async function refresh() {
   liveEstimate.reset();
   if (lastSnapshot) render(lastSnapshot,false);
   else {
+   liveCommentary.suspend("Buscando datos recientes de clasificación…");
    get("status").textContent = "Buscando datos recientes del receptor…";
    raceTower.render("Esperando datos recientes de clasificación.");
   }

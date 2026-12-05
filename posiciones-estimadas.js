@@ -1,7 +1,10 @@
 "use strict";
 
-// Lusail 2026, longitudes de los sectores publicadas en el plano de la FIA.
-const liveEstimateTracks = {"qa-2004":[2.075/5.419,1.594/5.419,1.750/5.419]};
+// Longitudes de los sectores publicadas en los planos de la FIA de 2026.
+const liveEstimateTracks = {
+ "ae-2009":[1.203/5.281,2.349/5.281,1.729/5.281],
+ "qa-2004":[2.075/5.419,1.594/5.419,1.750/5.419]
+};
 
 function createLivePositionEstimate(button) {
  const estimatedDrivers = new Map();
@@ -102,7 +105,7 @@ function createLivePositionEstimate(button) {
  function updateEstimateButton() {
   const available = Boolean(lengths && estimateSession);
   button.disabled = !map || !available;
-  button.title = lengths ? "Disponible durante una sesión en directo" : "Prueba disponible en Lusail";
+  button.title = lengths ? "Disponible durante una sesión en directo" : "Sin estimación por sectores para este circuito";
   map?.setLiveEstimate(available ? estimate : null);
  }
 

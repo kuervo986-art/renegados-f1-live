@@ -5,14 +5,14 @@ function crearComentariosCarrera(status, list) {
   hour: "2-digit", minute: "2-digit", second: "2-digit"
  });
  const maximumEntries = 40;
- let sessionId, previous, updatedAt = -Infinity;
+ let sessionId, previous, previousRound, updatedAt = -Infinity;
 
  function showStatus(message) {
   if (status.textContent !== message) status.textContent = message;
  }
 
  function reset(message = "Esperando datos de carrera…") {
-  sessionId = previous = undefined;
+  sessionId = previous = previousRound = undefined;
   updatedAt = -Infinity;
   list.replaceChildren();
   showStatus(message);
@@ -37,7 +37,7 @@ function crearComentariosCarrera(status, list) {
   }));
  }
 
- function positionGains(before, after) {
+ function positionGains(before, after, round) {
   if (before.size < 18 || before.size !== after.size) return [];
   const beforePlaces = new Set(), afterPlaces = new Set();
   const gains = [];
@@ -51,7 +51,8 @@ function crearComentariosCarrera(status, list) {
   }
   gains.sort((a, b) => Number(b.position === 1) - Number(a.position === 1) || b.gain - a.gain || a.position - b.position);
   return gains.slice(0, 4).map(({name, position}) => position === 1 ?
-   name + " pasa a liderar la carrera." : name + " sube al puesto " + position + ".");
+   name + (round ? " se coloca primero en Q" + round + "." : " pasa a liderar la carrera.") :
+   name + " sube al puesto " + position + ".");
  }
 
  function pitChanges(before, after) {
@@ -86,8 +87,8 @@ function crearComentariosCarrera(status, list) {
   if (!atTop) list.scrollTop += newHeight - previousHeight;
  }
 
- function update(session, drivers, when, isRace) {
-  if (!isRace) {
+ function update(session, drivers, when, isRace, qualifying) {
+  if (!isRace && !qualifying) {
    if (sessionId !== undefined) reset();
    showStatus("Esperando una carrera o un sprint.");
    return;
@@ -95,13 +96,18 @@ function crearComentariosCarrera(status, list) {
   const key = session.Key ?? session.Path;
   if (key == null || !Number.isFinite(when)) return;
   if (key !== sessionId) {
-   reset();
+   reset(qualifying ? "Esperando datos de clasificación…" : undefined);
    sessionId = key;
   }
   const phase = String(session.SessionStatus ?? "").toLowerCase();
+  if (qualifying?.complete || qualifying?.roundEnded) {
+   suspend(qualifying.complete ? "Clasificación finalizada." : "Ronda terminada. Esperando la siguiente.");
+   return;
+  }
   if (!["started", "active"].includes(phase)) {
    const message = /^(finished|finali[sz]ed|ended)$/.test(phase) ? "Sesión terminada." :
-    /^(aborted|suspended)$/.test(phase) ? "Sesión interrumpida." : "Esperando el inicio de la carrera.";
+    /^(aborted|suspended)$/.test(phase) ? "Sesión interrumpida." :
+    qualifying ? "Esperando el inicio de la clasificación." : "Esperando el inicio de la carrera.";
    suspend(message);
    return;
   }
@@ -112,8 +118,12 @@ function crearComentariosCarrera(status, list) {
    return;
   }
   const current = snapshot(drivers);
-  if (previous) addMessages([...pitChanges(previous, current), ...positionGains(previous, current)], when);
+  const round = qualifying?.round;
+  if (previous && previousRound === round) {
+   addMessages([...pitChanges(previous, current), ...positionGains(previous, current, round)], when);
+  }
   previous = current;
+  previousRound = round;
   showStatus(list.childElementCount ? "Comentarios automáticos del cronometraje." :
    "En directo. Esperando cambios de posición o de boxes.");
  }

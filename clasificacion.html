@@ -14,6 +14,11 @@ h1{font-size:21px;margin:0;letter-spacing:.07em}h1 b{color:#f14b63}a{color:#ffc0
 .pit-state{color:#ffe0a2;background:#433823;border-radius:4px;padding:2px 4px}
 #timing .best-sector{background:#512e73;color:#f1d4ff;font-weight:700}
 #timing tr[data-team-color] td:nth-child(2){border-left:4px solid var(--team-color,#8294b1);padding-left:10px}
+.quali-side{display:grid;grid-template-rows:minmax(240px,1fr) auto;gap:12px;min-width:0}
+#qualiCommentaryStatus{margin:0;padding:9px 12px}
+#qualiCommentaryFeed{max-height:180px;overflow:auto;overscroll-behavior:contain;margin:0;padding:0;list-style:none}
+#qualiCommentaryFeed li{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-top:1px solid #34465e;font-size:12px}
+#qualiCommentaryFeed time{flex:none;color:#95a6c0;font-size:11px;font-variant-numeric:tabular-nums}
 
 #map3DButton{border-color:#8b5368}
 #map3DPanel{margin:0 0 12px}#map3DPanel[hidden]{display:none}
@@ -85,15 +90,23 @@ h1{font-size:21px;margin:0;letter-spacing:.07em}h1 b{color:#f14b63}a{color:#ffc0
 </section>
 <div class="layout">
 <section class="panel"><h2>⏱️ CLASIFICACIÓN · MEJORES VUELTAS</h2><div class="scroll"><table><thead><tr><th>POS.</th><th>PILOTO</th><th>EQUIPO</th><th>Q1</th><th>Q2</th><th>Q3</th><th>DIF. DE RONDA</th><th>NEUM.</th><th>S1</th><th>S2</th><th>S3</th><th>ESTADO</th></tr></thead><tbody id="timing"><tr><td colspan="12">Conectando con el cronometraje…</td></tr></tbody></table></div><p class="note">La diferencia se calcula con la mejor vuelta de la ronda. S1–S3 muestran los mejores tiempos registrados por el monitor. En morado, el mejor de cada sector.</p></section>
-<section class="panel fia-panel"><h2>📢 DIRECCIÓN DE CARRERA · FIA</h2><div id="fia"><p class="note">Sin avisos verificados.</p></div></section></div>
+<div class="quali-side">
+<section class="panel fia-panel"><h2>📢 DIRECCIÓN DE CARRERA · FIA</h2><div id="fia"><p class="note">Sin avisos verificados.</p></div></section>
+<section class="panel" aria-labelledby="qualiCommentaryTitle">
+<h2 id="qualiCommentaryTitle">💬 COMENTARIOS EN DIRECTO</h2>
+<p class="note" id="qualiCommentaryStatus" role="status">Esperando datos de clasificación…</p>
+<ol id="qualiCommentaryFeed" tabindex="0" aria-label="Comentarios del cronometraje, más recientes primero" aria-live="polite" aria-relevant="additions"></ol>
+</section>
+</div></div>
 </main><footer>RENEGADOS RACING LIVE · Monitor de clasificación experimental · Datos de fuente comunitaria · Creado por Kuervo · Proyecto independiente, no oficial ni afiliado a Formula 1 o la FIA.</footer>
 <script src="./f1-es.js?v=6"></script>
 <script src="./radar-meteorologico.js?v=1"></script>
 <script src="./torre-carrera.js?v=4"></script>
 <script src="./marcas-circuitos.js?v=1"></script>
 <script src="./meteorologia-mapa.js?v=1"></script>
-<script src="./posiciones-estimadas.js?v=2"></script>
+<script src="./posiciones-estimadas.js?v=3"></script>
 <script src="./comparar-pilotos.js?v=1"></script>
 <script src="./reloj-clasificacion.js?v=1"></script>
 <script src="./panel-fia.js?v=2"></script>
-<script src="./clasificacion.js?v=15"></script></body></html>
+<script src="./comentarios-carrera.js?v=2"></script>
+<script src="./clasificacion.js?v=16"></script></body></html>

@@ -201,7 +201,7 @@ tbody tr:hover{background:#30445b70}
 <script src="./posiciones-estimadas.js?v=3"></script>
 <script src="./comparar-pilotos.js?v=1"></script>
 <script src="./panel-fia.js?v=2"></script>
-<script src="./comentarios-carrera.js?v=2"></script>
+<script src="./comentarios-carrera.js?v=3"></script>
 <script src="./paneles-monitor.js?v=1"></script>
 <script>
 "use strict";
@@ -761,7 +761,9 @@ async function refreshLive(){
    const start=fiaSessionStartTime(session);
    const messages=fiaChronology(raw.RaceControl ?? raw.Messages ?? raw.messages ?? raw,Number.isFinite(start) ? start-900000 : -Infinity);
    const circuitMatches=!userSelectedCircuit || findLiveCircuit(timing,status).index===Number(el("liveCircuit").value);
-   setRaceFlags(circuitMatches ? fiaFlagsDuringSession(messages,session) : {});
+   const flags=fiaFlagsDuringSession(messages,session);
+   setRaceFlags(circuitMatches ? flags : {});
+   if (isRace && result.status==="fulfilled") raceCommentary.updateTrack(session,flags,when);
    renderTrackLimits(messages,result.status==="fulfilled",ds);
    paintFiaPanel(el("fia"),messages,esc,result.status==="fulfilled" ? undefined : "No se pudieron recuperar los avisos FIA.");
   })

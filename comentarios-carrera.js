@@ -5,6 +5,16 @@ function crearComentariosCarrera(status, list) {
   hour: "2-digit", minute: "2-digit", second: "2-digit"
  });
  const maximumEntries = 40;
+ const gapFormat = new Intl.NumberFormat("es-ES", {minimumFractionDigits: 3, maximumFractionDigits: 3});
+ const trackMessages = {
+  RED:"Bandera roja en pista.", YELLOW:"Bandera amarilla en todo el circuito.",
+  "DOUBLE YELLOW":"Doble bandera amarilla en todo el circuito.", GREEN:"Bandera verde en pista.",
+  SC:"Sale el coche de seguridad.", VSC:"Coche de seguridad virtual activado.",
+  SC_ENDING:"El coche de seguridad se retira al final de la vuelta.",
+  VSC_ENDING:"A punto de terminar el coche de seguridad virtual.", CHEQUERED:"Bandera a cuadros."
+ };
+ const battleAnnouncements = new Map();
+ let trackState;
  let sessionId, previous, previousRound, updatedAt = -Infinity;
 
  function showStatus(message) {
@@ -13,6 +23,8 @@ function crearComentariosCarrera(status, list) {
 
  function reset(message = "Esperando datos de carrera…") {
   sessionId = previous = previousRound = undefined;
+  trackState = undefined;
+  battleAnnouncements.clear();
   updatedAt = -Infinity;
   list.replaceChildren();
   showStatus(message);
@@ -23,17 +35,29 @@ function crearComentariosCarrera(status, list) {
   showStatus(message);
  }
 
- function snapshot(drivers) {
+ function snapshot(drivers, isRace) {
   return new Map(drivers.map(driver => {
    const id = String(driver.RacingNumber);
    const position = Number(driver.Position);
-   return [id, {
+   const driverState = {
     name: driver.LastName || driver.Tla || driver.BroadcastName || "Coche " + id,
     position: Number.isInteger(position) && position > 0 ? position : null,
     inPit: driver.InPit === true,
     pitOut: driver.PitOut === true,
     pitKnown: typeof driver.InPit === "boolean" && typeof driver.PitOut === "boolean"
-   }];
+   };
+   if (isRace) {
+    const rawGap = String(driver.IntervalToPositionAhead?.Value ?? driver.IntervalToPositionAhead ??
+     driver.TimeDiffToPositionAhead?.Value ?? driver.TimeDiffToPositionAhead ?? "").trim();
+    const bestLap = String(driver.BestLapTime?.Value ?? driver.BestLapTime ?? "").trim();
+    const split = bestLap.match(/^(\d+):([0-5]\d\.\d{3})$/);
+    driverState.interval = /^\+?\d+(?:\.\d+)?$/.test(rawGap) && Number(rawGap) > 0 ? Number(rawGap) : null;
+    driverState.bestLap = split ? 60 * Number(split[1]) + Number(split[2]) : Infinity;
+    driverState.bestLapLabel = bestLap;
+    driverState.onTrack = driverState.pitKnown && !driverState.inPit && !driverState.pitOut &&
+     !driver.Stopped && !driver.Retired;
+   }
+   return [id, driverState];
   }));
  }
 
@@ -64,6 +88,47 @@ function crearComentariosCarrera(status, list) {
    else if (now.inPit && !now.pitOut && !old.inPit) messages.push(now.name + " entra en boxes.");
   }
   return messages;
+ }
+
+ function fastestLap(driverStates) {
+  return [...driverStates.values()].reduce((best, driver) => driver.bestLap < (best?.bestLap ?? Infinity) ?
+   driver : best, null);
+ }
+
+ function battles(before, after, when) {
+  if (trackState && trackState !== "GREEN") return [];
+  const places = new Map();
+  for (const [id, driver] of after) {
+   if (!driver.position) continue;
+   if (places.has(driver.position)) return [];
+   places.set(driver.position, id);
+  }
+  const close = [];
+  for (const [id, driver] of after) {
+   const aheadId = places.get(driver.position - 1);
+   const ahead = after.get(aheadId), old = before.get(id), oldAhead = before.get(aheadId);
+   if (!driver.onTrack || !ahead?.onTrack || !old?.onTrack || !oldAhead?.onTrack ||
+       old.position !== driver.position || oldAhead.position !== ahead.position ||
+       !(driver.interval > 0 && driver.interval <= 1) || !(old.interval > 0 && old.interval <= 1)) continue;
+   const key = aheadId + "/" + id;
+   if (when - (battleAnnouncements.get(key) ?? -Infinity) < 120000) continue;
+   close.push({key, driver, ahead});
+  }
+  close.sort((a, b) => a.ahead.position - b.ahead.position);
+  return close.slice(0, 2).map(({key, driver, ahead})=>{
+   battleAnnouncements.set(key, when);
+   return "P" + ahead.position + " en juego: " + driver.name + " está a " +
+    gapFormat.format(driver.interval) + " s de " + ahead.name + ".";
+  });
+ }
+
+ function updateTrack(session, flags, when) {
+  if ((session.Key ?? session.Path) == null || (session.Key ?? session.Path) !== sessionId ||
+      !Number.isFinite(when)) return;
+  const next = flags.track;
+  if (!Object.hasOwn(trackMessages, next) || next === trackState) return;
+  if (next !== "GREEN" || trackState) addMessages([trackMessages[next]], when);
+  trackState = next;
  }
 
  function addMessages(messages, when) {
@@ -117,16 +182,24 @@ function crearComentariosCarrera(status, list) {
    suspend("Esperando datos de los pilotos.");
    return;
   }
-  const current = snapshot(drivers);
+  const current = snapshot(drivers, isRace);
   const round = qualifying?.round;
   if (previous && previousRound === round) {
-   addMessages([...pitChanges(previous, current), ...positionGains(previous, current, round)], when);
+   const messages = [...pitChanges(previous, current), ...positionGains(previous, current, round)];
+   if (isRace) {
+    const best = fastestLap(current), oldBest = fastestLap(previous);
+    if (best && oldBest && best.bestLap < oldBest.bestLap) {
+     messages.unshift(best.name + " marca la vuelta rápida: " + best.bestLapLabel + ".");
+    }
+    messages.push(...battles(previous, current, when));
+   }
+   addMessages(messages, when);
   }
   previous = current;
   previousRound = round;
   showStatus(list.childElementCount ? "Comentarios automáticos del cronometraje." :
-   "En directo. Esperando cambios de posición o de boxes.");
+   "En directo. Esperando novedades del cronometraje.");
  }
 
- return { reset, suspend, update };
+ return { reset, suspend, update, updateTrack };
 }

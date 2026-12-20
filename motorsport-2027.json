@@ -1,0 +1,2331 @@
+{
+  "season": 2027,
+  "timezone": "Europe/Madrid",
+  "calendarChecked": "2026-12-20",
+  "competitions": {
+    "Dakar": {
+      "label": "Race Center y app oficial ↗",
+      "url": "https://www.dakar.com/es/aplicacion-movil",
+      "mode": "seguimiento oficial externo"
+    },
+    "F1": {
+      "label": "Cronometraje Renegados",
+      "url": "./formula1.html",
+      "mode": "monitor integrado existente"
+    },
+    "MotoGP": {
+      "label": "Resultados oficiales ↗",
+      "url": "https://www.motogp.com/en/gp-results",
+      "mode": "resultados; directo gratuito en circuito"
+    },
+    "NASCAR": {
+      "label": "Seguir en directo ↗",
+      "url": "https://www.nascar.com/followlive/",
+      "mode": "seguimiento oficial externo"
+    },
+    "IndyCar": {
+      "label": "Cronometraje oficial ↗",
+      "url": "https://leaderboard.indycar.com/",
+      "mode": "seguimiento oficial externo"
+    },
+    "WEC": {
+      "label": "Cronometraje y resultados ↗",
+      "url": "https://alkamelsystems.com/live-results/",
+      "mode": "seguimiento del proveedor oficial externo"
+    },
+    "WRC": {
+      "label": "Etapas y tiempos ↗",
+      "url": "https://www.wrc.com/en/calendar",
+      "mode": "cronometraje por evento externo"
+    },
+    "WorldSBK": {
+      "label": "App y cronometraje ↗",
+      "url": "https://www.worldsbk.com/es/apps",
+      "mode": "app oficial; disponibilidad según acceso"
+    },
+    "Fórmula E": {
+      "label": "Seguir en directo ↗",
+      "url": "https://www.fiaformulae.com/live",
+      "mode": "seguimiento oficial externo"
+    },
+    "IMSA": {
+      "label": "Cronometraje y resultados ↗",
+      "url": "https://results.imsa.com/",
+      "mode": "seguimiento oficial externo"
+    }
+  },
+  "events": [
+    {
+      "id": "dakar-2027-9",
+      "competition": "Dakar",
+      "title": "Prólogo · Portimão – Portimão",
+      "date": "2027-01-09",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-10",
+      "competition": "Dakar",
+      "title": "Etapa 1 · Portimão – Portimão",
+      "date": "2027-01-10",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-12",
+      "competition": "Dakar",
+      "title": "Etapa 2 · Bouârfa – Bouârfa",
+      "date": "2027-01-12",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-13",
+      "competition": "Dakar",
+      "title": "Etapa 3 · Bouârfa – Bouârfa",
+      "date": "2027-01-13",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-14",
+      "competition": "Dakar",
+      "title": "Etapa 4 · Bouârfa – Zagora",
+      "date": "2027-01-14",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-15",
+      "competition": "Dakar",
+      "title": "Etapa 5 · Zagora – Zagora",
+      "date": "2027-01-15",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-16",
+      "competition": "Dakar",
+      "title": "Etapa 6 · Zagora – Agadir",
+      "date": "2027-01-16",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-18",
+      "competition": "Dakar",
+      "title": "Etapa 7 · Agadir – Smara",
+      "date": "2027-01-18",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-19",
+      "competition": "Dakar",
+      "title": "Etapa 8 · Smara – Refuge",
+      "date": "2027-01-19",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-20",
+      "competition": "Dakar",
+      "title": "Etapa 9 · Refuge – Smara",
+      "date": "2027-01-20",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-21",
+      "competition": "Dakar",
+      "title": "Etapa 10 · Smara – Smara",
+      "date": "2027-01-21",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-22",
+      "competition": "Dakar",
+      "title": "Etapa 11 · Smara – Marrakech",
+      "date": "2027-01-22",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "dakar-2027-23",
+      "competition": "Dakar",
+      "title": "Etapa 12 · Marrakech – Marrakech",
+      "date": "2027-01-23",
+      "start": null,
+      "source": "https://www.dakar.com/es/recorrido-general"
+    },
+    {
+      "id": "f1-2027-test-24",
+      "competition": "F1",
+      "title": "Test de pretemporada · Día 1",
+      "date": "2027-02-24",
+      "start": null,
+      "source": "https://www.formula1.com/en/racing/2027/pre-season-testing"
+    },
+    {
+      "id": "f1-2027-test-25",
+      "competition": "F1",
+      "title": "Test de pretemporada · Día 2",
+      "date": "2027-02-25",
+      "start": null,
+      "source": "https://www.formula1.com/en/racing/2027/pre-season-testing"
+    },
+    {
+      "id": "f1-2027-test-26",
+      "competition": "F1",
+      "title": "Test de pretemporada · Día 3",
+      "date": "2027-02-26",
+      "start": null,
+      "source": "https://www.formula1.com/en/racing/2027/pre-season-testing"
+    },
+    {
+      "id": "f1-2027-test-27",
+      "competition": "F1",
+      "title": "Test de pretemporada · Día 4",
+      "date": "2027-02-27",
+      "start": null,
+      "source": "https://www.formula1.com/en/racing/2027/pre-season-testing"
+    },
+    {
+      "id": "f1-2027-bahrain-fp1",
+      "competition": "F1",
+      "title": "GP de Baréin · Libres 1",
+      "date": "2027-03-12",
+      "start": "2027-03-12T11:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/bahrain"
+    },
+    {
+      "id": "f1-2027-bahrain-sq",
+      "competition": "F1",
+      "title": "GP de Baréin · Clasificación sprint",
+      "date": "2027-03-12",
+      "start": "2027-03-12T15:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/bahrain"
+    },
+    {
+      "id": "f1-2027-bahrain-sprint",
+      "competition": "F1",
+      "title": "GP de Baréin · Sprint",
+      "date": "2027-03-13",
+      "start": "2027-03-13T12:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/bahrain"
+    },
+    {
+      "id": "f1-2027-bahrain-quali",
+      "competition": "F1",
+      "title": "GP de Baréin · Clasificación",
+      "date": "2027-03-13",
+      "start": "2027-03-13T16:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/bahrain"
+    },
+    {
+      "id": "f1-2027-bahrain-race",
+      "competition": "F1",
+      "title": "GP de Baréin · Carrera",
+      "date": "2027-03-14",
+      "start": "2027-03-14T15:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/bahrain"
+    },
+    {
+      "id": "f1-2027-saudi-arabia-fp1",
+      "competition": "F1",
+      "title": "GP de Arabia Saudí · Libres 1",
+      "date": "2027-03-19",
+      "start": "2027-03-19T13:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/saudi-arabia"
+    },
+    {
+      "id": "f1-2027-saudi-arabia-fp2",
+      "competition": "F1",
+      "title": "GP de Arabia Saudí · Libres 2",
+      "date": "2027-03-19",
+      "start": "2027-03-19T17:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/saudi-arabia"
+    },
+    {
+      "id": "f1-2027-saudi-arabia-fp3",
+      "competition": "F1",
+      "title": "GP de Arabia Saudí · Libres 3",
+      "date": "2027-03-20",
+      "start": "2027-03-20T13:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/saudi-arabia"
+    },
+    {
+      "id": "f1-2027-saudi-arabia-quali",
+      "competition": "F1",
+      "title": "GP de Arabia Saudí · Clasificación",
+      "date": "2027-03-20",
+      "start": "2027-03-20T17:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/saudi-arabia"
+    },
+    {
+      "id": "f1-2027-saudi-arabia-race",
+      "competition": "F1",
+      "title": "GP de Arabia Saudí · Carrera",
+      "date": "2027-03-21",
+      "start": "2027-03-21T18:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/saudi-arabia"
+    },
+    {
+      "id": "f1-2027-australia-fp1",
+      "competition": "F1",
+      "title": "GP de Australia · Libres 1",
+      "date": "2027-04-02",
+      "start": "2027-04-02T01:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/australia"
+    },
+    {
+      "id": "f1-2027-australia-sq",
+      "competition": "F1",
+      "title": "GP de Australia · Clasificación sprint",
+      "date": "2027-04-02",
+      "start": "2027-04-02T05:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/australia"
+    },
+    {
+      "id": "f1-2027-australia-sprint",
+      "competition": "F1",
+      "title": "GP de Australia · Sprint",
+      "date": "2027-04-03",
+      "start": "2027-04-03T01:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/australia"
+    },
+    {
+      "id": "f1-2027-australia-quali",
+      "competition": "F1",
+      "title": "GP de Australia · Clasificación",
+      "date": "2027-04-03",
+      "start": "2027-04-03T05:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/australia"
+    },
+    {
+      "id": "f1-2027-australia-race",
+      "competition": "F1",
+      "title": "GP de Australia · Carrera",
+      "date": "2027-04-04",
+      "start": "2027-04-04T05:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/australia"
+    },
+    {
+      "id": "f1-2027-japan-fp1",
+      "competition": "F1",
+      "title": "GP de Japón · Libres 1",
+      "date": "2027-04-09",
+      "start": "2027-04-09T02:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/japan"
+    },
+    {
+      "id": "f1-2027-japan-sq",
+      "competition": "F1",
+      "title": "GP de Japón · Clasificación sprint",
+      "date": "2027-04-09",
+      "start": "2027-04-09T06:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/japan"
+    },
+    {
+      "id": "f1-2027-japan-sprint",
+      "competition": "F1",
+      "title": "GP de Japón · Sprint",
+      "date": "2027-04-10",
+      "start": "2027-04-10T02:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/japan"
+    },
+    {
+      "id": "f1-2027-japan-quali",
+      "competition": "F1",
+      "title": "GP de Japón · Clasificación",
+      "date": "2027-04-10",
+      "start": "2027-04-10T06:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/japan"
+    },
+    {
+      "id": "f1-2027-japan-race",
+      "competition": "F1",
+      "title": "GP de Japón · Carrera",
+      "date": "2027-04-11",
+      "start": "2027-04-11T06:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/japan"
+    },
+    {
+      "id": "f1-2027-china-fp1",
+      "competition": "F1",
+      "title": "GP de China · Libres 1",
+      "date": "2027-04-16",
+      "start": "2027-04-16T05:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/china"
+    },
+    {
+      "id": "f1-2027-china-fp2",
+      "competition": "F1",
+      "title": "GP de China · Libres 2",
+      "date": "2027-04-16",
+      "start": "2027-04-16T09:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/china"
+    },
+    {
+      "id": "f1-2027-china-fp3",
+      "competition": "F1",
+      "title": "GP de China · Libres 3",
+      "date": "2027-04-17",
+      "start": "2027-04-17T04:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/china"
+    },
+    {
+      "id": "f1-2027-china-quali",
+      "competition": "F1",
+      "title": "GP de China · Clasificación",
+      "date": "2027-04-17",
+      "start": "2027-04-17T08:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/china"
+    },
+    {
+      "id": "f1-2027-china-race",
+      "competition": "F1",
+      "title": "GP de China · Carrera",
+      "date": "2027-04-18",
+      "start": "2027-04-18T07:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/china"
+    },
+    {
+      "id": "f1-2027-miami-fp1",
+      "competition": "F1",
+      "title": "GP de Miami · Libres 1",
+      "date": "2027-04-30",
+      "start": "2027-04-30T17:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/miami"
+    },
+    {
+      "id": "f1-2027-miami-fp2",
+      "competition": "F1",
+      "title": "GP de Miami · Libres 2",
+      "date": "2027-04-30",
+      "start": "2027-04-30T21:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/miami"
+    },
+    {
+      "id": "f1-2027-miami-fp3",
+      "competition": "F1",
+      "title": "GP de Miami · Libres 3",
+      "date": "2027-05-01",
+      "start": "2027-05-01T16:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/miami"
+    },
+    {
+      "id": "f1-2027-miami-quali",
+      "competition": "F1",
+      "title": "GP de Miami · Clasificación",
+      "date": "2027-05-01",
+      "start": "2027-05-01T20:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/miami"
+    },
+    {
+      "id": "f1-2027-miami-race",
+      "competition": "F1",
+      "title": "GP de Miami · Carrera",
+      "date": "2027-05-02",
+      "start": "2027-05-02T20:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/miami"
+    },
+    {
+      "id": "f1-2027-canada-fp1",
+      "competition": "F1",
+      "title": "GP de Canadá · Libres 1",
+      "date": "2027-05-21",
+      "start": "2027-05-21T16:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/canada"
+    },
+    {
+      "id": "f1-2027-canada-sq",
+      "competition": "F1",
+      "title": "GP de Canadá · Clasificación sprint",
+      "date": "2027-05-21",
+      "start": "2027-05-21T20:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/canada"
+    },
+    {
+      "id": "f1-2027-canada-sprint",
+      "competition": "F1",
+      "title": "GP de Canadá · Sprint",
+      "date": "2027-05-22",
+      "start": "2027-05-22T16:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/canada"
+    },
+    {
+      "id": "f1-2027-canada-quali",
+      "competition": "F1",
+      "title": "GP de Canadá · Clasificación",
+      "date": "2027-05-22",
+      "start": "2027-05-22T20:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/canada"
+    },
+    {
+      "id": "f1-2027-canada-race",
+      "competition": "F1",
+      "title": "GP de Canadá · Carrera",
+      "date": "2027-05-23",
+      "start": "2027-05-23T19:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/canada"
+    },
+    {
+      "id": "f1-2027-monaco-fp1",
+      "competition": "F1",
+      "title": "GP de Mónaco · Libres 1",
+      "date": "2027-06-04",
+      "start": "2027-06-04T10:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/monaco"
+    },
+    {
+      "id": "f1-2027-monaco-sq",
+      "competition": "F1",
+      "title": "GP de Mónaco · Clasificación sprint",
+      "date": "2027-06-04",
+      "start": "2027-06-04T14:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/monaco"
+    },
+    {
+      "id": "f1-2027-monaco-sprint",
+      "competition": "F1",
+      "title": "GP de Mónaco · Sprint",
+      "date": "2027-06-05",
+      "start": "2027-06-05T10:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/monaco"
+    },
+    {
+      "id": "f1-2027-monaco-quali",
+      "competition": "F1",
+      "title": "GP de Mónaco · Clasificación",
+      "date": "2027-06-05",
+      "start": "2027-06-05T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/monaco"
+    },
+    {
+      "id": "f1-2027-monaco-race",
+      "competition": "F1",
+      "title": "GP de Mónaco · Carrera",
+      "date": "2027-06-06",
+      "start": "2027-06-06T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/monaco"
+    },
+    {
+      "id": "f1-2027-portugal-fp1",
+      "competition": "F1",
+      "title": "GP de Portugal · Libres 1",
+      "date": "2027-06-18",
+      "start": "2027-06-18T12:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/portugal"
+    },
+    {
+      "id": "f1-2027-portugal-fp2",
+      "competition": "F1",
+      "title": "GP de Portugal · Libres 2",
+      "date": "2027-06-18",
+      "start": "2027-06-18T16:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/portugal"
+    },
+    {
+      "id": "f1-2027-portugal-fp3",
+      "competition": "F1",
+      "title": "GP de Portugal · Libres 3",
+      "date": "2027-06-19",
+      "start": "2027-06-19T11:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/portugal"
+    },
+    {
+      "id": "f1-2027-portugal-quali",
+      "competition": "F1",
+      "title": "GP de Portugal · Clasificación",
+      "date": "2027-06-19",
+      "start": "2027-06-19T15:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/portugal"
+    },
+    {
+      "id": "f1-2027-portugal-race",
+      "competition": "F1",
+      "title": "GP de Portugal · Carrera",
+      "date": "2027-06-20",
+      "start": "2027-06-20T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/portugal"
+    },
+    {
+      "id": "f1-2027-great-britain-fp1",
+      "competition": "F1",
+      "title": "GP de Gran Bretaña · Libres 1",
+      "date": "2027-07-02",
+      "start": "2027-07-02T11:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/great-britain"
+    },
+    {
+      "id": "f1-2027-great-britain-sq",
+      "competition": "F1",
+      "title": "GP de Gran Bretaña · Clasificación sprint",
+      "date": "2027-07-02",
+      "start": "2027-07-02T15:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/great-britain"
+    },
+    {
+      "id": "f1-2027-great-britain-sprint",
+      "competition": "F1",
+      "title": "GP de Gran Bretaña · Sprint",
+      "date": "2027-07-03",
+      "start": "2027-07-03T11:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/great-britain"
+    },
+    {
+      "id": "f1-2027-great-britain-quali",
+      "competition": "F1",
+      "title": "GP de Gran Bretaña · Clasificación",
+      "date": "2027-07-03",
+      "start": "2027-07-03T15:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/great-britain"
+    },
+    {
+      "id": "f1-2027-great-britain-race",
+      "competition": "F1",
+      "title": "GP de Gran Bretaña · Carrera",
+      "date": "2027-07-04",
+      "start": "2027-07-04T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/great-britain"
+    },
+    {
+      "id": "f1-2027-austria-fp1",
+      "competition": "F1",
+      "title": "GP de Austria · Libres 1",
+      "date": "2027-07-09",
+      "start": "2027-07-09T11:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/austria"
+    },
+    {
+      "id": "f1-2027-austria-fp2",
+      "competition": "F1",
+      "title": "GP de Austria · Libres 2",
+      "date": "2027-07-09",
+      "start": "2027-07-09T15:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/austria"
+    },
+    {
+      "id": "f1-2027-austria-fp3",
+      "competition": "F1",
+      "title": "GP de Austria · Libres 3",
+      "date": "2027-07-10",
+      "start": "2027-07-10T10:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/austria"
+    },
+    {
+      "id": "f1-2027-austria-quali",
+      "competition": "F1",
+      "title": "GP de Austria · Clasificación",
+      "date": "2027-07-10",
+      "start": "2027-07-10T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/austria"
+    },
+    {
+      "id": "f1-2027-austria-race",
+      "competition": "F1",
+      "title": "GP de Austria · Carrera",
+      "date": "2027-07-11",
+      "start": "2027-07-11T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/austria"
+    },
+    {
+      "id": "f1-2027-belgium-fp1",
+      "competition": "F1",
+      "title": "GP de Bélgica · Libres 1",
+      "date": "2027-07-23",
+      "start": "2027-07-23T11:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/belgium"
+    },
+    {
+      "id": "f1-2027-belgium-fp2",
+      "competition": "F1",
+      "title": "GP de Bélgica · Libres 2",
+      "date": "2027-07-23",
+      "start": "2027-07-23T15:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/belgium"
+    },
+    {
+      "id": "f1-2027-belgium-fp3",
+      "competition": "F1",
+      "title": "GP de Bélgica · Libres 3",
+      "date": "2027-07-24",
+      "start": "2027-07-24T10:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/belgium"
+    },
+    {
+      "id": "f1-2027-belgium-quali",
+      "competition": "F1",
+      "title": "GP de Bélgica · Clasificación",
+      "date": "2027-07-24",
+      "start": "2027-07-24T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/belgium"
+    },
+    {
+      "id": "f1-2027-belgium-race",
+      "competition": "F1",
+      "title": "GP de Bélgica · Carrera",
+      "date": "2027-07-25",
+      "start": "2027-07-25T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/belgium"
+    },
+    {
+      "id": "f1-2027-hungary-fp1",
+      "competition": "F1",
+      "title": "GP de Hungría · Libres 1",
+      "date": "2027-07-30",
+      "start": "2027-07-30T11:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/hungary"
+    },
+    {
+      "id": "f1-2027-hungary-fp2",
+      "competition": "F1",
+      "title": "GP de Hungría · Libres 2",
+      "date": "2027-07-30",
+      "start": "2027-07-30T15:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/hungary"
+    },
+    {
+      "id": "f1-2027-hungary-fp3",
+      "competition": "F1",
+      "title": "GP de Hungría · Libres 3",
+      "date": "2027-07-31",
+      "start": "2027-07-31T10:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/hungary"
+    },
+    {
+      "id": "f1-2027-hungary-quali",
+      "competition": "F1",
+      "title": "GP de Hungría · Clasificación",
+      "date": "2027-07-31",
+      "start": "2027-07-31T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/hungary"
+    },
+    {
+      "id": "f1-2027-hungary-race",
+      "competition": "F1",
+      "title": "GP de Hungría · Carrera",
+      "date": "2027-08-01",
+      "start": "2027-08-01T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/hungary"
+    },
+    {
+      "id": "f1-2027-italy-fp1",
+      "competition": "F1",
+      "title": "GP de Italia · Libres 1",
+      "date": "2027-09-03",
+      "start": "2027-09-03T10:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/italy"
+    },
+    {
+      "id": "f1-2027-italy-sq",
+      "competition": "F1",
+      "title": "GP de Italia · Clasificación sprint",
+      "date": "2027-09-03",
+      "start": "2027-09-03T14:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/italy"
+    },
+    {
+      "id": "f1-2027-italy-sprint",
+      "competition": "F1",
+      "title": "GP de Italia · Sprint",
+      "date": "2027-09-04",
+      "start": "2027-09-04T10:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/italy"
+    },
+    {
+      "id": "f1-2027-italy-quali",
+      "competition": "F1",
+      "title": "GP de Italia · Clasificación",
+      "date": "2027-09-04",
+      "start": "2027-09-04T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/italy"
+    },
+    {
+      "id": "f1-2027-italy-race",
+      "competition": "F1",
+      "title": "GP de Italia · Carrera",
+      "date": "2027-09-05",
+      "start": "2027-09-05T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/italy"
+    },
+    {
+      "id": "f1-2027-spain-fp1",
+      "competition": "F1",
+      "title": "GP de España · Libres 1",
+      "date": "2027-09-10",
+      "start": "2027-09-10T11:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/spain"
+    },
+    {
+      "id": "f1-2027-spain-fp2",
+      "competition": "F1",
+      "title": "GP de España · Libres 2",
+      "date": "2027-09-10",
+      "start": "2027-09-10T15:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/spain"
+    },
+    {
+      "id": "f1-2027-spain-fp3",
+      "competition": "F1",
+      "title": "GP de España · Libres 3",
+      "date": "2027-09-11",
+      "start": "2027-09-11T10:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/spain"
+    },
+    {
+      "id": "f1-2027-spain-quali",
+      "competition": "F1",
+      "title": "GP de España · Clasificación",
+      "date": "2027-09-11",
+      "start": "2027-09-11T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/spain"
+    },
+    {
+      "id": "f1-2027-spain-race",
+      "competition": "F1",
+      "title": "GP de España · Carrera",
+      "date": "2027-09-12",
+      "start": "2027-09-12T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/spain"
+    },
+    {
+      "id": "f1-2027-azerbaijan-fp1",
+      "competition": "F1",
+      "title": "GP de Azerbaiyán · Libres 1",
+      "date": "2027-09-24",
+      "start": "2027-09-24T08:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/azerbaijan"
+    },
+    {
+      "id": "f1-2027-azerbaijan-fp2",
+      "competition": "F1",
+      "title": "GP de Azerbaiyán · Libres 2",
+      "date": "2027-09-24",
+      "start": "2027-09-24T12:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/azerbaijan"
+    },
+    {
+      "id": "f1-2027-azerbaijan-fp3",
+      "competition": "F1",
+      "title": "GP de Azerbaiyán · Libres 3",
+      "date": "2027-09-25",
+      "start": "2027-09-25T08:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/azerbaijan"
+    },
+    {
+      "id": "f1-2027-azerbaijan-quali",
+      "competition": "F1",
+      "title": "GP de Azerbaiyán · Clasificación",
+      "date": "2027-09-25",
+      "start": "2027-09-25T12:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/azerbaijan"
+    },
+    {
+      "id": "f1-2027-azerbaijan-race",
+      "competition": "F1",
+      "title": "GP de Azerbaiyán · Carrera",
+      "date": "2027-09-26",
+      "start": "2027-09-26T11:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/azerbaijan"
+    },
+    {
+      "id": "f1-2027-turkey-fp1",
+      "competition": "F1",
+      "title": "GP de Turquía · Libres 1",
+      "date": "2027-10-01",
+      "start": "2027-10-01T10:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/turkey"
+    },
+    {
+      "id": "f1-2027-turkey-fp2",
+      "competition": "F1",
+      "title": "GP de Turquía · Libres 2",
+      "date": "2027-10-01",
+      "start": "2027-10-01T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/turkey"
+    },
+    {
+      "id": "f1-2027-turkey-fp3",
+      "competition": "F1",
+      "title": "GP de Turquía · Libres 3",
+      "date": "2027-10-02",
+      "start": "2027-10-02T09:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/turkey"
+    },
+    {
+      "id": "f1-2027-turkey-quali",
+      "competition": "F1",
+      "title": "GP de Turquía · Clasificación",
+      "date": "2027-10-02",
+      "start": "2027-10-02T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/turkey"
+    },
+    {
+      "id": "f1-2027-turkey-race",
+      "competition": "F1",
+      "title": "GP de Turquía · Carrera",
+      "date": "2027-10-03",
+      "start": "2027-10-03T12:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/turkey"
+    },
+    {
+      "id": "f1-2027-singapore-fp1",
+      "competition": "F1",
+      "title": "GP de Singapur · Libres 1",
+      "date": "2027-10-08",
+      "start": "2027-10-08T09:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/singapore"
+    },
+    {
+      "id": "f1-2027-singapore-fp2",
+      "competition": "F1",
+      "title": "GP de Singapur · Libres 2",
+      "date": "2027-10-08",
+      "start": "2027-10-08T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/singapore"
+    },
+    {
+      "id": "f1-2027-singapore-fp3",
+      "competition": "F1",
+      "title": "GP de Singapur · Libres 3",
+      "date": "2027-10-09",
+      "start": "2027-10-09T09:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/singapore"
+    },
+    {
+      "id": "f1-2027-singapore-quali",
+      "competition": "F1",
+      "title": "GP de Singapur · Clasificación",
+      "date": "2027-10-09",
+      "start": "2027-10-09T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/singapore"
+    },
+    {
+      "id": "f1-2027-singapore-race",
+      "competition": "F1",
+      "title": "GP de Singapur · Carrera",
+      "date": "2027-10-10",
+      "start": "2027-10-10T12:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/singapore"
+    },
+    {
+      "id": "f1-2027-united-states-fp1",
+      "competition": "F1",
+      "title": "GP de Estados Unidos · Libres 1",
+      "date": "2027-10-22",
+      "start": "2027-10-22T17:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-states"
+    },
+    {
+      "id": "f1-2027-united-states-fp2",
+      "competition": "F1",
+      "title": "GP de Estados Unidos · Libres 2",
+      "date": "2027-10-22",
+      "start": "2027-10-22T21:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-states"
+    },
+    {
+      "id": "f1-2027-united-states-fp3",
+      "competition": "F1",
+      "title": "GP de Estados Unidos · Libres 3",
+      "date": "2027-10-23",
+      "start": "2027-10-23T17:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-states"
+    },
+    {
+      "id": "f1-2027-united-states-quali",
+      "competition": "F1",
+      "title": "GP de Estados Unidos · Clasificación",
+      "date": "2027-10-23",
+      "start": "2027-10-23T21:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-states"
+    },
+    {
+      "id": "f1-2027-united-states-race",
+      "competition": "F1",
+      "title": "GP de Estados Unidos · Carrera",
+      "date": "2027-10-24",
+      "start": "2027-10-24T20:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-states"
+    },
+    {
+      "id": "f1-2027-mexico-fp1",
+      "competition": "F1",
+      "title": "GP de México · Libres 1",
+      "date": "2027-10-29",
+      "start": "2027-10-29T17:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/mexico"
+    },
+    {
+      "id": "f1-2027-mexico-fp2",
+      "competition": "F1",
+      "title": "GP de México · Libres 2",
+      "date": "2027-10-29",
+      "start": "2027-10-29T21:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/mexico"
+    },
+    {
+      "id": "f1-2027-mexico-fp3",
+      "competition": "F1",
+      "title": "GP de México · Libres 3",
+      "date": "2027-10-30",
+      "start": "2027-10-30T17:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/mexico"
+    },
+    {
+      "id": "f1-2027-mexico-quali",
+      "competition": "F1",
+      "title": "GP de México · Clasificación",
+      "date": "2027-10-30",
+      "start": "2027-10-30T21:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/mexico"
+    },
+    {
+      "id": "f1-2027-mexico-race",
+      "competition": "F1",
+      "title": "GP de México · Carrera",
+      "date": "2027-10-31",
+      "start": "2027-10-31T20:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/mexico"
+    },
+    {
+      "id": "f1-2027-brazil-fp1",
+      "competition": "F1",
+      "title": "GP de Brasil · Libres 1",
+      "date": "2027-11-05",
+      "start": "2027-11-05T14:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/brazil"
+    },
+    {
+      "id": "f1-2027-brazil-sq",
+      "competition": "F1",
+      "title": "GP de Brasil · Clasificación sprint",
+      "date": "2027-11-05",
+      "start": "2027-11-05T18:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/brazil"
+    },
+    {
+      "id": "f1-2027-brazil-sprint",
+      "competition": "F1",
+      "title": "GP de Brasil · Sprint",
+      "date": "2027-11-06",
+      "start": "2027-11-06T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/brazil"
+    },
+    {
+      "id": "f1-2027-brazil-quali",
+      "competition": "F1",
+      "title": "GP de Brasil · Clasificación",
+      "date": "2027-11-06",
+      "start": "2027-11-06T18:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/brazil"
+    },
+    {
+      "id": "f1-2027-brazil-race",
+      "competition": "F1",
+      "title": "GP de Brasil · Carrera",
+      "date": "2027-11-07",
+      "start": "2027-11-07T17:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/brazil"
+    },
+    {
+      "id": "f1-2027-las-vegas-fp1",
+      "competition": "F1",
+      "title": "GP de Las Vegas · Libres 1",
+      "date": "2027-11-19",
+      "start": "2027-11-19T00:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/las-vegas"
+    },
+    {
+      "id": "f1-2027-las-vegas-fp2",
+      "competition": "F1",
+      "title": "GP de Las Vegas · Libres 2",
+      "date": "2027-11-19",
+      "start": "2027-11-19T04:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/las-vegas"
+    },
+    {
+      "id": "f1-2027-las-vegas-fp3",
+      "competition": "F1",
+      "title": "GP de Las Vegas · Libres 3",
+      "date": "2027-11-20",
+      "start": "2027-11-20T00:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/las-vegas"
+    },
+    {
+      "id": "f1-2027-las-vegas-quali",
+      "competition": "F1",
+      "title": "GP de Las Vegas · Clasificación",
+      "date": "2027-11-20",
+      "start": "2027-11-20T04:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/las-vegas"
+    },
+    {
+      "id": "f1-2027-las-vegas-race",
+      "competition": "F1",
+      "title": "GP de Las Vegas · Carrera",
+      "date": "2027-11-21",
+      "start": "2027-11-21T04:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/las-vegas"
+    },
+    {
+      "id": "f1-2027-qatar-fp1",
+      "competition": "F1",
+      "title": "GP de Catar · Libres 1",
+      "date": "2027-12-03",
+      "start": "2027-12-03T13:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/qatar"
+    },
+    {
+      "id": "f1-2027-qatar-sq",
+      "competition": "F1",
+      "title": "GP de Catar · Clasificación sprint",
+      "date": "2027-12-03",
+      "start": "2027-12-03T17:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/qatar"
+    },
+    {
+      "id": "f1-2027-qatar-sprint",
+      "competition": "F1",
+      "title": "GP de Catar · Sprint",
+      "date": "2027-12-04",
+      "start": "2027-12-04T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/qatar"
+    },
+    {
+      "id": "f1-2027-qatar-quali",
+      "competition": "F1",
+      "title": "GP de Catar · Clasificación",
+      "date": "2027-12-04",
+      "start": "2027-12-04T18:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/qatar"
+    },
+    {
+      "id": "f1-2027-qatar-race",
+      "competition": "F1",
+      "title": "GP de Catar · Carrera",
+      "date": "2027-12-05",
+      "start": "2027-12-05T16:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/qatar"
+    },
+    {
+      "id": "f1-2027-united-arab-emirates-fp1",
+      "competition": "F1",
+      "title": "GP de Abu Dabi · Libres 1",
+      "date": "2027-12-10",
+      "start": "2027-12-10T09:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-arab-emirates"
+    },
+    {
+      "id": "f1-2027-united-arab-emirates-sq",
+      "competition": "F1",
+      "title": "GP de Abu Dabi · Clasificación sprint",
+      "date": "2027-12-10",
+      "start": "2027-12-10T13:30:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-arab-emirates"
+    },
+    {
+      "id": "f1-2027-united-arab-emirates-sprint",
+      "competition": "F1",
+      "title": "GP de Abu Dabi · Sprint",
+      "date": "2027-12-11",
+      "start": "2027-12-11T10:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-arab-emirates"
+    },
+    {
+      "id": "f1-2027-united-arab-emirates-quali",
+      "competition": "F1",
+      "title": "GP de Abu Dabi · Clasificación",
+      "date": "2027-12-11",
+      "start": "2027-12-11T14:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-arab-emirates"
+    },
+    {
+      "id": "f1-2027-united-arab-emirates-race",
+      "competition": "F1",
+      "title": "GP de Abu Dabi · Carrera",
+      "date": "2027-12-12",
+      "start": "2027-12-12T13:00:00Z",
+      "source": "https://www.formula1.com/en/racing/2027/united-arab-emirates"
+    },
+    {
+      "id": "extra-MotoGP-1-race",
+      "competition": "MotoGP",
+      "title": "Tailandia",
+      "date": "2027-03-07",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-2-race",
+      "competition": "MotoGP",
+      "title": "Catar",
+      "date": "2027-03-14",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-3-race",
+      "competition": "MotoGP",
+      "title": "Brasil",
+      "date": "2027-04-04",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-4-race",
+      "competition": "MotoGP",
+      "title": "Argentina",
+      "date": "2027-04-11",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-5-race",
+      "competition": "MotoGP",
+      "title": "Austin",
+      "date": "2027-04-25",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-6-race",
+      "competition": "MotoGP",
+      "title": "Jerez",
+      "date": "2027-05-09",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-7-race",
+      "competition": "MotoGP",
+      "title": "Le Mans",
+      "date": "2027-05-16",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-8-race",
+      "competition": "MotoGP",
+      "title": "Mugello",
+      "date": "2027-05-30",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-9-race",
+      "competition": "MotoGP",
+      "title": "Cataluña",
+      "date": "2027-06-13",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-10-race",
+      "competition": "MotoGP",
+      "title": "Assen",
+      "date": "2027-06-27",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-11-race",
+      "competition": "MotoGP",
+      "title": "Sachsenring",
+      "date": "2027-07-11",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-12-race",
+      "competition": "MotoGP",
+      "title": "Brno",
+      "date": "2027-07-18",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-13-race",
+      "competition": "MotoGP",
+      "title": "Silverstone",
+      "date": "2027-08-15",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-14-race",
+      "competition": "MotoGP",
+      "title": "Austria",
+      "date": "2027-08-29",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-15-race",
+      "competition": "MotoGP",
+      "title": "Misano",
+      "date": "2027-09-12",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-16-race",
+      "competition": "MotoGP",
+      "title": "Aragón",
+      "date": "2027-09-19",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-17-race",
+      "competition": "MotoGP",
+      "title": "Portugal",
+      "date": "2027-10-03",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-18-race",
+      "competition": "MotoGP",
+      "title": "Japón",
+      "date": "2027-10-17",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-19-race",
+      "competition": "MotoGP",
+      "title": "Malasia",
+      "date": "2027-10-24",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-20-race",
+      "competition": "MotoGP",
+      "title": "Indonesia",
+      "date": "2027-10-31",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-21-race",
+      "competition": "MotoGP",
+      "title": "Adelaida",
+      "date": "2027-11-14",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-MotoGP-22-race",
+      "competition": "MotoGP",
+      "title": "Valencia",
+      "date": "2027-11-28",
+      "start": null,
+      "source": "https://www.motogp.com/en/news/2026/11/02/motogp-2027-schedule-race-dates-circuits-how-to-sync-calendar/1184232"
+    },
+    {
+      "id": "extra-NASCAR-1-race",
+      "competition": "NASCAR",
+      "title": "Clash · Daytona",
+      "date": "2027-02-13",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-2-race",
+      "competition": "NASCAR",
+      "title": "Duelos de Daytona",
+      "date": "2027-02-18",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-3-race",
+      "competition": "NASCAR",
+      "title": "Daytona 500",
+      "date": "2027-02-21",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-4-race",
+      "competition": "NASCAR",
+      "title": "EchoPark",
+      "date": "2027-02-28",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-5-race",
+      "competition": "NASCAR",
+      "title": "Austin",
+      "date": "2027-03-07",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-6-race",
+      "competition": "NASCAR",
+      "title": "Phoenix",
+      "date": "2027-03-14",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-7-race",
+      "competition": "NASCAR",
+      "title": "Las Vegas",
+      "date": "2027-03-21",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-8-race",
+      "competition": "NASCAR",
+      "title": "Darlington",
+      "date": "2027-04-04",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-9-race",
+      "competition": "NASCAR",
+      "title": "Bristol",
+      "date": "2027-04-11",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-10-race",
+      "competition": "NASCAR",
+      "title": "Martinsville",
+      "date": "2027-04-18",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-11-race",
+      "competition": "NASCAR",
+      "title": "Talladega",
+      "date": "2027-04-25",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-12-race",
+      "competition": "NASCAR",
+      "title": "Texas",
+      "date": "2027-05-02",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-13-race",
+      "competition": "NASCAR",
+      "title": "Kansas",
+      "date": "2027-05-09",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-14-race",
+      "competition": "NASCAR",
+      "title": "Dover",
+      "date": "2027-05-16",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-15-race",
+      "competition": "NASCAR",
+      "title": "All-Star · North Wilkesboro",
+      "date": "2027-05-23",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-16-race",
+      "competition": "NASCAR",
+      "title": "Coca-Cola 600 · Charlotte",
+      "date": "2027-05-30",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-17-race",
+      "competition": "NASCAR",
+      "title": "Nashville",
+      "date": "2027-06-06",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-18-race",
+      "competition": "NASCAR",
+      "title": "Pocono",
+      "date": "2027-06-13",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-19-race",
+      "competition": "NASCAR",
+      "title": "Michigan",
+      "date": "2027-06-20",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-20-race",
+      "competition": "NASCAR",
+      "title": "Chicagoland",
+      "date": "2027-06-27",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-21-race",
+      "competition": "NASCAR",
+      "title": "Iowa",
+      "date": "2027-07-04",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-22-race",
+      "competition": "NASCAR",
+      "title": "Sonoma",
+      "date": "2027-07-11",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-23-race",
+      "competition": "NASCAR",
+      "title": "EchoPark",
+      "date": "2027-07-18",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-24-race",
+      "competition": "NASCAR",
+      "title": "Brickyard 400 · Indianápolis",
+      "date": "2027-07-25",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-25-race",
+      "competition": "NASCAR",
+      "title": "Coronado",
+      "date": "2027-08-01",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-26-race",
+      "competition": "NASCAR",
+      "title": "Bristol",
+      "date": "2027-08-14",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-27-race",
+      "competition": "NASCAR",
+      "title": "Gateway",
+      "date": "2027-08-22",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-28-race",
+      "competition": "NASCAR",
+      "title": "Daytona",
+      "date": "2027-08-28",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-29-race",
+      "competition": "NASCAR",
+      "title": "Darlington",
+      "date": "2027-09-05",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-30-race",
+      "competition": "NASCAR",
+      "title": "Richmond",
+      "date": "2027-09-11",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-31-race",
+      "competition": "NASCAR",
+      "title": "Watkins Glen",
+      "date": "2027-09-19",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-32-race",
+      "competition": "NASCAR",
+      "title": "New Hampshire",
+      "date": "2027-09-26",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-33-race",
+      "competition": "NASCAR",
+      "title": "Kansas",
+      "date": "2027-10-03",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-34-race",
+      "competition": "NASCAR",
+      "title": "Las Vegas",
+      "date": "2027-10-10",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-35-race",
+      "competition": "NASCAR",
+      "title": "Charlotte",
+      "date": "2027-10-17",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-36-race",
+      "competition": "NASCAR",
+      "title": "Phoenix",
+      "date": "2027-10-24",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-37-race",
+      "competition": "NASCAR",
+      "title": "Talladega",
+      "date": "2027-10-31",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-38-race",
+      "competition": "NASCAR",
+      "title": "Martinsville",
+      "date": "2027-11-07",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-NASCAR-39-race",
+      "competition": "NASCAR",
+      "title": "Homestead",
+      "date": "2027-11-14",
+      "start": null,
+      "source": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+    },
+    {
+      "id": "extra-IndyCar-1-race",
+      "competition": "IndyCar",
+      "title": "St. Petersburg",
+      "date": "2027-03-07",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-2-race",
+      "competition": "IndyCar",
+      "title": "Phoenix",
+      "date": "2027-03-13",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-3-race",
+      "competition": "IndyCar",
+      "title": "Arlington",
+      "date": "2027-03-21",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-4-race",
+      "competition": "IndyCar",
+      "title": "Barber",
+      "date": "2027-04-04",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-5-race",
+      "competition": "IndyCar",
+      "title": "Long Beach",
+      "date": "2027-04-18",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-6-race",
+      "competition": "IndyCar",
+      "title": "Kansas",
+      "date": "2027-05-08",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-7-race",
+      "competition": "IndyCar",
+      "title": "Indianápolis · circuito",
+      "date": "2027-05-15",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-8-race",
+      "competition": "IndyCar",
+      "title": "500 Millas de Indianápolis",
+      "date": "2027-05-30",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-9-race",
+      "competition": "IndyCar",
+      "title": "Detroit",
+      "date": "2027-06-06",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-10-race",
+      "competition": "IndyCar",
+      "title": "Gateway",
+      "date": "2027-06-13",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-11-race",
+      "competition": "IndyCar",
+      "title": "Road America",
+      "date": "2027-06-27",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-12-race",
+      "competition": "IndyCar",
+      "title": "Mid-Ohio",
+      "date": "2027-07-04",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-13-race",
+      "competition": "IndyCar",
+      "title": "Barcelona",
+      "date": "2027-07-18",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-14-race",
+      "competition": "IndyCar",
+      "title": "Portland",
+      "date": "2027-08-01",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-15-race",
+      "competition": "IndyCar",
+      "title": "Markham",
+      "date": "2027-08-15",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-16-race",
+      "competition": "IndyCar",
+      "title": "Milwaukee 1",
+      "date": "2027-08-28",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-17-race",
+      "competition": "IndyCar",
+      "title": "Milwaukee 2",
+      "date": "2027-08-29",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-IndyCar-18-race",
+      "competition": "IndyCar",
+      "title": "Laguna Seca",
+      "date": "2027-09-05",
+      "start": null,
+      "source": "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+    },
+    {
+      "id": "extra-WEC-1-race",
+      "competition": "WEC",
+      "title": "Catar 1812 km",
+      "date": "2027-03-27",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WEC-2-race",
+      "competition": "WEC",
+      "title": "6 horas de Imola",
+      "date": "2027-04-11",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WEC-3-race",
+      "competition": "WEC",
+      "title": "6 horas de Silverstone",
+      "date": "2027-04-25",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WEC-4-race",
+      "competition": "WEC",
+      "title": "6 horas de Spa",
+      "date": "2027-05-15",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WEC-5-race",
+      "competition": "WEC",
+      "title": "24 horas de Le Mans",
+      "date": "2027-06-12",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WEC-6-race",
+      "competition": "WEC",
+      "title": "6 horas de São Paulo",
+      "date": "2027-07-11",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WEC-7-race",
+      "competition": "WEC",
+      "title": "Austin",
+      "date": "2027-09-12",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WEC-8-race",
+      "competition": "WEC",
+      "title": "6 horas de Fuji",
+      "date": "2027-09-26",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WEC-9-race",
+      "competition": "WEC",
+      "title": "8 horas de Baréin",
+      "date": "2027-11-06",
+      "start": null,
+      "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+    },
+    {
+      "id": "extra-WRC-1-race",
+      "competition": "WRC",
+      "title": "Montecarlo · 21–24 ene.",
+      "date": "2027-01-21",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-2-race",
+      "competition": "WRC",
+      "title": "Suecia · 18–21 feb.",
+      "date": "2027-02-18",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-3-race",
+      "competition": "WRC",
+      "title": "Kenia · 18–21 mar.",
+      "date": "2027-03-18",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-4-race",
+      "competition": "WRC",
+      "title": "Croacia · 8–11 abr.",
+      "date": "2027-04-08",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-5-race",
+      "competition": "WRC",
+      "title": "Canarias · 6–9 may.",
+      "date": "2027-05-06",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-6-race",
+      "competition": "WRC",
+      "title": "Japón · 3–6 jun.",
+      "date": "2027-06-03",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-7-race",
+      "competition": "WRC",
+      "title": "Grecia · 24–27 jun.",
+      "date": "2027-06-24",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-8-race",
+      "competition": "WRC",
+      "title": "Italia · 8–11 jul.",
+      "date": "2027-07-08",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-9-race",
+      "competition": "WRC",
+      "title": "Estonia · 22–25 jul.",
+      "date": "2027-07-22",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-10-race",
+      "competition": "WRC",
+      "title": "Finlandia · 29 jul.–1 ago.",
+      "date": "2027-07-29",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-11-race",
+      "competition": "WRC",
+      "title": "Estados Unidos · 26–29 ago.",
+      "date": "2027-08-26",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-12-race",
+      "competition": "WRC",
+      "title": "Escocia · 30 sep.–3 oct.",
+      "date": "2027-09-30",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-13-race",
+      "competition": "WRC",
+      "title": "Paraguay · 21–24 oct.",
+      "date": "2027-10-21",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-14-race",
+      "competition": "WRC",
+      "title": "Chile · 4–7 nov.",
+      "date": "2027-11-04",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WRC-15-race",
+      "competition": "WRC",
+      "title": "Arabia Saudí · 24–27 nov.",
+      "date": "2027-11-24",
+      "start": null,
+      "source": "https://www.wrc.com/en/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-1-race",
+      "competition": "WorldSBK",
+      "title": "Australia · 19–21 feb.",
+      "date": "2027-02-19",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-2-race",
+      "competition": "WorldSBK",
+      "title": "Portugal · 19–21 mar.",
+      "date": "2027-03-19",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-3-race",
+      "competition": "WorldSBK",
+      "title": "Valencia · 2–4 abr.",
+      "date": "2027-04-02",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-4-race",
+      "competition": "WorldSBK",
+      "title": "Assen · 16–18 abr.",
+      "date": "2027-04-16",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-5-race",
+      "competition": "WorldSBK",
+      "title": "Aragón · 21–23 may.",
+      "date": "2027-05-21",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-6-race",
+      "competition": "WorldSBK",
+      "title": "Most · 4–6 jun.",
+      "date": "2027-06-04",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-7-race",
+      "competition": "WorldSBK",
+      "title": "Misano · 18–20 jun.",
+      "date": "2027-06-18",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-8-race",
+      "competition": "WorldSBK",
+      "title": "Donington · 9–11 jul.",
+      "date": "2027-07-09",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-9-race",
+      "competition": "WorldSBK",
+      "title": "Magny-Cours · 3–5 sep.",
+      "date": "2027-09-03",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-10-race",
+      "competition": "WorldSBK",
+      "title": "Cremona · 24–26 sep.",
+      "date": "2027-09-24",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-11-race",
+      "competition": "WorldSBK",
+      "title": "Estoril · 15–17 oct.",
+      "date": "2027-10-15",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-WorldSBK-12-race",
+      "competition": "WorldSBK",
+      "title": "Shanghái · 29–31 oct.",
+      "date": "2027-10-29",
+      "start": null,
+      "source": "https://www.worldsbk.com/es/calendar"
+    },
+    {
+      "id": "extra-Fórmula E-1-race",
+      "competition": "Fórmula E",
+      "title": "México",
+      "date": "2027-01-16",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-2-race",
+      "competition": "Fórmula E",
+      "title": "Austin",
+      "date": "2027-02-06",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-3-race",
+      "competition": "Fórmula E",
+      "title": "Miami",
+      "date": "2027-02-20",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-4-race",
+      "competition": "Fórmula E",
+      "title": "São Paulo",
+      "date": "2027-03-13",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-5-race",
+      "competition": "Fórmula E",
+      "title": "Sanya",
+      "date": "2027-04-03",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-6-race",
+      "competition": "Fórmula E",
+      "title": "Yeda 1",
+      "date": "2027-04-16",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-7-race",
+      "competition": "Fórmula E",
+      "title": "Yeda 2",
+      "date": "2027-04-17",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-8-race",
+      "competition": "Fórmula E",
+      "title": "Mónaco 1",
+      "date": "2027-05-01",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-9-race",
+      "competition": "Fórmula E",
+      "title": "Mónaco 2",
+      "date": "2027-05-02",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-10-race",
+      "competition": "Fórmula E",
+      "title": "Berlín 1",
+      "date": "2027-05-08",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-11-race",
+      "competition": "Fórmula E",
+      "title": "Berlín 2",
+      "date": "2027-05-09",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-12-race",
+      "competition": "Fórmula E",
+      "title": "Londres 1",
+      "date": "2027-05-29",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-13-race",
+      "competition": "Fórmula E",
+      "title": "Londres 2",
+      "date": "2027-05-30",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-14-race",
+      "competition": "Fórmula E",
+      "title": "Zandvoort 1",
+      "date": "2027-06-18",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-15-race",
+      "competition": "Fórmula E",
+      "title": "Zandvoort 2",
+      "date": "2027-06-19",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-16-race",
+      "competition": "Fórmula E",
+      "title": "Madrid 1",
+      "date": "2027-06-26",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-17-race",
+      "competition": "Fórmula E",
+      "title": "Madrid 2",
+      "date": "2027-06-27",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-18-race",
+      "competition": "Fórmula E",
+      "title": "Shanghái 1",
+      "date": "2027-07-10",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-19-race",
+      "competition": "Fórmula E",
+      "title": "Shanghái 2",
+      "date": "2027-07-11",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-20-race",
+      "competition": "Fórmula E",
+      "title": "Tokio 1",
+      "date": "2027-07-24",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-Fórmula E-21-race",
+      "competition": "Fórmula E",
+      "title": "Tokio 2",
+      "date": "2027-07-25",
+      "start": null,
+      "source": "https://www.fiaformulae.com/en/news/races/season-13-calendar-where-will-formula-e-be-racing-in-202627"
+    },
+    {
+      "id": "extra-IMSA-1-race",
+      "competition": "IMSA",
+      "title": "24 horas de Daytona · 27–31 ene.",
+      "date": "2027-01-27",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-2-race",
+      "competition": "IMSA",
+      "title": "12 horas de Sebring · 17–20 mar.",
+      "date": "2027-03-17",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-3-race",
+      "competition": "IMSA",
+      "title": "Long Beach · 16–17 abr.",
+      "date": "2027-04-16",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-4-race",
+      "competition": "IMSA",
+      "title": "Laguna Seca · 30 abr.–2 may.",
+      "date": "2027-04-30",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-5-race",
+      "competition": "IMSA",
+      "title": "Detroit · 4–5 jun.",
+      "date": "2027-06-04",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-6-race",
+      "competition": "IMSA",
+      "title": "Watkins Glen · 24–27 jun.",
+      "date": "2027-06-24",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-7-race",
+      "competition": "IMSA",
+      "title": "Mosport · 9–11 jul.",
+      "date": "2027-07-09",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-8-race",
+      "competition": "IMSA",
+      "title": "Road America · 5–8 ago.",
+      "date": "2027-08-05",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-9-race",
+      "competition": "IMSA",
+      "title": "VIR · 20–22 ago.",
+      "date": "2027-08-20",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-10-race",
+      "competition": "IMSA",
+      "title": "Indianápolis · 17–19 sep.",
+      "date": "2027-09-17",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    },
+    {
+      "id": "extra-IMSA-11-race",
+      "competition": "IMSA",
+      "title": "Petit Le Mans · 6–9 oct.",
+      "date": "2027-10-06",
+      "start": null,
+      "source": "https://www.imsa.com/2027/schedule"
+    }
+  ]
+}
